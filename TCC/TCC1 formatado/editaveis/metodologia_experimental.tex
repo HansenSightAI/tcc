@@ -522,42 +522,63 @@ resume o treinamento, a seleção e o teste.
 \subsection{Abordagem de modelagem}
 \label{subsec:abordagem-modelagem}
 
-A linha de base da literatura reproduz o modelo final de
-\citeonline{lima2023dissertacao}, também publicado em
-\citeonline{lima2024skin}. A Inception V3,
-pré-treinada no ImageNet e congelada, extrai 2.048 atributos de cada
-fotografia; o SMOTE ($k = 3$) equilibra as classes apenas no treino; e uma Random
-Forest de 100 árvores, com 12 atributos
-sorteados por nó, faz a classificação.
+A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da
+literatura e os quatro modelos de fundação previstos para a classificação
+binária supervisionada com transferência de aprendizado.
 
-São avaliados modelos de fundação pré-treinados em grandes
-volumes de imagens. De acordo com \citeonline{simeoni2025dinov3}, DINOv3 possui 7 bilhões de parâmetros
-e foi pré-treinado de forma autossupervisionada em cerca de 1,7 bilhão de imagens gerais. Serão usado três versões destiladas
-a partir do modelo principal: os
-transformadores visuais ViT-S/16, com 21 milhões de
-parâmetros, e ViT-B/16, com 86 milhões, e a ConvNeXt-B
-\cite{liu2022convnext}, rede convolucional de 89 milhões de parâmetros. O PanDerm-Base é a
-versão ViT-B/16 do PanDerm, modelo de fundação dermatológico cuja versão
-maior foi pré-treinada em cerca de 2,1 milhões de imagens de quatro
-modalidades \cite{yan2025panderm}; os autores não detalham os dados de
-pré-treino da versão Base. A escolha reúne um modelo geral em dois
-tamanhos, uma arquitetura convolucional com o mesmo pré-treino e um modelo
-do domínio, e atende ao atributo desejável de processar os dados com mais
-de um tipo de modelo \cite{ghotra2015}, discutido na
-Subseção~\ref{subsec:ciencia-de-dados}.
+\begin{table}[H]
+	\centering
+	\caption{Modelos previstos e suas abordagens de adaptação}
+	\label{tab:modelos-avaliados}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+		\hline
+		\textbf{Modelo} & \textbf{Arquitetura}                                                                                                                            & \textbf{Pré-treinamento} & \textbf{Adaptação e classificação} \\ \hline
+		Inception V3 e Random Forest
+		                & Rede convolucional; 23 milhões de parâmetros
+		                & ImageNet
+		                & Inception V3 congelada extrai 2.048 atributos; SMOTE ($k = 3$) apenas no treino; Random Forest com 100 árvores e 12 atributos sorteados por nó.                                                                 \\ \hline
+		DINOv3 ViT-S
+		                & ViT-S/16; 21 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+		DINOv3 ViT-B
+		                & ViT-B/16; 86 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+		DINOv3 ConvNeXt-B
+		                & Rede convolucional; 89 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & Ajuste de todos os pesos e camada linear de classificação.                                                                                                                                                      \\ \hline
+		PanDerm-Base
+		                & ViT-B/16
+		                & Modelo de fundação dermatológico PanDerm
+		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+	\end{tabular}
+	\fonte{Autores, com base nas referências indicadas.}
+\end{table}
 
-A abordagem é a classificação binária supervisionada com transferência de
-aprendizado. Nos três ViTs, a adaptação usará LoRA \cite{hu2022lora}, que
-treina matrizes de baixo posto acrescentadas às projeções de atenção e
-mantém congelados os demais pesos; na ConvNeXt-B, todos os pesos serão
-ajustados. Em cada modelo, uma camada linear com uma unidade produzirá um
-\textit{logit}. O
-treinamento minimizará a entropia cruzada binária, ponderada pela
-frequência das classes na parcela de treino. Na inferência, a função
-sigmoide produzirá um escore entre zero e um, convertido em classe pela
-aplicação de um limiar. O treinamento, a seleção e a avaliação estão
-descritos na Subseção~\ref{subsec:procedimento-validacao} e no
-Algoritmo~\ref{alg:procedimento-experimental}.
+O DINOv3 original possui 7 bilhões de parâmetros e foi pré-treinado de
+forma autossupervisionada em cerca de 1,7 bilhão de imagens gerais
+\cite{simeoni2025dinov3}. A versão maior do PanDerm foi pré-treinada em
+cerca de 2,1 milhões de imagens de quatro modalidades \cite{yan2025panderm}.
+A escolha reúne um modelo geral em dois tamanhos, uma arquitetura
+convolucional com o mesmo pré-treino e um modelo do domínio, e atende ao
+atributo desejável de processar os dados com mais de um tipo de modelo
+\cite{ghotra2015}, discutido na Subseção~\ref{subsec:ciencia-de-dados}.
+
+% Nos três ViTs, a adaptação por LoRA \cite{hu2022lora} treina matrizes de
+% baixo posto acrescentadas às projeções de atenção.
+% Em cada modelo de fundação, uma camada linear com uma unidade produzirá um
+% \textit{logit}. O
+% treinamento minimizará a entropia cruzada binária, ponderada pela
+% frequência das classes na parcela de treino. Na inferência, a função
+% sigmoide produzirá um escore entre zero e um, convertido em classe pela
+% aplicação de um limiar. O treinamento, a seleção e a avaliação estão
+% descritos na Subseção~\ref{subsec:procedimento-validacao} e no
+% Algoritmo~\ref{alg:procedimento-experimental}.
 
 \subsection{Engenharia de atributos e transformações}
 \label{subsec:preprocessamento-arquiteturas}
@@ -699,11 +720,11 @@ curva ROC de cada configuração em cada dobra será relatada.
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
 		\hline
-		\textbf{Modelo}                                           & \textbf{Buscados (3 $\times$ 3 valores)}                                                        & \textbf{Fixados}                                                                          \\ \hline
-		DINOv3 ViT-S/16 e ViT-B/16, PanDerm-Base (LoRA)           & Taxa de aprendizado: $10^{-4}$, $3 \times 10^{-4}$, $10^{-3}$; posto do LoRA: 4, 8, 16          & Fator de escala do LoRA igual ao dobro do posto                                           \\ \hline
-		DINOv3 ConvNeXt-B (ajuste completo)                       & Taxa de aprendizado: $10^{-5}$, $3 \times 10^{-5}$, $10^{-4}$; decaimento de pesos: 0,01, 0,05, 0,1 & --                                                                                        \\ \hline
-		Todos os modelos de fundação                              & --                                                                                              & AdamW, taxa com agenda por cosseno, lotes de 32 fotografias e resolução da Subseção~\ref{subsec:preprocessamento-arquiteturas} \\ \hline
-		Linha de base de Lima et al.                              & Sem busca                                                                                       & Configuração original (Subseção~\ref{subsec:abordagem-modelagem})                         \\ \hline
+		\textbf{Modelo}                                 & \textbf{Buscados (3 $\times$ 3 valores)}                                                            & \textbf{Fixados}                                                                                                               \\ \hline
+		DINOv3 ViT-S/16 e ViT-B/16, PanDerm-Base (LoRA) & Taxa de aprendizado: $10^{-4}$, $3 \times 10^{-4}$, $10^{-3}$; posto do LoRA: 4, 8, 16              & Fator de escala do LoRA igual ao dobro do posto                                                                                \\ \hline
+		DINOv3 ConvNeXt-B (ajuste completo)             & Taxa de aprendizado: $10^{-5}$, $3 \times 10^{-5}$, $10^{-4}$; decaimento de pesos: 0,01, 0,05, 0,1 & --                                                                                                                             \\ \hline
+		Todos os modelos de fundação                    & --                                                                                                  & AdamW, taxa com agenda por cosseno, lotes de 32 fotografias e resolução da Subseção~\ref{subsec:preprocessamento-arquiteturas} \\ \hline
+		Linha de base de Lima et al.                    & Sem busca                                                                                           & Configuração original (Subseção~\ref{subsec:abordagem-modelagem})                                                              \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores.}
