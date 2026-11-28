@@ -682,18 +682,32 @@ pré-treinados; valores inadequados podem subajustar ou memorizar uma base
 pequena. Cada arquitetura terá uma grade própria, com o mesmo número de
 configurações para limitar igualmente a quantidade de tentativas.
 
-Para conter o custo, dois hiperparâmetros serão buscados em grade, em nove
-configurações por modelo. Nos ViTs adaptados com LoRA, a taxa de
-aprendizado ($10^{-4}$, $3 \times 10^{-4}$ e $10^{-3}$) e o posto das
-matrizes de adaptação (4, 8 e 16); na ConvNeXt-B, ajustada por inteiro, a
-taxa de aprendizado ($10^{-5}$, $3 \times 10^{-5}$ e $10^{-4}$) e o
-decaimento de pesos ($10^{-4}$, $10^{-3}$ e $10^{-2}$). Os demais serão
-fixados: otimizador AdamW, lotes de 32 fotografias e resolução dos
-modelos de fundação (Subseção~\ref{subsec:preprocessamento-arquiteturas}). A linha de base mantém a configuração do trabalho
-original, sem busca. Esses valores ainda serão validados com a orientação.
-A busca usará somente as dobras da validação cruzada; a partição de limiar
-e o teste não participam. A grade, a configuração escolhida e a área sob a
-curva ROC de cada configuração em cada dobra serão relatadas.
+Para conter o custo, cada modelo de fundação terá nove configurações,
+formadas por dois hiperparâmetros com três valores cada; os demais ficam
+fixos, e a linha de base mantém a configuração do trabalho original
+(Tabela~\ref{tab:grade-hiperparametros}). A busca usará somente as dobras
+da validação cruzada, sem a partição de limiar nem o teste, e a área sob a
+curva ROC de cada configuração em cada dobra será relatada.
+
+\begin{table}[H]
+	\centering
+	\caption{Hiperparâmetros buscados e fixados por modelo}
+	\label{tab:grade-hiperparametros}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
+		\hline
+		\textbf{Modelo}                                           & \textbf{Buscados (3 $\times$ 3 valores)}                                                        & \textbf{Fixados}                                                                          \\ \hline
+		DINOv3 ViT-S/16 e ViT-B/16, PanDerm-Base (LoRA)           & Taxa de aprendizado: $10^{-4}$, $3 \times 10^{-4}$, $10^{-3}$; posto do LoRA: 4, 8, 16          & Fator de escala do LoRA igual ao dobro do posto                                           \\ \hline
+		DINOv3 ConvNeXt-B (ajuste completo)                       & Taxa de aprendizado: $10^{-5}$, $3 \times 10^{-5}$, $10^{-4}$; decaimento de pesos: 0,01, 0,05, 0,1 & --                                                                                        \\ \hline
+		Todos os modelos de fundação                              & --                                                                                              & AdamW, taxa com agenda por cosseno, lotes de 32 fotografias e resolução da Subseção~\ref{subsec:preprocessamento-arquiteturas} \\ \hline
+		Linha de base de Lima et al.                              & Sem busca                                                                                       & Configuração original (Subseção~\ref{subsec:abordagem-modelagem})                         \\ \hline
+	\end{tabular}
+	\endgroup
+	\fonte{Autores.}
+\end{table}
 
 Durante a busca, a AUC será medida na validação após cada época. O treino
 parará após cinco épocas sem melhora ou ao atingir 30 épocas. Será
