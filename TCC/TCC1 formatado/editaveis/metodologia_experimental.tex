@@ -112,7 +112,7 @@ coluna da direita, a seção ou subseção deste capítulo que o atende.
 	                            & Subseção~\ref{subsec:justificativa-colecao}: escolha do 31 CSD, do Our Normal Skin e do subconjunto de hanseníase do Derm1M e descarte do CO2Wounds-V2 e do AI4Leprosy                                                                                                                                                                                               \\ \hline
 	Configuração experimental, por exemplo com diagrama de fluxo de dados
 	                            & Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}: GQM. Subseção~\ref{subsec:ciencia-de-dados}: papéis da validação e do teste reservado
-	                            & Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados na forma de arquitetura do \textit{pipeline} (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo})                                                                                                                                              \\ \hline
+	                            & Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados na forma de arquitetura do \textit{pipeline} (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo})                                                                                                 \\ \hline
 	Engenharia de atributos e transformações aplicadas
 	                            & Seção~\ref{sec:ia-visao-computacional}: representações aprendidas por redes convolucionais. Subseção~\ref{subsec:rq1-tecnicas}: preparo das imagens, aumento de dados e atributos usados nos estudos
 	                            & Subseção~\ref{subsec:preprocessamento-arquiteturas}: máscara da marca d'água, redimensionamento, normalização, atributos dos modelos pré-treinados e aumento de dados apenas no treino                                                                                                                                                                               \\ \hline
@@ -291,10 +291,6 @@ fornecidos pela fonte, sem pressupor confirmação clínica ou independência
 por paciente. As quantidades iniciais e restantes após a seleção serão
 registradas no inventário. Sua divisão será feita neste estudo
 (Subseção~\ref{subsec:particoes}) \cite{ourNormalSkin2023}.
-
-A licença CC BY-SA 4.0 declarada para o 31 CSD não será atribuída ao Our
-Normal Skin, cuja redistribuição de imagens dependerá do esclarecimento
-de suas condições de uso.
 
 Como o Atlas também alimenta o
 conjunto usado por \citeonline{eita2025}, no qual uma verificação por
@@ -534,19 +530,17 @@ fotografia; o SMOTE ($k = 3$) equilibra as classes apenas no treino; e uma Rando
 Forest de 100 árvores, com 12 atributos
 sorteados por nó, faz a classificação.
 
-Os modelos avaliados são modelos de fundação, pré-treinados em grandes
-volumes de imagens e depois adaptados à tarefa. De acordo com \citeonline{simeoni2025dinov3}, o DINOv3 é pré-treinado de forma autossupervisionada em
-cerca de 1,7 bilhão de imagens gerais e será usado em três versões: os
+São avaliados modelos de fundação pré-treinados em grandes
+volumes de imagens. De acordo com \citeonline{simeoni2025dinov3}, DINOv3 possui 7 bilhões de parâmetros
+e foi pré-treinado de forma autossupervisionada em cerca de 1,7 bilhão de imagens gerais. Serão usado três versões destiladas
+a partir do modelo principal: os
 transformadores visuais ViT-S/16, com 21 milhões de
 parâmetros, e ViT-B/16, com 86 milhões, e a ConvNeXt-B
-\cite{liu2022convnext}, rede convolucional de 89 milhões de parâmetros
-destilada a partir do maior modelo do DINOv3. O PanDerm-Base é a
+\cite{liu2022convnext}, rede convolucional de 89 milhões de parâmetros. O PanDerm-Base é a
 versão ViT-B/16 do PanDerm, modelo de fundação dermatológico cuja versão
 maior foi pré-treinada em cerca de 2,1 milhões de imagens de quatro
 modalidades \cite{yan2025panderm}; os autores não detalham os dados de
-pré-treino da versão Base. Não será usado o DermLIP, que adota a mesma
-arquitetura, mas foi treinado no Derm1M \cite{yan2025derm1m}, o que sobreporia o
-pré-treino às fotografias usadas no treino deste estudo. A escolha reúne um modelo geral em dois
+pré-treino da versão Base. A escolha reúne um modelo geral em dois
 tamanhos, uma arquitetura convolucional com o mesmo pré-treino e um modelo
 do domínio, e atende ao atributo desejável de processar os dados com mais
 de um tipo de modelo \cite{ghotra2015}, discutido na
@@ -902,26 +896,26 @@ heurísticas previstas.
 \SingleSpacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
-	\caption{Estatísticas e heurísticas do estudo}\label{tab:estatisticas-heuristicas}                                                                                                                                                                                                  \\
+	\caption{Estatísticas e heurísticas do estudo}\label{tab:estatisticas-heuristicas}                                                                                                                                                   \\
 	\hline
-	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                                                                 & \textbf{Justificativa}                                                                              \\ \hline
+	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                    & \textbf{Justificativa}                                                                            \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:estatisticas-heuristicas} (continuação)}}                                                                                                                                                                                   \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:estatisticas-heuristicas} (continuação)}}                                                                                                                                    \\
 	\hline
-	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                                                                 & \textbf{Justificativa}                                                                              \\ \hline
+	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                    & \textbf{Justificativa}                                                                            \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                 \\
 	\endfoot
 	\endlastfoot
-	\textit{Bootstrap} de grupos                   & IC 95\% das métricas; 2.000 reamostragens estratificadas por classe e percentis & Preserva os grupos de fotos relacionadas \\ \hline
-	Variação entre execuções                       & Média e desvio padrão da AUC nas dobras; métricas de cada semente                                                            & Mostra a variação entre execuções, em vez de um único valor \cite{bouthillier2021}                  \\ \hline
-	Referência de precisão do teste                & Cerca de 100 grupos positivos, sem alterar o teste para atingir esse número                                                  & Semiamplitude de cerca de 8 pontos percentuais na sensibilidade (Subseção~\ref{subsec:particoes})   \\ \hline
-	Validação cruzada em 5 dobras                  & Seleção de configurações; 3 dobras se alguma tiver menos de 20 grupos positivos                                              & Equilibra o custo de treino e o número de casos por dobra                                           \\ \hline
-	AUC na seleção                                 & Média nas dobras                                                                                                             & Independe do limiar, o que evita limiares provisórios por dobra                                     \\ \hline
-	Índice de Youden e sensibilidade $\geq 0{,}90$ & Limiar principal e secundário                                                                                                & Equilíbrio entre as classes; prioridade de não perder casos na triagem \cite{unal2017}              \\ \hline
-	Parada antecipada e mediana das épocas         & 5 épocas sem melhora, máximo de 30; retreino pela mediana das melhores épocas                                                & Limita o sobreajuste; reduz a influência de dobras atípicas                                         \\ \hline
-	Média dos escores das sementes                 & Escore final de cada modelo                                                                                                  & Reduz a variação devida à inicialização e à ordem dos lotes                                         \\ \hline
-	Limiares de similaridade perceptual            & Agrupamento de duplicatas                                                                                                    & Sem valor universal; calibrados por inspeção visual de uma amostra de pares                         \\ \hline
+	\textit{Bootstrap} de grupos                   & IC 95\% das métricas; 2.000 reamostragens estratificadas por classe e percentis & Preserva os grupos de fotos relacionadas                                                          \\ \hline
+	Variação entre execuções                       & Média e desvio padrão da AUC nas dobras; métricas de cada semente               & Mostra a variação entre execuções, em vez de um único valor \cite{bouthillier2021}                \\ \hline
+	Referência de precisão do teste                & Cerca de 100 grupos positivos, sem alterar o teste para atingir esse número     & Semiamplitude de cerca de 8 pontos percentuais na sensibilidade (Subseção~\ref{subsec:particoes}) \\ \hline
+	Validação cruzada em 5 dobras                  & Seleção de configurações; 3 dobras se alguma tiver menos de 20 grupos positivos & Equilibra o custo de treino e o número de casos por dobra                                         \\ \hline
+	AUC na seleção                                 & Média nas dobras                                                                & Independe do limiar, o que evita limiares provisórios por dobra                                   \\ \hline
+	Índice de Youden e sensibilidade $\geq 0{,}90$ & Limiar principal e secundário                                                   & Equilíbrio entre as classes; prioridade de não perder casos na triagem \cite{unal2017}            \\ \hline
+	Parada antecipada e mediana das épocas         & 5 épocas sem melhora, máximo de 30; retreino pela mediana das melhores épocas   & Limita o sobreajuste; reduz a influência de dobras atípicas                                       \\ \hline
+	Média dos escores das sementes                 & Escore final de cada modelo                                                     & Reduz a variação devida à inicialização e à ordem dos lotes                                       \\ \hline
+	Limiares de similaridade perceptual            & Agrupamento de duplicatas                                                       & Sem valor universal; calibrados por inspeção visual de uma amostra de pares                       \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
