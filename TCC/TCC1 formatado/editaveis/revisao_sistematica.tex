@@ -923,7 +923,7 @@ distribuição.
 		\citeonline{yotsu2023} (\estudo{E05}) & 1.709 & \multicolumn{3}{>{\centering\arraybackslash}p{3.5cm}|}{--} & \multicolumn{3}{>{\centering\arraybackslash}p{3.5cm}|}{todas (IV ou superior)} & -- \\ \hline
 	\end{tabular}
 	\endgroup
-	\fonte{Autores, com base nos estudos citados.}
+	\fonte{Autores.}
 \end{table}
 
 Mesmo esses três não estratificam o desempenho. \citeonline{pons2026}
@@ -998,7 +998,7 @@ histopatológicas, \estudo{E23} detecta lesões por caixas, e \estudo{E21} e
 sucede a segmentação, e em \citeonline{jaikishore2021} a classificação de
 gravidade abrange só eczema e sarampo.
 
-As abordagens (Tabela~\ref{tab:abordagens-ia}) não são exclusivas; a híbrida exige
+As abordagens (Tabela~\ref{tab:abordagens-ia} e Figura~\ref{fig:abordagens-ia}) não são exclusivas; a híbrida exige
 técnicas na mesma configuração, e o aprendizado profundo só é contado com
 evidência da profundidade da rede. A transferência de aprendizado aparece,
 por exemplo, em \citeonline{yotsu2023}, \citeonline{gawali2024} e
@@ -1024,6 +1024,21 @@ por exemplo, em \citeonline{yotsu2023}, \citeonline{gawali2024} e
 \end{longtable}
 \endgroup
 \fonte{Autores.}
+
+\begin{figure}[H]
+	\centering
+	\caption{Quantidade de estudos por abordagem de IA}
+	\label{fig:abordagens-ia}
+	\begin{tikzpicture}[x=0.39cm,y=0.70cm]
+		\draw[->] (0,0) -- (16.7,0) node[right,font=\footnotesize] {Estudos};
+		\foreach \x in {0,4,8,12,16} {\draw (\x,0.1) -- (\x,-0.1) node[below,font=\footnotesize] {\x};}
+		\foreach \y/\n/\rotulo in {4/15/Aprendizado profundo,3/9/Aprendizado tradicional,2/6/Abordagem híbrida,1/1/Poucos exemplos} {
+				\fill[blue!65!black] (0,\y-0.25) rectangle (\n,\y+0.25);
+				\node[left,font=\footnotesize] at (0,\y) {\rotulo};
+				\node[right,font=\footnotesize] at (\n,\y) {\n};}
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
 
 A Tabela~\ref{tab:modelos-resumo} lista os itens com três ou mais
 ocorrências nos 16 estudos com aplicação direta em imagens, que excluem
