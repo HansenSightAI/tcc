@@ -238,8 +238,8 @@
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="306" y="683">Inception V3 congelada → SMOTE (k = 3)</tspan><tspan x="306" y="700">→ Random Forest de 100 árvores</tspan></text>
 <rect x="288" y="720" width="374" height="82" rx="5" fill="#ffffff" stroke="#2f6db3" stroke-width="1.8"/>
 <rect x="288" y="720" width="8" height="82" rx="2" fill="#2f6db3"/>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2f6db3" text-anchor="start"><tspan x="306" y="739">Modelos de fundação</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="306" y="757">DINOv3 ViT-S/16 e ViT-B/16 (LoRA)</tspan><tspan x="306" y="774">DINOv3 ConvNeXt-B (ajuste fino)</tspan><tspan x="306" y="791">PanDerm-Base ViT-B/16 (LoRA)</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2f6db3" text-anchor="start"><tspan x="306" y="739">Modelos de fundação (ajuste parcial)</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="306" y="757">DINOv3 ViT-S/16 e ViT-B/16</tspan><tspan x="306" y="774">DINOv3 ConvNeXt-B</tspan><tspan x="306" y="791">PanDerm-Base ViT-B/16</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="middle"><tspan x="475" y="826">validação cruzada em 5 dobras · parada antecipada</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="middle"><tspan x="475" y="847">seleção pela AUC média · retreino com 3 sementes</tspan></text>
 </g>
@@ -354,7 +354,7 @@
 <path d="M19 8v6M29 8v6M19 34v6M29 34v6M8 19h6M8 29h6M34 19h6M34 29h6"/>
 </g>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#33475b" text-anchor="start"><tspan x="910" y="972">Ambiente</tspan><tspan x="910" y="990">de execução</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4a5863" text-anchor="start"><tspan x="870" y="1017">Colab Pro · A100 · 51 GB</tspan><tspan x="870" y="1034">PyTorch, timm, PEFT,</tspan><tspan x="870" y="1051">scikit-learn, imbalanced-learn</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="400" fill="#4a5863" text-anchor="start"><tspan x="870" y="1017">Colab Pro · A100 · 51 GB</tspan><tspan x="870" y="1034">PyTorch, timm,</tspan><tspan x="870" y="1051">scikit-learn, imbalanced-learn</tspan></text>
 </g>
 <g id="plataforma-reprodutibilidade">
 <rect x="1128" y="945" width="260" height="130" rx="10" fill="#ffffff" stroke="#7f93a8" stroke-width="2"/>

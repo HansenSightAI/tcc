@@ -543,19 +543,19 @@ binária supervisionada com transferência de aprendizado.
 		DINOv3 ViT-S
 		                & ViT-S/16; 21 milhões de parâmetros
 		                & Destilação do DINOv3, pré-treinado em imagens gerais
-		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                        \\ \hline
 		DINOv3 ViT-B
 		                & ViT-B/16; 86 milhões de parâmetros
 		                & Destilação do DINOv3, pré-treinado em imagens gerais
-		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                        \\ \hline
 		DINOv3 ConvNeXt-B
 		                & Rede convolucional; 89 milhões de parâmetros
 		                & Destilação do DINOv3, pré-treinado em imagens gerais
-		                & Ajuste fino de todos os pesos e camada linear de classificação.                                                                                                                                                 \\ \hline
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                                                 \\ \hline
 		PanDerm-Base
 		                & ViT-B/16
 		                & 2,1 milhões de imagens clínicas, dermatoscópicas, de corpo inteiro e de dermatopatologia.
-		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                        \\ \hline
 	\end{tabular}
 	% \par\smallskip
 	% \begin{minipage}{\textwidth}
@@ -572,13 +572,13 @@ cerca de 2,1 milhões de imagens dermatológicas \cite{yan2025panderm}.
 A escolha reúne um modelo geral em dois tamanhos, uma arquitetura
 convolucional com o mesmo pré-treino e um modelo do domínio.
 
-Nos três ViTs, a adaptação usará LoRA \cite{hu2022lora}: treinam apenas
-matrizes de baixo posto acrescentadas às projeções de atenção e a camada de
-classificação, e os demais pesos ficam congelados. Na ConvNeXt-B, o ajuste
-fino treina todos os pesos da rede.
+Nos quatro modelos de fundação, a adaptação será o ajuste parcial: os
+últimos blocos da rede e uma camada linear de classificação são treinados,
+e os demais pesos ficam congelados. O número de blocos ajustados será
+escolhido na busca em grade (Subseção~\ref{subsec:hiperparametros}). A mesma
+estratégia nos quatro modelos faz com que as diferenças de desempenho
+reflitam o modelo e o pré-treino, e não a forma de adaptação.
 
-% Nos três ViTs, a adaptação por LoRA \cite{hu2022lora} treina matrizes de
-% baixo posto acrescentadas às projeções de atenção.
 % Em cada modelo de fundação, uma camada linear com uma unidade produzirá um
 % \textit{logit}. O
 % treinamento minimizará a entropia cruzada binária, ponderada pela
@@ -674,7 +674,7 @@ Algoritmo~\ref{alg:procedimento-experimental} resume essa sequência.
 		\ForAll{modelo de fundação}
 		\ForAll{uma das nove combinações de hiperparâmetros previstas para o modelo}
 		\ForAll{dobra, alternando a validação até usar cada uma uma vez}
-		\State Reiniciar o modelo com os pesos pré-treinados de sua origem
+		\State Reiniciar o modelo com os pesos pré-treinados de sua origem e descongelar os últimos blocos da configuração
 		\State Usar quatro dobras no treino e uma na validação; com três dobras, treinar em duas
 		\State Acrescentar ao treino o Derm1M sem imagens relacionadas à validação, ao limiar ou ao teste
 		\State Aplicar aumento de dados somente ao treino
@@ -708,8 +708,8 @@ seleção previstas pelo padrão \textit{Data Science}
 \cite{acmSigsoftDataScience}. A taxa de aprendizado e a capacidade dos
 parâmetros treináveis controlam quanto o modelo se afasta dos pesos
 pré-treinados; valores inadequados podem subajustar ou memorizar uma base
-pequena. Cada arquitetura terá uma grade própria, com o mesmo número de
-configurações para limitar igualmente a quantidade de tentativas.
+pequena. A mesma grade valerá para os quatro modelos de fundação, o que
+limita igualmente a quantidade de tentativas.
 
 Para conter o custo, cada modelo de fundação terá nove configurações,
 formadas por dois hiperparâmetros com três valores cada; os demais ficam
@@ -730,13 +730,12 @@ curva ROC de cada configuração em cada dobra será relatada.
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{1.6cm}|}
 		\hline
 		\textbf{Modelos}                                 & \textbf{Hiperparâmetro} & \textbf{Valores}                                                  & \textbf{Situação} \\ \hline
-		\multirow{3}{=}{DINOv3 ViT-S/16, DINOv3 ViT-B/16 e PanDerm-Base (LoRA)}
-		                                                 & Taxa de aprendizado     & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                          & Buscado           \\ \cline{2-4}
-		                                                 & Posto do LoRA           & 4; 8; 16                                                          & Buscado           \\ \cline{2-4}
-		                                                 & Fator de escala do LoRA & Dobro do posto                                                    & Fixo              \\ \hline
-		\multirow{2}{=}{DINOv3 ConvNeXt-B (ajuste fino)} & Taxa de aprendizado     & $10^{-5}$; $3 \times 10^{-5}$; $10^{-4}$                          & Buscado           \\ \cline{2-4}
-		                                                 & Decaimento de pesos     & 0,01; 0,05; 0,1                                                   & Buscado           \\ \hline
-		\multirow{4}{=}{Todos os modelos de fundação}    & Otimizador              & AdamW                                                             & Fixo              \\ \cline{2-4}
+		\multirow{8}{=}{DINOv3 ViT-S/16, DINOv3 ViT-B/16, DINOv3 ConvNeXt-B e PanDerm-Base}
+		                                                 & Blocos descongelados    & Últimos 2; últimos 4; todos                                       & Buscado           \\ \cline{2-4}
+		                                                 & Taxa de aprendizado     & 0,00001; 0,00003; 0,0001                                          & Buscado           \\ \cline{2-4}
+		                                                 & Camada de classificação & Linear, sempre treinada                                           & Fixo              \\ \cline{2-4}
+		                                                 & Otimizador              & AdamW                                                             & Fixo              \\ \cline{2-4}
+		                                                 & Decaimento de pesos     & 0,05                                                              & Fixo              \\ \cline{2-4}
 		                                                 & Agenda da taxa          & Cosseno                                                           & Fixo              \\ \cline{2-4}
 		                                                 & Tamanho do lote         & 32 fotografias                                                    & Fixo              \\ \cline{2-4}
 		                                                 & Resolução de entrada    & Subseção~\ref{subsec:preprocessamento-arquiteturas}               & Fixo              \\ \hline
@@ -876,7 +875,6 @@ relatados com os resultados.
 	Python 3                             & Linguagem de todos os \textit{scripts} e cadernos                                                                                            \\ \hline
 	Ambiente virtual (conda ou venv)     & Isolamento do ambiente, com arquivo de dependências e versões fixadas                                                                        \\ \hline
 	PyTorch e timm (1.0.20 ou posterior) & Carregamento dos modelos e dos pesos pré-treinados, preparo das imagens, treinamento e inferência                                            \\ \hline
-	PEFT                                 & Adaptação dos ViTs por LoRA                                                                                                                  \\ \hline
 	CUDA e cuDNN                         & Execução do treinamento e da inferência na placa gráfica                                                                                     \\ \hline
 	scikit-learn                         & Validação cruzada estratificada por grupos, Random Forest, classificador trivial, área sob a curva ROC, matriz de confusão e escore de Brier \\ \hline
 	imbalanced-learn                     & SMOTE aplicado apenas ao treino de cada dobra na linha de base                                                                               \\ \hline
@@ -1054,8 +1052,8 @@ autor antes da abertura do teste. As abordagens usarão as mesmas partições
 e regras de elegibilidade dos dados externos; os modelos de fundação e
 Lima terão as mesmas sementes. A máscara será comum, e a resolução e a
 normalização seguirão o preparo descrito para cada modelo. Os modelos de
-fundação terão grades próprias de mesmo tamanho, e Lima manterá sua
-configuração fixa. O teste permanecerá fechado até que modelos e limiares
+fundação terão a mesma estratégia de adaptação e a mesma grade, e Lima
+manterá sua configuração fixa. O teste permanecerá fechado até que modelos e limiares
 sejam fixados. Por fim, a aleatoriedade do treinamento e as
 operações não determinísticas da placa gráfica fazem o mesmo código produzir
 pesos diferentes; as sementes serão fixadas e o retreino será repetido com
