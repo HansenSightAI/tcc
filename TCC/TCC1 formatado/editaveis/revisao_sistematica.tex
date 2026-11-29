@@ -1129,14 +1129,11 @@ sintomas.
 \subsection{Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?}
 \label{subsec:rq7-generalizacao}
 
-A generalização é pouco avaliada nos estudos recuperados: dos
-26 estudos, 8 são revisões, perspectiva ou editorial, 1 é protocolo, 1
-valida externamente um modelo de terceiros e 16 desenvolvem modelo. Em 15 dos 16 estudos que desenvolvem
-modelo, treino e teste vêm da mesma coleta, o que impede medir o
-desempenho em outras condições de captura; só \citeonline{eita2025} testam
-em outra base, com mAP@50 caindo de 91,2 para 82,4, sem informar as classes
-avaliadas, de modo que não há prova de que a hanseníase estivesse nesse
-teste. Em 14 estudos, a
+A generalização é pouco avaliada nos estudos recuperados
+(Figura~\ref{fig:tipos-validacao}). No único teste em outra base, de
+\citeonline{eita2025}, o mAP@50 caiu de 91,2 para 82,4, mas as classes
+avaliadas não foram informadas, de modo que não há prova de que a
+hanseníase estivesse nesse teste. Em 14 estudos, a
 falta de informação sobre a unidade da divisão deixa aberto o vazamento
 entre imagens do mesmo paciente (Subseção~\ref{subsec:rq3-metodos}), e a
 única validação externa, de \citeonline{deps2026}, foi retrospectiva e depende do número
@@ -1150,17 +1147,104 @@ diagnóstico por fotografia. Nenhum estudo relata uso em serviço de saúde:
 só o protocolo de \citeonline{sall2025}, no Senegal, prevê avaliar o
 aplicativo em pacientes.
 
+\begin{figure}[H]
+	\centering
+	\caption{Distribuição dos 26 estudos por abordagem de validação do modelo}
+	\label{fig:tipos-validacao}
+	\begin{tikzpicture}
+		\begin{axis}[
+				xbar,
+				width=0.5\textwidth,
+				height=7.6cm,
+				xmin=0, xmax=18,
+				xlabel={Número de estudos (n = 26)},
+				symbolic y coords={
+						{Revisões, perspectivas e editorial},
+						{Protocolo sem resultados},
+						{Validação externa de modelo de terceiros},
+						{Teste em outra base (classes não informadas)},
+						{Somente na própria base}
+					},
+				ytick=data,
+				yticklabel style={font=\footnotesize, text width=5.2cm, align=right},
+				nodes near coords,
+				nodes near coords align={horizontal},
+				every node near coord/.append style={font=\scriptsize},
+				bar width=14pt,
+				enlarge y limits=0.16,
+				xmajorgrids=true,
+				grid style=dashed
+			]
+			\addplot[fill=teal!65!black, draw=black] coordinates {
+					(8,{Revisões, perspectivas e editorial})
+					(1,{Protocolo sem resultados})
+					(1,{Validação externa de modelo de terceiros})
+					(1,{Teste em outra base (classes não informadas)})
+					(15,{Somente na própria base})
+				};
+		\end{axis}
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
+
 \subsection{Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro?}
 \label{subsec:rq8-veiculos}
 
-Dos 26 estudos, 20 (76,9\%) saíram em periódicos, tanto de saúde, como
-\textit{The Lancet Regional Health -- Americas} \cite{barbieri2022}, quanto de
-computação aplicada, como \textit{SN Computer Science}
-\cite{jitendra2024deep,jitendra2024heuristic,banerjee2023}; cinco (19,2\%) em conferências do IEEE, voltadas a
-desenvolvimento de modelos, segmentação e dispositivos embarcados; e um
-(3,8\%) como capítulo de livro da CRC Press \cite{lima2024skin}. Vinte estudos
-são de 2024 a 2026, 16 deles em periódicos, e a
-Tabela~\ref{tab:estudos-incluidos} traz o veículo de cada estudo.
+A Figura~\ref{fig:veiculos-evolucao} mostra a distribuição dos 26 estudos
+por ano e tipo de veículo, e a Tabela~\ref{tab:estudos-incluidos} traz o
+veículo de cada estudo.
+
+\begin{figure}[H]
+	\centering
+	\caption{Evolução temporal e distribuição dos 26 estudos por tipo de veículo de publicação (2021--2026)}
+	\label{fig:veiculos-evolucao}
+	\begin{tikzpicture}
+		\begin{axis}[
+				ybar,
+				width=0.88\textwidth,
+				height=4.6cm,
+				ymin=0, ymax=7.5,
+				ylabel={Número de publicações},
+				xlabel={Ano de publicação},
+				symbolic x coords={2021, 2022, 2023, 2024, 2025, 2026},
+				xtick=data,
+				nodes near coords,
+				every node near coord/.append style={font=\scriptsize},
+				bar width=8pt,
+				enlarge x limits=0.14,
+				ymajorgrids=true,
+				grid style=dashed,
+				legend style={at={(0.5, 1.08)}, anchor=south, legend columns=3, font=\footnotesize, draw=none}
+			]
+			\addplot[fill=blue!70!black, draw=black] coordinates {
+					(2021, 0)
+					(2022, 2)
+					(2023, 2)
+					(2024, 5)
+					(2025, 5)
+					(2026, 6)
+				};
+			\addplot[fill=orange!80!black, draw=black] coordinates {
+					(2021, 1)
+					(2022, 0)
+					(2023, 1)
+					(2024, 2)
+					(2025, 1)
+					(2026, 0)
+				};
+			\addplot[fill=green!55!black, draw=black] coordinates {
+					(2021, 0)
+					(2022, 0)
+					(2023, 0)
+					(2024, 1)
+					(2025, 0)
+					(2026, 0)
+				};
+			\legend{{Periódico (76,9\%)}, {Conferência (19,2\%)}, {Capítulo de livro (3,8\%)}}
+		\end{axis}
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
 
 \subsection{Rigor da avaliação e desempenho relatado}
 \label{subsec:rigor-desempenho}
