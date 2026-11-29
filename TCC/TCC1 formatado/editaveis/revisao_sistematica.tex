@@ -1274,9 +1274,11 @@ histopatologia (\estudo{E08}), a segmentação de feridas (\estudo{E21} e
 	\multicolumn{5}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
+	\multicolumn{5}{|l|}{\textbf{Com divisão por paciente ou teste externo}} \\ \hline
 	\estudo{E04} & Validação externa de modelo de terceiros; 423 imagens de 208 casos & Casos clinicamente confirmados por especialistas & Só hanseníase: 423 imagens & Sensibilidade Top-5 de 84,9\%; Top-1 de 46,9\% (clássicas) e 30,4\% (reacionais ou atípicas) \\ \hline
 	\estudo{E05} & Paciente; sem teste externo & Dois dermatologistas, à distância ou presencial; confirmação laboratorial só para parte de úlcera de Buruli e bouba & 19 casos (Tarefa 2) & Top-1 de 76,61 a 84,63\%; acerto da hanseníase de 12,0 e 13,0\% (Tarefa 2) \\ \hline
 	\estudo{E13} & Paciente (teste de 40 pacientes); sem teste externo & Biópsia e baciloscopia confirmaram ou excluíram a doença & 40 pacientes (casos positivos não localizados) & Só imagem: acurácia de 66,6\% (validação cruzada); modelos sem imagem: AUC de 96,46 a 98,74\% \\ \hline
+	\multicolumn{5}{|l|}{\textbf{Sem divisão por paciente declarada}} \\ \hline
 	\estudo{E15} & Imagem (inferida); duplicatas removidas; sem teste externo & Dermatologistas ou especialistas na coleta (padrão de referência declarado) & $n = 41$ & Global: sensibilidade top-1 de 80,4\%; hanseníase: 87,8\% \\ \hline
 	\estudo{E06} & Não informada; sem teste externo & Não localizada & Não localizado & Acurácia de 97,24\% \\ \hline
 	\estudo{E18} & Não informada; sem teste externo & Não localizada & Não localizado & Acurácia de 96,6\% \\ \hline
@@ -1287,25 +1289,19 @@ histopatologia (\estudo{E08}), a segmentação de feridas (\estudo{E21} e
 	\estudo{E25} & Imagem (inferida); sem teste externo & Não localizada & Não localizado & Acurácia de 91,3793\% \\ \hline
 	\estudo{E19} & Imagem; sem teste externo & Não localizada (Kaggle) & Não localizado & $F_1$ de 0,9217; acurácia de validação de 0,90 \\ \hline
 	\estudo{E17} & Classe; sem teste externo & Não localizada & Não localizado & Acurácia episódica de 73,13\% \\ \hline
+	\multicolumn{5}{|p{15.5cm}|}{\footnotesize Nenhum estudo reporta intervalo de confiança para o desempenho na hanseníase; \estudo{E13} informa erros-padrão no teste e \estudo{E26}, desvio-padrão entre repetições da validação cruzada.} \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-Os estudos com divisão por paciente ou teste externo (\estudo{E04},
-\estudo{E05} e \estudo{E13}) relatam desempenho por imagem mais modesto
-(66,6\% só com imagem em \estudo{E13}; Top-1 até 84,63\% em \estudo{E05};
-sensibilidade Top-1 de 30,4 a 46,9\% em \estudo{E04}), enquanto os cinco
-com acurácia acima de 95\% (\estudo{E06}, \estudo{E07}, \estudo{E14},
-\estudo{E18} e \estudo{E26}) não declaram divisão por paciente, e
-\estudo{E26} aplica o \textit{SMOTE} antes das dobras
-(Subseção~\ref{subsec:rq3-metodos}); a coincidência não prova vazamento,
-mas não o descarta. Além disso, só quatro estudos descrevem a origem do
-rótulo, a classe hanseníase no teste é pequena (19 casos em \estudo{E05},
-41 imagens em \estudo{E15} e 40 pacientes em \estudo{E13}) e nenhum
-reporta intervalo de confiança para ela, o que torna ininterpretáveis
-diferenças de poucos pontos. Unidade da divisão, origem do rótulo e
-tamanho do teste orientam as decisões do
-Capítulo~\ref{cap:metodologia-experimental}.
+Os estudos com divisão por paciente ou teste externo relatam desempenho
+por imagem mais modesto que os cinco com acurácia acima de 95\%, que não
+declaram divisão por paciente (\estudo{E26} ainda aplica o \textit{SMOTE}
+antes das dobras; Subseção~\ref{subsec:rq3-metodos}); a coincidência não
+prova vazamento, mas não o descarta. Com a classe hanseníase pequena no
+teste e sem intervalos de confiança, diferenças de poucos pontos não são
+interpretáveis. Unidade da divisão, origem do rótulo e tamanho do teste
+orientam as decisões do Capítulo~\ref{cap:metodologia-experimental}.
 
 \section{Limitações da revisão}
 \label{sec:limitacoes-revisao}
