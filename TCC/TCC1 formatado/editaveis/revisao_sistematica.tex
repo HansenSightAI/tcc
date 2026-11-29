@@ -110,7 +110,7 @@ questões secundárias (RQ1 a RQ8).
 
 A Tabela~\ref{tab:desvios-kitchenham} reúne as adaptações em relação a
 \citeonline{kitchenham2007}. Duas delas afetam a interpretação dos
-resultados: a busca assistida por IA não permite estimar a cobertura, e a
+resultados: a cobertura da busca assistida por IA não foi estimada, e a
 ausência de avaliação formal de qualidade impede ponderar os estudos. Em
 lugar da avaliação formal, aplicou-se uma checagem dirigida da unidade da
 divisão entre treino e teste, da existência de teste externo e do risco de
@@ -299,11 +299,15 @@ referências; o documento dessa busca complementar foi criado em 25 de
 setembro de 2026. O \textit{prompt}, as consultas geradas pelo Consensus
 e as listas retornadas estão registrados no
 Apêndice~\ref{apend:registro-busca}, o que permite repetir o procedimento.
-Como as ferramentas recuperam por similaridade e evoluem entre versões, uma
-nova execução pode retornar listas diferentes; por isso as listas obtidas
-foram preservadas. As saídas das ferramentas não identificam as bases
-consultadas, o que impede estimar a cobertura. Não houve busca manual nem
-verificação das referências dos estudos incluídos.
+Segundo sua documentação, o Consensus busca em uma base de mais de 400
+milhões de artigos revisados por pares, formada por dados do Semantic
+Scholar e do OpenAlex e por coleta própria na \textit{web} acadêmica, que
+inclui os periódicos indexados no PubMed e é atualizada semanalmente
+\cite{consensus2026database}. Como essa base é atualizada e as ferramentas
+recuperam por similaridade, uma nova execução pode retornar listas
+diferentes; por isso as listas obtidas foram preservadas. A cobertura da
+busca em relação à literatura sobre o tema não foi estimada. Não houve
+busca manual nem verificação das referências dos estudos incluídos.
 
 \section{Seleção dos estudos}
 \label{sec:execucao-busca-selecao}
