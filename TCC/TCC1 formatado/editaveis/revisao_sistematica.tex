@@ -1040,7 +1040,7 @@ por exemplo, em \citeonline{yotsu2023}, \citeonline{gawali2024} e
 	\fonte{Autores.}
 \end{figure}
 
-A Tabela~\ref{tab:modelos-resumo} lista os itens com três ou mais
+A Figura~\ref{fig:modelos-resumo} mostra os itens com três ou mais
 ocorrências nos 16 estudos com aplicação direta em imagens, que excluem
 \estudo{E08} (inventário completo na Tabela~\ref{tab:frequencia-modelos},
 Apêndice~\ref{apend:inventario-modelos}): U-Net inclui a adaptação de
@@ -1048,30 +1048,42 @@ Apêndice~\ref{apend:inventario-modelos}): U-Net inclui a adaptação de
 multinível e a otimizada por buraco negro. O estudo \estudo{E08} compara
 \textit{Random Forest}, SVM, rede neural artificial, árvore de decisão e
 regressão logística em microfotografias \cite{vargasclavijo2025}. Um
-estudo pode somar em várias linhas, e a frequência não indica desempenho.
+estudo pode somar em várias colunas, e a frequência não indica desempenho.
 
-\begingroup
-\begin{longtable}{|l|c|l|}
-	\caption{Modelos e componentes com maior ocorrência nos estudos analisados}\label{tab:modelos-resumo} \\
-	\hline
-	\textbf{Modelo ou componente}     & \textbf{Estudos (n/16)} & \textbf{Identificadores} \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:modelos-resumo} (continuação)}} \\
-	\hline
-	\textbf{Modelo ou componente}     & \textbf{Estudos (n/16)} & \textbf{Identificadores} \\ \hline
-	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\endlastfoot
-	Random Forest                     & 4/16                    & \estudo{E06,E13,E18,E26} \\ \hline
-		SVM / Multi-SVM                   & 3/16                    & \estudo{E06,E07,E25} \\ \hline
-		ResNet-101                        & 3/16                    & \estudo{E06,E21,E25}     \\ \hline
-		VGG-16                            & 3/16                    & \estudo{E05,E19,E24}     \\ \hline
-		U-Net, incluindo adaptação        & 3/16                    & \estudo{E06,E21,E22}     \\ \hline
-		Inception V3                      & 3/16                    & \estudo{E17,E24,E26}     \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+\begin{figure}[H]
+	\centering
+	\caption{Modelos e componentes com maior ocorrência nos estudos analisados}
+	\label{fig:modelos-resumo}
+	\begin{tikzpicture}
+		\begin{axis}[
+				ybar,
+				width=\textwidth,
+				height=6cm,
+				ymin=0, ymax=5,
+				ytick={0,1,2,3,4,5},
+				ylabel={Estudos (n = 16)},
+				xtick={1,2,3,4,5,6},
+				xticklabels={
+						{Random Forest\\(E06, E13,\\E18, E26)},
+						{SVM / Multi-SVM\\(E06, E07, E25)},
+						{ResNet-101\\(E06, E21, E25)},
+						{VGG-16\\(E05, E19, E24)},
+						{U-Net, incluindo\\adaptação\\(E06, E21, E22)},
+						{Inception V3\\(E17, E24, E26)}
+					},
+				xticklabel style={align=center, font=\scriptsize, text width=2.2cm},
+				enlarge x limits=0.1,
+				bar width=22pt,
+				nodes near coords,
+				every node near coord/.append style={font=\footnotesize},
+				ymajorgrids=true,
+				grid style=dashed
+			]
+			\addplot[fill=blue!65!black, draw=black] coordinates {(1,4) (2,3) (3,3) (4,3) (5,3) (6,3)};
+		\end{axis}
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
 
 Os classificadores tradicionais incluem SVM otimizada \cite{nyatte2022},
 Multi-SVM com descritores de textura \cite{banerjee2023}, SVM, Random
