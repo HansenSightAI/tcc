@@ -7,14 +7,17 @@ Este trabalho reuniu as evidências sobre a \textbf{avaliação de modelos de vi
 	associadas à hanseníase}, conforme a questão norteadora da
 Subseção~\ref{subsec:questao-norteadora}, e, com base nas lacunas
 encontradas, planejou um estudo de ciência de dados para avaliar modelos de fundação
-ao lado de duas linhas de base.
+ao lado de duas linhas de base. Esse estudo é uma avaliação retrospectiva em
+coleções públicas e não substitui a validação externa e prospectiva, que
+permanece como etapa posterior.
 
 \section{Atividades realizadas}
 \label{sec:atividades-realizadas}
 
-Os objetivos específicos definidos na Seção~\ref{objetivos} foram
-atendidos pela revisão estruturada e pelo planejamento do estudo, como
-resume a Tabela~\ref{tab:situacao-objetivos}.
+Os objetivos específicos 1 a 5, definidos na Seção~\ref{objetivos}, foram
+atendidos pela revisão estruturada, e o objetivo 6, pelo planejamento do
+estudo, cuja execução está prevista para a segunda etapa, como resume a
+Tabela~\ref{tab:situacao-objetivos}.
 
 \begingroup
 \footnotesize
@@ -36,6 +39,7 @@ resume a Tabela~\ref{tab:situacao-objetivos}.
 	3. Sistematizar os procedimentos de avaliação, as métricas e os resultados                      & Concluído         & Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq4-metricas}                                                \\ \hline
 	4. Examinar as evidências de generalização e de desempenho por tom de pele                      & Concluído         & Subseções~\ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}                                      \\ \hline
 	5. Identificar limitações e lacunas que fundamentem o planejamento de uma avaliação futura      & Concluído         & Seção~\ref{sec:resultados-revisao} e Capítulo~\ref{cap:metodologia-experimental}                              \\ \hline
+	6. Planejar, segundo o padrão \textit{Data Science} da ACM SIGSOFT, um estudo de ciência de dados para avaliar modelos de fundação na distinção entre fotografias de hanseníase e de outras condições de pele & Planejado & Capítulo~\ref{cap:metodologia-experimental}; execução prevista para a segunda etapa \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -43,49 +47,125 @@ resume a Tabela~\ref{tab:situacao-objetivos}.
 \section{Resultados obtidos}
 \label{sec:conclusoes}
 
-A revisão estruturada incluiu 26 estudos, dos quais 17 são estudos
-primários com resultados (Capítulo~\ref{cap:revisao-literatura}). Predominam
-as redes convolucionais treinadas por transferência, ao lado de
-classificadores tradicionais aplicados a descritores de textura ou a
-atributos extraídos por redes profundas. A maior parte dos estudos avalia o
-desempenho em uma única divisão da própria base: 14 dos 16 que desenvolvem
-modelos usam essa divisão, apenas 2 declaram separar os dados por paciente e
-só um testa o modelo em outra base, o que pode inflar os indicadores por
-vazamento \cite{kapoor2023}. A acurácia e a sensibilidade são as métricas
-mais relatadas, enquanto a acurácia balanceada e a calibração não aparecem;
-os estudos que isolam a hanseníase relatam sensibilidade bem inferior aos
-indicadores globais; e nenhum dos 17 estudos com dados reporta desempenho
-por tom de pele. Como bases, classes e procedimentos diferem e há
-sobreposição de origem entre conjuntos públicos, os resultados relatados não
-podem ser comparados numericamente.
+A revisão estruturada partiu de 129 registros identificados, dos quais 11
+eram duplicatas; dos 118 triados por um revisor, 26 foram selecionados e 1
+foi acrescentado por outros métodos (E26). Dos 27 estudos lidos na íntegra,
+26 foram incluídos, e 17 deles são estudos primários com resultados
+(Capítulo~\ref{cap:revisao-literatura}). Predomina o uso de redes profundas
+(15 de 16 estudos com aplicação direta), e a transferência de aprendizado
+aparece em 7; os classificadores tradicionais, em 8, são aplicados a
+descritores de textura ou a atributos extraídos por redes profundas.
+
+Dos 16 estudos que desenvolvem e avaliam modelos, 14 usam um conjunto de teste
+reservado da própria coleção, 4 deles com validação cruzada no desenvolvimento
+e 1 também com teste em outra base. Apenas 2 declaram separar as imagens por
+paciente; nos demais, a unidade da divisão não é informada, e isso não permite
+descartar o vazamento entre fotografias do mesmo paciente, que pode inflar os
+indicadores \cite{kapoor2023}. O único estudo que testa o modelo em outra
+base, cuja segunda coleção é a HAM10000, não informa as classes testadas nem
+demonstra a presença da hanseníase nessa coleção. A acurácia e a sensibilidade
+são as métricas mais relatadas, enquanto a acurácia balanceada e a calibração
+não aparecem. Em um dos estudos que relatam resultado por classe
+\cite{yotsu2023}, o acerto da hanseníase (12\% e 13\%) foi muito inferior ao
+global (77\% e 80\%); em outro \cite{pons2026}, a sensibilidade \textit{top}-1
+da doença (87,8\%) superou a global (80,4\%). Indicadores globais ou \textit{top}-$k$
+podem, portanto, esconder o desempenho na doença. Nenhum dos 17 estudos com
+dados reporta desempenho por tom de pele. Como bases, classes e procedimentos
+diferem e há sobreposição de origem entre conjuntos públicos, os resultados
+relatados não podem ser comparados numericamente.
+
+\section{Resposta à questão norteadora}
+\label{sec:resposta-questao}
+
+A questão norteadora (Subseção~\ref{subsec:questao-norteadora}) pergunta como
+avaliar o desempenho desses modelos. As lacunas da revisão indicam seis
+requisitos para que o resultado seja interpretável: (i) dividir os dados por
+grupo ou paciente, de modo que fotografias da mesma pessoa ou lesão não
+estejam ao mesmo tempo no treino e no teste; (ii) relatar o resultado
+específico da hanseníase, além das medidas globais; (iii) adotar uma medida
+robusta ao desequilíbrio entre classes; (iv) avaliar a calibração dos
+escores; (v) testar em outra coleção, independente da usada no
+desenvolvimento; e (vi) estratificar o desempenho por tom de pele. Esses
+requisitos derivam dos estudos revisados, e não de um padrão estabelecido,
+e atendê-los não demonstra utilidade em serviços de saúde.
 
 O planejamento do Capítulo~\ref{cap:metodologia-experimental} responde a
-essas lacunas. Ele define a fotografia como unidade de avaliação, mantém
+parte dessas lacunas, como mostra a Tabela~\ref{tab:lacunas-decisoes}. Ele
+define a fotografia como unidade de avaliação, mantém
 fotografias relacionadas no mesmo grupo em todas as partições, seleciona as
 configurações por validação cruzada estratificada por grupos, adota a
 acurácia balanceada como medida principal, relata intervalos por
 \textit{bootstrap} de grupos para cada abordagem, avalia modelos de fundação
-ainda não testados em hanseníase e inclui como linhas de base um
-classificador trivial e a reprodução de uma abordagem da literatura.
+ainda não testados em hanseníase entre os estudos revisados e inclui como linhas de base um
+classificador trivial e a reprodução de uma abordagem da literatura. O teste
+externo depende do acesso ao AI4Leprosy, e a estratificação por tom de pele
+não é tratada.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{4.7cm}|}
+	\caption{Lacunas da revisão, decisões do planejamento e cobertura}\label{tab:lacunas-decisoes} \\
+	\hline
+	\textbf{Lacuna da revisão} & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}} & \textbf{Cobertura} \\ \hline
+	\endfirsthead
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:lacunas-decisoes} (continuação)}} \\
+	\hline
+	\textbf{Lacuna da revisão} & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}} & \textbf{Cobertura} \\ \hline
+	\endhead
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	Unidade da divisão não informada em 14 dos 16 estudos; risco de vazamento & Fotografias relacionadas no mesmo grupo em todas as partições; validação cruzada por grupos & Parcial: as fontes não identificam pacientes, e o agrupamento por similaridade reduz, mas não elimina, a dependência \\ \hline
+	Medidas globais podem esconder o desempenho na hanseníase & Sensibilidade, especificidade e área sob a curva ROC da classe positiva, com intervalos de 95\% & Total \\ \hline
+	Acurácia balanceada não aparece nos estudos & Acurácia balanceada como medida principal & Total \\ \hline
+	Calibração não avaliada & Escore de Brier e erro esperado de calibração, com diagrama de confiabilidade & Total \\ \hline
+	Teste em outra base raro e sem hanseníase demonstrada & Teste interno à base principal; repetição no AI4Leprosy se o acesso for concedido & Não, por ora: condicionada ao acesso ao AI4Leprosy \\ \hline
+	Nenhum estudo reporta desempenho por tom de pele & Dimensão complementar, não tratada no planejamento & Não \\ \hline
+	Resultados não comparáveis numericamente entre estudos & Mesmo teste reservado para todas as abordagens; reprodução de uma abordagem da literatura & Parcial: a comparação direta com os demais estudos é impraticável \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
 
 \section{Limitações}
 \label{sec:limitacoes}
 
-Na revisão, a \textit{string} booleana retornou 1.342 artigos na Scopus
-mesmo após diversos ajustes, e a busca principal foi feita com o Consensus e
+Na revisão, a \textit{string} booleana retornou 1.342 artigos na Scopus,
+volume inflado por termos genéricos da \textit{string} e enviesado pelos
+filtros de área e de tipo de fonte (Seção~\ref{subsec:picoc-string-busca}), e a busca principal foi feita com o Consensus e
 o Claude, ferramentas que recuperam publicações por similaridade e não
 expõem integralmente seus critérios internos; isso limita a
 reprodutibilidade da busca e pode ter deixado estudos de fora
 (Apêndice~\ref{apend:registro-busca}). As sugestões do Jev Reviewer
-divergiram das decisões em boa parte dos incluídos, e a documentação não
-permite afirmar que os dois pesquisadores avaliaram todos os registros de
-forma independente (Seção~\ref{sec:execucao-busca-selecao}). A formulação
+divergiram das decisões em boa parte dos incluídos, e a triagem foi feita por
+um revisor, sem avaliação independente por um segundo pesquisador
+(Seção~\ref{sec:execucao-busca-selecao}). A formulação
 preservada do critério CI03 está truncada, a extração depende do que os
 artigos relatam, e a heterogeneidade dos estudos permitiu apenas uma síntese
-descritiva, sem metanálise.
+descritiva, sem metanálise. Não houve avaliação formal de qualidade nem de
+risco de viés dos estudos incluídos, nem busca nas referências e citações dos
+incluídos; estudos citados por \citeonline{fernandes2024} e
+\citeonline{andrade2025} não foram recuperados pela busca.
 
-No planejamento, o estudo usará o 31 CSD e o Our Normal Skin como base principal, com o Derm1M
-apenas no treino, porém faltam identificadores de pacientes nas duas fontes e  o teste será interno à base principal.
-Além disso, a tarefa é binária e não distingue as formas clínicas da hanseníase, e a
-análise de predição seletiva é exploratória. As
-demais ameaças estão discutidas na Subseção~\ref{sec:validade-avaliacao-empirica}.
+No planejamento, o estudo usará o 31 CSD e o Our Normal Skin como base
+principal, com o subconjunto de hanseníase do Derm1M apenas no treino, porém
+faltam identificadores de pacientes nas três fontes, e o teste será interno à
+base principal. A tarefa é binária e não distingue as formas clínicas da
+hanseníase. A classe negativa não contém vários diagnósticos diferenciais
+(Tabela~\ref{tab:formas-hanseniase}), e a classe positiva não tem a forma
+indeterminada. Os rótulos vêm da anotação das fontes, e não de confirmação
+clínica, baciloscopia ou biópsia, de modo que o desempenho expressa a
+concordância com essa anotação. O estudo também não avalia equidade por tom
+de pele, pois as fontes não o documentam de forma sistemática, e seus
+resultados não indicam desempenho equivalente entre tons. A análise de
+predição seletiva é exploratória. As demais ameaças estão discutidas na
+Subseção~\ref{sec:validade-avaliacao-empirica}.
+
+\section{Próximos passos}
+\label{sec:proximos-passos}
+
+Na segunda etapa, serão executados a curadoria das três fontes, com a
+composição final das classes e as contagens de fotografias e de grupos por
+partição; o congelamento dos modelos, das configurações e dos limiares antes
+do teste; e a avaliação única de todas as abordagens no teste reservado. Se o
+acesso ao AI4Leprosy for concedido, a avaliação será repetida nessa coleção.

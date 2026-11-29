@@ -13,17 +13,18 @@ do Brasil.
 
 A hanseníase é uma doença infecciosa causada principalmente pelo
 \textit{Mycobacterium leprae} e integra o grupo das doenças tropicais
-negligenciadas, conforme \citeonline{ahikpa2025}. Segundo
-\citeonline{barbieri2022}, a doença atinge sobretudo populações com pouco
-acesso a serviços. Suas manifestações cutâneas incluem manchas
-e úlceras (Figura~\ref{fig:lesoes-hanseniase}).
+negligenciadas \cite{ahikpa2025}. Segundo \citeonline{barbieri2022}, atinge
+sobretudo populações com pouco acesso a serviços. Entre suas manifestações
+cutâneas estão as manchas, e o dano neural pode causar complicações como a
+úlcera plantar (Figura~\ref{fig:lesoes-hanseniase}).
 
 \begin{figure}[htbp]
 	\centering
-	\caption{Lesões cutâneas na hanseníase: úlcera em estágio avançado (à esquerda) e mancha hipocrômica (à direita)}
+	% A úlcera plantar do painel 2e de Yotsu et al. (2023) é rotulada "Leprosy" pelos autores; o artigo não a descreve como neuropática. [A CONFERIR: classificação clínica da úlcera pelos autores/orientadores]
+	\caption{Fotografias rotuladas como hanseníase: úlcera plantar, complicação do dano neural (à esquerda), e mancha hipocrômica (à direita)}
 	\label{fig:lesoes-hanseniase}
 	\includegraphics[height=3.2cm]{figuras/hanseniase_yotsu2023_fig2e.png}\hspace{0.8cm}\includegraphics[height=3.2cm]{figuras/hanseniase_yotsu2023_fig2f.png}
-	\fonte{Adaptado de \citeonline{yotsu2023}, painéis 2e e 2f (licença CC BY 4.0).}
+	\fonte{Adaptado de \citeonline{yotsu2023}, painéis 2e e 2f, exemplos de predições incorretas do modelo desses autores (licença CC BY 4.0).}
 \end{figure}
 
 Segundo dados da \citeonline{oms2026gho}, em 2025 foram registrados
@@ -38,11 +39,14 @@ controle da doença. A hanseníase constitui, assim, um desafio para a
 identificação oportuna de casos e o acompanhamento das pessoas afetadas.
 Em sua revisão da literatura, \citeonline{fernandes2024} destacam que
 o diagnóstico se baseia principalmente na avaliação clínica e que a semelhança com outras
-condições dermatológicas pode dificultar o reconhecimento da doença. Em
-países de baixa e média renda, os profissionais da linha de frente muitas
-vezes não têm formação em dermatologia, e a Organização Mundial da Saúde
-disponibilizou um aplicativo de apoio a esses profissionais, conforme
-descrevem \citeonline{pons2026}. Nesse contexto, a investigação de recursos
+condições dermatológicas pode dificultar o reconhecimento da doença. Segundo
+\citeonline{pons2026}, em países de baixa e média renda os profissionais da
+linha de frente muitas vezes não têm formação em dermatologia, e a OMS
+disponibilizou um aplicativo de apoio a esses profissionais. No Brasil, o
+relatório epidemiológico da \citeonline{oms2026wer} registra, em 2025, 82,4\%
+dos casos novos como multibacilares e 10,8\% com grau 2 de incapacidade
+física no momento da detecção, contra 5,6\% no mundo, indicador que sinaliza
+detecção tardia. Nesse contexto, a investigação de recursos
 computacionais para analisar manifestações cutâneas pode ampliar as
 possibilidades de suporte aos profissionais de saúde, desde que sua
 avaliação considere as características da tarefa e da população de
@@ -83,7 +87,8 @@ interesse.
 				};
 		\end{axis}
 	\end{tikzpicture}
-	\fonte{Autores.}
+	\fonte{Elaborada pelos autores com dados da \citeonline{oms2026gho}. O período da
+		Índia vai de abril de 2025 a março de 2026 \cite{oms2026wer}.}
 \end{figure}
 
 A análise automatizada de imagens dermatológicas tem sido investigada
@@ -128,7 +133,7 @@ reconhecem limitações na diversidade dos dados e apontam a ampliação da
 representação de pessoas com tons de pele mais escuros como uma direção
 de trabalho futuro.
 
-Esses estudos nos motivaram a investigar como o desempenho dos modelos é
+Esses estudos motivam a investigação de como o desempenho dos modelos é
 definido, mensurado e interpretado. Para o presente trabalho, a
 avaliação compreende os resultados preditivos relativos à tarefa, os
 procedimentos empregados para obtê-los e as evidências disponíveis sobre
@@ -187,44 +192,42 @@ dermatológicas associadas à hanseníase, no contexto de apoio à triagem
 na rede pública de saúde do Brasil, considerando a tarefa realizada, as
 características dos dados e os limites de generalização dos resultados.
 A comparação entre tons de pele será examinada quando houver informações
-disponíveis, como uma dimensão complementar da avaliação. A revisão em
-andamento buscará sistematizar essas informações e identificar os
-aspectos que precisam ser considerados no planejamento de avaliações
-futuras.
+disponíveis, como uma dimensão complementar da avaliação. A revisão buscou
+sistematizar essas informações e identificar os aspectos que precisam ser
+considerados no planejamento de avaliações futuras.
 
 \section{Questão de pesquisa}\label{gqm-adaptado-e-questuxe3o-de-pesquisa}
 
 \subsection{GQM adaptado}
 
 O objetivo de análise foi organizado por meio de um GQM adaptado
-\cite{basili1994,wohlin2024}, que
-explicita o objeto, o propósito, o foco, o ponto de vista e o contexto
-da investigação. O quadro orienta a definição da questão de pesquisa e
-das medidas a serem extraídas dos estudos.
+\cite{basili1994,wohlin2024}, que explicita o objeto, o propósito, o foco, o
+ponto de vista e o contexto da investigação (Tabela~\ref{tab:gqm-adaptado}). A
+tabela orienta a definição da questão de pesquisa e das medidas a serem
+extraídas dos estudos.
 
-	{\def\LTcaptype{none} % do not increment counter
-		\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5000}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5000}}|}
-			\hline
-			\begin{minipage}[b]{\linewidth}\raggedright
-				Característica
-			\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-				                 Valor
-			                 \end{minipage}                                   \\ \hline
-			\endhead
-
-			\endlastfoot
-			\textbf{Analisar}                           & Modelos de visão computacional aplicados à
-			identificação de manifestações dermatológicas.                                                \\ \hline
-			\textbf{Com o propósito de}                 & Avaliar o desempenho dos modelos aplicados
-			à identificação de padrões em imagens de pele.                                                \\ \hline
-			\textbf{Com foco em}                        & Identificação de características patológicas de
-			hanseníase.                                                                                   \\ \hline
-			\textbf{Do ponto de vista de}               & Pesquisadores das áreas de Engenharia de
-			Software e da Medicina.                                                                       \\ \hline
-			\textbf{No contexto de}                     & Apoio à triagem de hanseníase na rede pública
-			de saúde do Brasil.                                                                           \\ \hline
-		\end{longtable}
-	}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
+	\caption{Objetivo de análise organizado pelo GQM adaptado}\label{tab:gqm-adaptado} \\
+	\hline
+	\textbf{Característica}       & \textbf{Valor}                                                                      \\ \hline
+	\endfirsthead
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-adaptado} (continuação)}}                       \\
+	\hline
+	\textbf{Característica}       & \textbf{Valor}                                                                      \\ \hline
+	\endhead
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                         \\
+	\endfoot
+	\endlastfoot
+	\textbf{Analisar}             & Modelos de visão computacional aplicados à identificação de manifestações dermatológicas. \\ \hline
+	\textbf{Com o propósito de}   & Avaliar o desempenho dos modelos aplicados à identificação de padrões em imagens de pele. \\ \hline
+	\textbf{Com foco em}          & Identificação de características patológicas de hanseníase.                              \\ \hline
+	\textbf{Do ponto de vista de} & Pesquisadores das áreas de Engenharia de Software e da Medicina.                         \\ \hline
+	\textbf{No contexto de}       & Apoio à triagem de hanseníase na rede pública de saúde do Brasil.                        \\ \hline
+\end{longtable}
+\endgroup
 \fonte{Adaptado de \citeonline{basili1994} e \citeonline{wohlin2024}.}
 
 \subsection{Questão norteadora}\label{subsec:questao-norteadora}
@@ -243,8 +246,8 @@ O GQM adaptado orienta a formulação da questão de pesquisa principal deste tr
 Analisar a avaliação de desempenho de modelos de visão computacional
 aplicados à identificação de padrões associados à hanseníase em imagens
 de pele, a partir das evidências observadas na literatura, visando
-fundamentar seu uso em apoio à triagem na rede pública de saúde do
-Brasil.
+fundamentar a avaliação de modelos destinados ao apoio à triagem na rede
+pública de saúde do Brasil.
 
 \subsection{Objetivos específicos}\label{objetivos-especuxedficos}
 
@@ -270,7 +273,49 @@ Brasil.
 	      Identificar limitações e lacunas que fundamentem o planejamento de uma
 	      avaliação futura de modelos no contexto de apoio à triagem na rede
 	      pública de saúde do Brasil.
+	\item
+	      Planejar, segundo o padrão \textit{Data Science} da
+	      \textit{Association for Computing Machinery Special Interest Group on
+		      Software Engineering} (ACM SIGSOFT), um estudo de ciência de dados para
+	      avaliar modelos de fundação na distinção entre fotografias de
+	      hanseníase e de outras condições de pele.
 \end{enumerate}
+
+\section{Contribuições e recorte}\label{sec:contribuicoes}
+
+O trabalho oferece quatro contribuições:
+
+\begin{enumerate}
+	\def\labelenumi{\arabic{enumi}.}
+	\tightlist
+	\item
+	      um mapa das práticas de avaliação em 26 estudos sobre visão
+	      computacional e hanseníase, que registra tarefas, conjuntos de dados,
+	      procedimentos, métricas e evidências de generalização;
+	\item
+	      um conjunto de requisitos de avaliação derivado das lacunas dessa
+	      revisão (Capítulo~\ref{cap:conclusoes});
+	\item
+	      um protocolo pré-especificado, com divisão por grupos de fotografias
+	      relacionadas, limiar definido em partição própria e teste reservado
+	      avaliado uma única vez (Capítulo~\ref{cap:metodologia-experimental});
+	\item
+	      o plano de avaliação de modelos de fundação ainda não testados em
+	      hanseníase entre os estudos revisados.
+\end{enumerate}
+
+O recorte do estudo planejado tem três escolhas. A primeira é a fotografia
+clínica, entre as imagens de lesões cutâneas que a maior parte dos estudos
+reunidos por \citeonline{fernandes2024} utiliza. A segunda é a classificação binária entre
+hanseníase e outras condições de pele, que permite relatar o resultado
+específico da doença, e não apenas o desempenho global
+\cite{yotsu2023}, e que corresponde à dificuldade clínica de distinguir a
+hanseníase de condições semelhantes \cite{fernandes2024}. A terceira é o
+uso de modelos de fundação, pré-treinados em grandes coleções de imagens, um
+deles voltado à dermatologia \cite{yan2025panderm}, cuja avaliação em
+hanseníase não consta nos estudos revisados. Ficam fora do recorte outras
+modalidades, como microfotografias e dados clínicos, e outras tarefas, como
+segmentação e detecção de lesões.
 
 \section{Metodologia}
 
@@ -294,7 +339,7 @@ parágrafos seguintes descrevem as escolhas deste trabalho em cada ponto.
 	\centering
 	\caption{Estrutura de decisão para a escolha do desenho de pesquisa}
 	\label{fig:estrutura-decisao}
-	\resizebox{\textwidth}{!}{%
+	\resizebox{0.985\textwidth}{!}{%
 		\begin{tikzpicture}[
 			grupo/.style={draw=blue!45!black, thick, fill=blue!7},
 			titulo/.style={font=\footnotesize\bfseries, align=center, inner sep=1pt},
@@ -419,14 +464,17 @@ limitações reunidas no primeiro estudo, em especial as relativas aos dados, ao
 procedimentos de avaliação e à generalização, fundamentam a formulação da
 questão específica e o planejamento apresentado no
 Capítulo~\ref{cap:metodologia-experimental}, que descreve os modelos de
-fundação e as linhas de base avaliados.
+fundação e as linhas de base avaliados. Esse estudo é uma avaliação
+retrospectiva em coleções públicas de fotografias. Constitui, portanto, um
+primeiro degrau, anterior à validação externa e à validação prospectiva, e não
+equivale a uma validação em contexto assistencial.
 
 \section{Organização do trabalho}
 \label{sec:organizacao}
 
 Este trabalho está organizado em cinco capítulos. O primeiro apresenta o
-contexto, o problema de pesquisa, a questão norteadora, os objetivos e a
-metodologia. O segundo reúne os fundamentos sobre pesquisa empírica,
+contexto, o problema de pesquisa, a questão norteadora, os objetivos, as
+contribuições, a metodologia e o cronograma (Seção~\ref{sec:cronograma-fluxo}). O segundo reúne os fundamentos sobre pesquisa empírica,
 ciência de dados, hanseníase, visão computacional e avaliação de modelos.
 O terceiro apresenta a
 revisão estruturada da literatura: o planejamento e o protocolo, a estratégia
@@ -436,8 +484,10 @@ planejamento do estudo utilizando ciência de dados, incluindo a curadoria e o
 particionamento por grupos, a configuração experimental, a validação cruzada
 e a seleção dos modelos no desenvolvimento, as linhas de base, a
 instrumentação, a avaliação de todas as abordagens no teste reservado e as ameaças à
-validade. O quinto apresenta as atividades realizadas, os resultados obtidos e as
-limitações. Ao final, são apresentadas as referências e os apêndices.
+validade. O quinto apresenta as atividades realizadas, os resultados obtidos e a
+resposta à questão norteadora, com a cobertura das lacunas pelo planejamento,
+as limitações e os próximos passos. Ao final, são apresentadas as referências e
+os apêndices.
 
 \section{Cronograma e fluxo de atividades}
 \label{sec:cronograma-fluxo}
@@ -449,14 +499,15 @@ tempo.
 \subsection{Atividades da primeira etapa}
 \label{subsec:atividades-primeira-etapa}
 
-Esta subseção descreve as atividades realizadas na Primeira Etapa da
-Monografia, no segundo semestre de 2026. A
+Esta subseção descreve as atividades realizadas e previstas na Primeira Etapa
+da Monografia, no segundo semestre de 2026; a revisão final e a apresentação à
+banca são as atividades previstas. A
 Figura~\ref{fig:fluxo-primeira-etapa} apresenta essas atividades em forma de
 fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 
 \begin{figure}[H]
 	\centering
-	\caption{Fluxo de Atividades Realizadas na Primeira Etapa da Monografia}
+	\caption{Fluxo de Atividades Realizadas e Previstas na Primeira Etapa da Monografia}
 	\label{fig:fluxo-primeira-etapa}
 	\begingroup
 	\definecolor{ganttMedio}{HTML}{7FC2E3}
@@ -483,8 +534,8 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		\node[grupoB] (a5) at (14.00,0) {Síntese e revisão\\das evidências};
 		\node[grupoB] (a6) at (14.00,-2.5) {Planejamento\\do estudo};
 		\node[grupoC] (a7) at (10.95,-2.5) {Redação da\\monografia};
-		\node[grupoC] (a8) at (7.90,-2.5) {Revisão e\\correções finais};
-		\node[grupoC] (a9) at (4.85,-2.5) {Apresentação\\à banca};
+		\node[grupoC, draw=ganttMedio, densely dashed, very thick] (a8) at (7.90,-2.5) {Revisão e\\correções finais};
+		\node[grupoC, draw=ganttMedio, densely dashed, very thick] (a9) at (4.85,-2.5) {Apresentação\\à banca};
 		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (2.4,-2.5) {};
 		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
 
@@ -518,12 +569,12 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		}
 	\end{tikzpicture}
 	\endgroup
-	\fonte{Autores.}
+	\fonte{Autores. As atividades com contorno tracejado (revisão e correções finais; apresentação à banca) estão previstas.}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\caption{Cronograma das Atividades Realizadas na Primeira Etapa da Monografia (2026.2)}
+	\caption{Cronograma das Atividades Realizadas e Previstas na Primeira Etapa da Monografia (2026.2)}
 	\label{fig:cronograma-tcc1}
 	\begingroup
 	\definecolor{ganttClaro}{HTML}{B8DBEC}
@@ -572,29 +623,33 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		{Síntese e revisão das evidências}/{outubro e novembro}/2026-10-26/2026-11-06/ganttAzul,
 		{Planejamento do estudo}/{novembro}/2026-11-06/2026-11-13/ganttAzul,
 		{Redação da monografia}/{novembro e dezembro}/2026-11-16/2026-12-04/ganttEscuro,
-		{Revisão e correções finais}/{dezembro}/2026-12-07/2026-12-14/ganttEscuro,
-		{Apresentação à banca}/{dezembro}/2026-12-15/2026-12-18/ganttEscuro%
+		{Revisão e correções finais}/{dezembro, prevista}/2026-12-07/2026-12-14/ganttEscuro,
+		{Apresentação à banca}/{dezembro, prevista}/2026-12-15/2026-12-18/ganttEscuro%
 		}{
 		\diaCronograma{\inicio}{\esquerda}
 		\diaCronograma{\fim+1}{\direita}
 		\node[rotulo,xshift=-0.38\linewidth] at (0,-\linha)
 		{\textbf{\nome}\\[-1pt]{\scriptsize\textcolor{black!65}{\periodo}}};
-		\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
+		\ifnum\linha>7\relax
+			\draw[\cor, dashed, line width=0.4pt, fill=\cor!35] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
+		\else
+			\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
+		\fi
 		}
 	\end{tikzpicture}
 	\endgroup
-	\fonte{Autores.}
+	\fonte{Autores. As barras tracejadas indicam atividades previstas.}
 \end{figure}
 
 A Tabela~\ref{tab:atividades-primeira-etapa}
-descreve as atividades realizadas na primeira etapa.
+descreve as atividades realizadas e previstas na primeira etapa.
 
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
-	\caption{Atividades realizadas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
+	\caption{Atividades realizadas e previstas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
 	\hline
 	\textbf{Atividade}               & \textbf{Descrição}                                                \\
 	\hline
@@ -636,10 +691,10 @@ descreve as atividades realizadas na primeira etapa.
 	Seção~\ref{sec:organizacao}.                                                                         \\
 	\hline
 	Revisão e correções finais       & Revisão do texto e ajustes pedidos pelos
-	orientadores.                                                                                        \\
+	orientadores (prevista).                                                                             \\
 	\hline
 	Apresentação à banca             & Apresentação da primeira etapa da monografia à banca
-	avaliadora.                                                                                          \\
+	avaliadora (prevista).                                                                               \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -688,7 +743,7 @@ equipamento.
 		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (5.4,-2.5) {};
 		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
 
-		\node[artefato] (e2) at (4.85,1.55) {31 CSD + pele normal\\curados e agrupados};
+		\node[artefato] (e2) at (4.85,1.55) {31 CSD, pele normal e\\Derm1M-hanseníase (só treino)\\curados e agrupados};
 		\node[artefato] (e3) at (7.90,1.55) {Listas de partição\\com semente fixa};
 		\node[artefato] (e4) at (10.95,1.55) {Configuração\\de cada rede};
 		\node[artefato] (e5) at (14.00,1.55) {Modelos e\\limiares fixados};
