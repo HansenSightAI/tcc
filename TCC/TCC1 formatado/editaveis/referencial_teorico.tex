@@ -4,7 +4,7 @@
 
 Neste capítulo são apresentados os conceitos que fundamentam a investigação.
 Inicialmente, são abordadas a pesquisa empírica em engenharia de software,
-a ciência de dados e a revisão sistemática da literatura. Em seguida, são
+a ciência de dados e as revisões da literatura. Em seguida, são
 apresentados aspectos da hanseníase, da aplicação de aprendizado de máquina
 a imagens de pele e das medidas usadas na avaliação dos modelos.
 
@@ -152,84 +152,23 @@ materiais para replicação são práticas desejáveis. O padrão apresenta a
 triangulação com outras fontes como atributo extraordinário
 \cite{acmSigsoftDataScience}.
 
-\subsection{Revisão sistemática da literatura}
+\subsection{Revisões da literatura}\label{subsec:etapas-revisao}
 
-Uma revisão sistemática parte de questões de pesquisa e de um protocolo
-que orienta a busca, a seleção, a avaliação e a síntese dos estudos. Entre
-os elementos a registrar estão as fontes e estratégias de busca, os critérios
-de seleção e os procedimentos de extração de dados
-\cite{kitchenham2007,wohlin2024}. A descrição dessas decisões permite
-examinar o alcance e as limitações do conjunto de estudos identificado.
+A literatura descreve vários tipos de revisão, que diferem quanto à abrangência
+da busca, à avaliação da qualidade dos estudos, à forma de síntese e à análise
+\cite{grant2009typology}. A revisão sistemática parte de questões de pesquisa
+e de um protocolo que orienta a busca, a seleção, a avaliação e a síntese dos
+estudos. Entre os elementos a registrar estão as fontes e estratégias de
+busca, os critérios de seleção e os procedimentos de extração de dados
+\cite{kitchenham2007,wohlin2024}. A descrição dessas decisões permite examinar
+o alcance e as limitações do conjunto de estudos identificado.
 
 No presente trabalho, a revisão é empregada para compreender como modelos
 aplicados a imagens de pele relacionadas à hanseníase são avaliados. O
-protocolo e o andamento de sua execução são apresentados no
-Capítulo~\ref{cap:revisao-literatura}.
-
-\subsubsection{Etapas e atividades da revisão}\label{subsec:etapas-revisao}
-
-O percurso da revisão, do problema de pesquisa à síntese das evidências, é
-apresentado na Figura~\ref{fig:percurso-metodologico}. A
-Tabela~\ref{tab:etapas-metodologia} lista as atividades realizadas e indica onde
-cada uma é apresentada.
-
-\begin{figure}[H]
-	\centering
-	\caption{Fluxo de atividades da revisão estruturada da literatura}
-	\label{fig:percurso-metodologico}
-	\small
-	\begin{tikzpicture}[
-		node distance=0.7cm and 0.6cm,
-		etapa/.style={draw=black, thick, rounded corners=4pt, fill=white,
-				text width=2.3cm, minimum height=1.25cm, align=center, font=\footnotesize, inner sep=3pt},
-		inicio/.style={circle, fill=black, minimum size=0.45cm, inner sep=0pt},
-		seta/.style={-{Stealth[length=2.2mm]}, thick}
-		]
-		\node[inicio] (ini) {};
-		\node[etapa, right=0.55cm of ini] (a1) {Problema e questão de pesquisa (GQM)};
-		\node[etapa, right=of a1] (a2) {Protocolo da revisão};
-		\node[etapa, right=of a2] (a3) {Busca};
-		\node[etapa, right=of a3] (a4) {Triagem};
-		\node[etapa, below=of a4] (b5) {Leitura integral};
-		\node[etapa, left=of b5] (b6) {Extração};
-		\node[etapa, left=of b6] (b7) {Síntese};
-		\node[circle, draw=black, thick, minimum size=0.6cm, inner sep=0pt, left=0.55cm of b7] (fim) {};
-		\fill (fim.center) circle (0.2cm);
-		\draw[seta] (ini) -- (a1);
-		\draw[seta] (a1) -- (a2);
-		\draw[seta] (a2) -- (a3);
-		\draw[seta] (a3) -- (a4);
-		\draw[seta] (a4) -- (b5);
-		\draw[seta] (b5) -- (b6);
-		\draw[seta] (b6) -- (b7);
-		\draw[seta] (b7) -- (fim);
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
-
-\begingroup
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.8cm}|>{\footnotesize\raggedright\arraybackslash}p{4.9cm}|>{\footnotesize\raggedright\arraybackslash}p{5.5cm}|}
-	\caption{Atividades realizadas na revisão estruturada}\label{tab:etapas-metodologia} \\
-	\hline
-	\textbf{Atividade}             & \textbf{Descrição}                                                                               & \textbf{Localização no trabalho}                                                                                                                                                                                                         \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:etapas-metodologia} (continuação)}} \\
-	\hline
-	\textbf{Atividade}             & \textbf{Descrição}                                                                               & \textbf{Localização no trabalho}                                                                                                                                                                                                         \\ \hline
-	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\endlastfoot
-	Problema e questão de pesquisa & Definição do problema, da questão norteadora (GQM adaptado) e dos objetivos                      & Capítulo~1                                                                                                                                                                                                                               \\ \hline
-		Protocolo da revisão           & Questões de pesquisa, estratégia de busca (PICOC), critérios de seleção e formulário de extração & Seções~\ref{sec:planejamento-protocolo} e~\ref{subsec:picoc-string-busca}; Subseções~\ref{subsec:criterios-selecao} e~\ref{subsec:extracao}; Figura~\ref{fig:fluxo-metodologico-ia} \\ \hline
-		Busca                          & Execução da busca e identificação dos registros                                                  & Seção~\ref{subsec:picoc-string-busca}; Apêndice~\ref{apend:registro-busca}                     \\ \hline
-		Triagem                        & Seleção por título e resumo, com os critérios do protocolo                                       & Seção~\ref{sec:execucao-busca-selecao}; Figura~\ref{fig:fluxo-triagem}                        \\ \hline
-		Leitura integral               & Leitura dos textos completos e confirmação da elegibilidade                                      & Seção~\ref{sec:execucao-busca-selecao}                                                         \\ \hline
-		Extração                       & Preenchimento do formulário de extração dos estudos incluídos                                    & Subseção~\ref{subsec:extracao}                                                                 \\ \hline
-		Síntese                        & Síntese das evidências por questão de pesquisa                                                   & Seção~\ref{sec:resultados-revisao}                                                             \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+Capítulo~\ref{cap:revisao-literatura} define a revisão estruturada adotada e a
+situa em relação aos tipos descritos acima. Nele também são apresentados o
+protocolo, as etapas do problema de pesquisa à síntese
+(Figura~\ref{fig:fluxo-metodologico-ia}) e os resultados.
 
 \section{Hanseníase e identificação de manifestações cutâneas}
 
@@ -241,10 +180,12 @@ pele, os nervos periféricos sensitivos, motores e autonômicos, os olhos, os
 ossos e o trato respiratório superior \cite{fernandes2024,lima2024skin}. A
 transmissão ocorre principalmente pelas vias aéreas superiores, por contato
 próximo e prolongado com pessoas que eliminam o bacilo e não estão em
-tratamento. Estima-se que apenas uma pequena parcela das pessoas expostas
-desenvolva a doença \cite{fernandes2024}. O tratamento cura a doença,
+tratamento \cite{lima2024skin,brasil2022pcdt}. Estima-se que apenas uma
+pequena parcela das pessoas expostas desenvolva a doença
+\cite{fernandes2024,oms2018diretrizes}. O tratamento cura a doença,
 interrompe a transmissão e previne incapacidades físicas, e o diagnóstico
-precoce está associado a bom prognóstico, sem sequelas \cite{lima2024skin}.
+precoce está associado a bom prognóstico e pode não deixar sequelas
+\cite{lima2024skin,lastoria2014part2}.
 
 A hanseníase integra o grupo das doenças tropicais negligenciadas, que
 predominam em comunidades empobrecidas de áreas tropicais e em regiões sem
@@ -254,9 +195,14 @@ muito limitados \cite{oms2025dtn}. No Brasil, a hanseníase está entre as cinco
 doenças negligenciadas definidas como prioritárias pelo Ministério da Saúde
 \cite{lima2024skin}. Como apresentado no Capítulo~\ref{cap:introducao}, o país é o segundo em número de novos casos no mundo. Em 2019,
 a taxa geral de detecção no Brasil foi de 13,23 casos por 100 mil habitantes,
-com valores mais altos em regiões como o Nordeste, e a redução observada em
+o Nordeste foi a terceira região em detecção, e a redução observada em
 2020 foi associada à sobrecarga dos serviços durante a pandemia de COVID-19
-\cite{lima2024skin}.
+\cite{lima2024skin}. Em 2025, o Brasil notificou 22.901 casos novos, dos quais
+82,4\% eram multibacilares (18.873 casos) e 10,8\% apresentavam incapacidade
+de grau 2 (2.469 casos), contra 5,6\% no conjunto dos países
+\cite{oms2026wer}. Os percentuais do Brasil foram calculados a partir da tabela
+por país do relatório. A OMS usa a proporção de casos novos com incapacidade de
+grau 2 como indicador de detecção tardia \cite{oms2026wer}.
 
 Além das consequências clínicas, as pessoas acometidas enfrentam
 discriminação e exclusão social, redução da qualidade de vida e, em muitos
@@ -267,24 +213,38 @@ doença contribui também para a subnotificação \cite{lima2024skin}.
 
 O diagnóstico da hanseníase é predominantemente clínico. Não há teste
 padrão-ouro, e os sintomas podem levar de dois meses a vinte anos para
-aparecer \cite{fernandes2024}. Cerca de 70\% dos casos são diagnosticados por
-história clínica e epidemiológica, anamnese e avaliação dermatológica e
-neurológica, com base em três sinais cardinais: perda definida de
+aparecer \cite{fernandes2024}. Segundo as diretrizes da OMS e o Protocolo
+Clínico e Diretrizes Terapêuticas (PCDT) do Ministério da Saúde, o
+diagnóstico exige pelo menos um de três sinais cardinais: perda definida de
 sensibilidade em mancha hipocrômica ou avermelhada; espessamento de nervo
-periférico, com perda de sensibilidade e fraqueza dos músculos inervados; e
-detecção microscópica de bacilos \cite{fernandes2024,oms2018hanseniase}. Os
-demais casos não apresentam as características típicas e exigem exames
+periférico, com perda de sensibilidade ou fraqueza dos músculos inervados; e
+presença de bacilos álcool-ácido resistentes em esfregaço intradérmico
+\cite{oms2018diretrizes,brasil2022pcdt}. Cerca de 70\% dos casos são
+diagnosticados por história clínica e epidemiológica, anamnese e avaliação
+dermatológica e neurológica \cite{fernandes2024}. No Brasil, a maioria dos
+casos pode ser confirmada na atenção primária, e a dúvida diagnóstica leva ao
+encaminhamento para a atenção secundária \cite{brasil2022pcdt}. Os demais
+casos não apresentam as características típicas e exigem exames
 complementares.
 
-Entre os exames complementares, a baciloscopia de raspado intradérmico tem
-especificidade de 100\% e sensibilidade entre 34,4\% e 50\%. O exame
-histopatológico, feito a partir das bordas de lesões ativas e de nervos, auxilia
-os casos atípicos. Também são empregados a reação intradérmica de Mitsuda, a
-sorologia anti-PGL-1, útil para estimar a carga bacilar e acompanhar contatos,
-e os testes moleculares, como a reação em cadeia da polimerase, de alta
-sensibilidade e especificidade \cite{fernandes2024}. A ausência de sintomas
-iniciais e a semelhança com outras dermatoses podem tornar o diagnóstico
-inconclusivo e atrasar o tratamento \cite{fernandes2024}.
+Esses exames têm papéis distintos. A baciloscopia de raspado intradérmico tem
+especificidade de 100\% e sensibilidade entre 34,4\% e 50\%
+\cite{fernandes2024}, e o PCDT prevê sua oferta na atenção primária
+\cite{brasil2022pcdt}. O exame histopatológico, feito a partir das bordas de
+lesões ativas e de nervos, é empregado quando o diagnóstico permanece
+indefinido, sobretudo no diagnóstico diferencial, e deve estar acessível na
+atenção especializada \cite{brasil2022pcdt}. A sorologia anti-PGL-1 não serve
+como teste diagnóstico isolado, pois pessoas sadias podem ser soropositivas e
+casos paucibacilares, soronegativos, mas auxilia a classificação operacional e
+a identificação de contatos de maior risco \cite{brasil2022pcdt}. O teste
+molecular (PCR em tempo real) em biópsia de pele ou de nervo foi incorporado
+ao SUS para a investigação de contatos, no nível da atenção especializada
+\cite{brasil2022pcdt}. A reação intradérmica de Mitsuda avalia a resposta
+imune celular ao bacilo, é positiva na forma tuberculoide e negativa na
+virchowiana e ajuda a classificar a forma clínica, mas não permite o
+diagnóstico \cite{lastoria2014part2}. A ausência de sintomas iniciais e a
+semelhança com outras dermatoses podem tornar o diagnóstico inconclusivo e
+atrasar o tratamento \cite{fernandes2024}.
 
 Nesse cenário, a triagem consiste em identificar casos suspeitos para
 encaminhamento à avaliação clínica, e não em estabelecer o diagnóstico. Uma fotografia de pele,
@@ -292,13 +252,46 @@ porém, representa somente parte das informações usadas na avaliação clínic
 a perda de sensibilidade, o acometimento neural e a baciloscopia não são
 observáveis na imagem.
 
+Na triagem, os dois erros de classificação têm consequências distintas. No
+falso negativo, a pessoa com hanseníase não é encaminhada. Como o diagnóstico
+precoce e o tratamento oportuno rompem a cadeia de transmissão e previnem
+incapacidades \cite{brasil2022pcdt}, o atraso adia a poliquimioterapia,
+favorece incapacidades e mantém a exposição dos contatos, e a proporção de
+casos novos com incapacidade de grau 2 indica detecção tardia
+\cite{oms2026wer}. No falso positivo, uma pessoa sem a doença é encaminhada.
+Como a dúvida diagnóstica na atenção primária leva à referência para a atenção
+secundária \cite{brasil2022pcdt}, cada encaminhamento indevido consome consultas
+e exames especializados, causa ansiedade e expõe a pessoa ao estigma associado
+à suspeita de hanseníase \cite{fernandes2024,lima2024skin}. O peso dos falsos
+positivos depende da prevalência: a sensibilidade e a especificidade podem
+permanecer iguais, mas o valor preditivo positivo cai quando a doença é rara na
+população examinada \cite{altman1994predictive}. No conjunto de teste interno do
+aplicativo da OMS para doenças tropicais negligenciadas de pele, por exemplo, a
+hanseníase (41 imagens, 7,1\% do teste) teve sensibilidade de 97,6\% e
+especificidade de 35,6\% entre as cinco primeiras sugestões, com precisão de
+10,3\% \cite{pons2026}. Nesse ponto de operação, perderam-se poucos casos, mas
+cerca de nove em cada dez sugestões positivas foram falsas, e em uma população
+com proporção menor de casos que a do teste a precisão tende a ser ainda
+menor. Por isso, a sensibilidade não basta para descrever o desempenho em
+triagem, e a especificidade e a precisão no ponto de operação
+(\metrica{M2} e \metrica{M3}) precisam ser examinadas junto com ela.
+
 \subsection{Classificação clínica}
 
 A classificação orienta o tratamento e a descrição das formas da doença. A
 classificação operacional da Organização Mundial da Saúde divide os casos em
-paucibacilares (PB), com até cinco lesões de pele e baciloscopia negativa, e
-multibacilares (MB), com seis ou mais lesões e baciloscopia positiva, e
-define o esquema terapêutico. A classificação de Madri (1953), adotada no
+paucibacilares (PB), com uma a cinco lesões de pele e sem bacilos no
+esfregaço intradérmico, e multibacilares (MB), com mais de cinco lesões, ou
+comprometimento neural, ou baciloscopia positiva, qualquer que seja o número
+de lesões \cite{oms2018diretrizes}. O PCDT adota os mesmos critérios de
+lesões e de baciloscopia, considera MB o caso com mais de um nervo
+comprometido e admite classificar como PB, em unidades com profissionais
+experientes, o caso com um único nervo, para o qual a OMS recomenda a
+classificação MB \cite{brasil2022pcdt}. Desde 2018, a OMS preconiza os mesmos
+três fármacos (rifampicina, dapsona e clofazimina) para todos os casos, de modo
+que a classificação define a duração do esquema: seis doses mensais para PB e
+12 para MB \cite{oms2018diretrizes,brasil2022pcdt}. A classificação de Madri
+(1953), adotada no
 Brasil, distingue as formas indeterminada, tuberculoide, dimorfa e
 virchowiana conforme as características das lesões, o acometimento neural e a
 sensibilidade. A classificação de Ridley e Jopling (1966) considera critérios
@@ -365,13 +358,73 @@ Delimitar uma ferida e identificar a doença em uma imagem são objetivos
 distintos; assim, um resultado de segmentação não deve ser apresentado como
 medida de diagnóstico da hanseníase.
 
+\subsection{Modelos de fundação, transferência e avaliação}
+\label{subsec:fundamentos-modelos}
+
+Um modelo de fundação é treinado em grande escala, em geral sem rótulos, e
+depois adaptado a várias tarefas \cite{bommasani2021foundation}. No
+pré-treino autossupervisionado, o sinal de aprendizado vem dos próprios dados,
+sem rótulos de diagnóstico. O DINOv3 foi pré-treinado dessa forma em cerca de
+1,7 bilhão de imagens gerais e deu origem, por destilação, a versões menores
+\cite{simeoni2025dinov3}, e o PanDerm foi pré-treinado em cerca de 2,1 milhões
+de imagens de dermatologia \cite{yan2025panderm}. O Vision Transformer (ViT)
+divide a imagem em trechos e os processa por camadas de autoatenção
+\cite{dosovitskiy2020}, ao passo que a ConvNeXt é uma rede convolucional
+modernizada com escolhas de projeto dos transformadores \cite{liu2022convnext}.
+
+Na transferência, os pesos pré-treinados são reaproveitados em outra tarefa. As
+camadas iniciais tendem a representar características mais gerais, e as finais,
+características mais específicas da tarefa de origem \cite{yosinski2014transferable}.
+No ajuste parcial, as camadas iniciais permanecem congeladas e apenas os
+últimos blocos e a camada de classificação são treinados, o que reduz o número
+de parâmetros ajustados em bases pequenas.
+
+A validação cruzada por grupos mantém cada grupo de fotografias relacionadas,
+como as de um mesmo paciente ou lesão, em uma única dobra, evitando o vazamento
+descrito na Subseção~\ref{subsec:ciencia-de-dados}
+\cite{roberts2017,kapoor2023}. O \textit{bootstrap} estima a incerteza das
+métricas por reamostragem com reposição \cite{efron1979bootstrap}, e
+reamostrar grupos, em vez de imagens, preserva a dependência entre fotografias
+relacionadas. Para transformar o escore em decisão, é preciso um limiar,
+escolhido em dados distintos do teste. O índice de Youden, sensibilidade mais
+especificidade menos um, seleciona o ponto que equilibra os dois erros
+\cite{youden1950}, e o limiar também pode ser fixado pela maior especificidade
+entre os pontos com sensibilidade mínima \cite{unal2017}.
+
+A avaliação de um escore tem três dimensões. A discriminação, medida pela área
+sob a curva ROC (\metrica{M10}), indica se os positivos recebem escores
+maiores que os negativos, sem fixar limiar. A operação no limiar é descrita
+pela sensibilidade, pela especificidade e pelas medidas derivadas
+(\metrica{M1} a \metrica{M5} e \metrica{M11}). A confiabilidade
+probabilística, ou calibração, indica se um escore de 0,8, por exemplo,
+corresponde a cerca de 80\% de positivos, e é medida pelo escore de Brier
+\cite{brier1950} e pelo erro esperado de calibração \cite{guo2017calibration}
+(\metrica{M12}). Redes profundas modernas podem ter boa discriminação e escores
+mal calibrados \cite{guo2017calibration}. A ponderação de classes e a
+reamostragem, como o SMOTE, alteram a frequência da classe positiva vista no
+treino. Em regressão logística, a subamostragem, a sobreamostragem e o SMOTE
+superestimaram fortemente a probabilidade da classe minoritária sem aumentar a
+área sob a curva ROC \cite{vandengoorbergh2022}. Por isso, a calibração é
+avaliada separadamente da discriminação.
+
+O aprendizado por atalho ocorre quando o modelo usa características que se
+associam à classe no conjunto de dados, mas não à doença \cite{geirhos2020}. Em
+fotografias clínicas, a fonte, o formato ou o fundo da imagem podem exercer
+esse papel se estiverem associados à classe. A escala de Fitzpatrick
+classifica a pele em seis fototipos, de I a VI, segundo a reação à exposição
+solar \cite{fitzpatrick1988}. Ela é usada para descrever o tom de pele em bases
+de imagens \cite{grohFitzpatrick2021}, mas a anotação do tom a partir da
+fotografia é subjetiva \cite{schumann2023}.
+
 \section{Métricas e dimensões de avaliação}\label{muxe9tricas-e-dimensuxf5es-de-avaliauxe7uxe3o-do-gqm}
 
-As métricas serão extraídas conforme a tarefa e o protocolo de cada
-estudo. Não se exige que todos os artigos apresentem todas as medidas.
-Métricas ausentes serão registradas como não reportadas; cálculos
-adicionais somente serão realizados quando houver dados suficientes, com
-identificação explícita de que foram derivados nesta revisão.
+As métricas desta seção foram usadas na extração dos resultados dos
+estudos da revisão e orientam a avaliação do estudo experimental
+(Capítulo~\ref{cap:metodologia-experimental}). Na revisão, foram extraídas
+conforme a tarefa e o protocolo de cada estudo. Não se exigiu que todos os
+artigos apresentassem todas as medidas. Métricas ausentes foram registradas
+como não reportadas, e cálculos adicionais só foram feitos quando havia dados
+suficientes, com identificação explícita de que foram derivados na revisão.
 
 \subsection{Resultados de
 	classificação}\label{resultados-de-classificauxe7uxe3o}
@@ -383,17 +436,18 @@ multiclasse, a hanseníase pode ser analisada como classe positiva frente
 unidade avaliada --- por exemplo, imagem --- e não implicam
 automaticamente diagnóstico por paciente.
 
-	{\def\LTcaptype{none} % do not increment counter
-		\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5000}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5000}}|}
-			\hline
-			\begin{minipage}[b]{\linewidth}\raggedright
-				Resultado
-			\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-				                 Significado
-			                 \end{minipage}                        \\ \hline
-			\endhead
-			
-			\endlastfoot
+\begin{longtable}{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3500}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6500}}|}
+	\caption{Resultados possíveis da classificação binária}\label{tab:resultados-possiveis-classificacao} \\
+	\hline
+	\textbf{Resultado} & \textbf{Significado} \\ \hline
+	\endfirsthead
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:resultados-possiveis-classificacao} (continuação)}} \\
+	\hline
+	\textbf{Resultado} & \textbf{Significado} \\ \hline
+	\endhead
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
 			\textbf{TP --- True Positive}               & A unidade pertence à classe positiva
 			segundo a referência e o modelo a classifica como positiva.                        \\ \hline
 			\textbf{TN --- True Negative}               & A unidade pertence à classe negativa
@@ -402,8 +456,8 @@ automaticamente diagnóstico por paciente.
 			segundo a referência, mas o modelo a classifica como positiva.                     \\ \hline
 			\textbf{FN --- False Negative}              & A unidade pertence à classe positiva
 			segundo a referência, mas o modelo a classifica como negativa.                     \\ \hline
-		\end{longtable}
-	}
+\end{longtable}
+\fonte{Autores.}
 
 A classe positiva pode representar hanseníase ou uma manifestação
 definida no protocolo do estudo, como uma ferida em paciente com hanseníase,
@@ -412,21 +466,18 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 
 \subsection{Métricas relacionadas à avaliação de modelos}\label{muxe9tricas-relacionadas-uxe0-questuxe3o-de-pesquisa}\label{subsec:metricas-avaliacao}
 
-{\def\LTcaptype{none} % do not increment counter
-	\begin{longtable}[]{|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0800}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2400}}|>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4800}}|}
-		\hline
-		\begin{minipage}[b]{\linewidth}\raggedright
-			ID
-		\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-			                 Dimensão do desempenho
-		                 \end{minipage}                           & \begin{minipage}[b]{\linewidth}\raggedright
-			                                                            Métrica
-		                                                            \end{minipage}         & \begin{minipage}[b]{\linewidth}\raggedright
-			                                                                                     Descrição e operacionalização
-		                                                                                     \end{minipage}                                                                            \\ \hline
-		\endhead
-		
-		\endlastfoot
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5400}}|}
+	\caption{Métricas de avaliação (M1 a M12)}\label{tab:metricas-avaliacao} \\
+	\hline
+	\textbf{ID} & \textbf{Dimensão do desempenho} & \textbf{Métrica} & \textbf{Descrição e operacionalização} \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:metricas-avaliacao} (continuação)}} \\
+	\hline
+	\textbf{ID} & \textbf{Dimensão do desempenho} & \textbf{Métrica} & \textbf{Descrição e operacionalização} \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
 		\hypertarget{met:M1}{M1}                                          & Classificação                                                         & \textbf{Sensibilidade --- Sensitivity (SEN/Recall)}
 		                                            & Proporção de positivos corretamente identificados: \textbf{SEN = TP /
 		(TP + FN)}.                                                                                                                                                                                                \\ \hline
@@ -470,8 +521,8 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 		\hypertarget{met:M10}{M10}                                         & Classificação (independente do limiar)                                & \textbf{Área sob a curva ROC (AUC)} & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, obtida pela área sob a curva de sensibilidade em função de 1 $-$ especificidade, considerando todos os limiares. \\ \hline
 		\hypertarget{met:M11}{M11}                                         & Classificação com classes desequilibradas                             & \textbf{Acurácia balanceada (BACC)} & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária. \\ \hline
 		\hypertarget{met:M12}{M12}                                         & Calibração dos escores                                                & \textbf{Escore de Brier e erro esperado de calibração (ECE)} & Brier: média do quadrado da diferença entre o escore previsto e o rótulo (0 ou 1). ECE: diferença média, ponderada pelo número de unidades, entre o escore médio e a proporção observada de positivos em intervalos de escore. \\ \hline
-	\end{longtable}
-}
+\end{longtable}
+\fonte{Autores.}
 
 \textbf{IoU e mAP não são métricas exclusivas de segmentação.} Em
 detecção, IoU mede sobreposição de caixas e pode determinar a
@@ -481,21 +532,21 @@ máscaras por classe. Na segmentação por instância, também se utiliza
 AP/mAP calculada sobre máscaras. A documentação de avaliação COCO
 explicita essa distinção entre caixas e máscaras \cite{coco}.
 
-\textbf{Critérios de interpretação:} registrar se a unidade é paciente,
-imagem, objeto ou pixel; separar resultados específicos de hanseníase de
-médias globais; identificar médias macro, micro ou ponderadas; registrar
-denominadores nulos como indefinidos ou conforme a convenção explicitada
-no estudo. Diferenças entre métricas expressas em porcentagem devem ser
+\textbf{Critérios de interpretação:} na extração, registrou-se se a unidade
+é paciente, imagem, objeto ou pixel; separaram-se os resultados específicos de
+hanseníase das médias globais; identificaram-se as médias macro, micro ou
+ponderadas; e os denominadores nulos foram tratados como indefinidos ou
+conforme a convenção explicitada no estudo. Diferenças entre métricas expressas em porcentagem devem ser
 apresentadas em pontos percentuais. M6 e M7 são dimensões de comparação,
 não métricas únicas universalmente definidas. Desempenhos de modelos
 diferentes em bases diferentes não isolam o efeito da mudança de
 distribuição.
 
-O conjunto de métricas funciona como orientação para extração, não como
-lista fechada. Medidas adicionais reportadas pelos artigos, como MCC,
-devem ser registradas com sua definição e contexto. A análise de
-equidade não será restrição de elegibilidade dos artigos e não será
-presumida quando não houver resultados por grupo.
+O conjunto de métricas serviu de orientação para a extração, não de lista
+fechada. Medidas adicionais reportadas pelos artigos, como MCC, foram
+registradas com sua definição e contexto. A análise de equidade não foi
+critério de elegibilidade dos artigos e não foi presumida quando não havia
+resultados por grupo.
 
 \section{Avaliação e generalização dos modelos}
 \label{sec:avaliacao-generalizacao}
@@ -515,3 +566,18 @@ verificar se as características dos grupos são descritas e se as medidas
 são apresentadas separadamente; a simples presença de um grupo nas imagens
 não demonstra desempenho equivalente entre grupos \cite{eita2025,yotsu2023}.
 Esses aspectos orientam a extração das evidências na revisão.
+
+Diretrizes de relato padronizam as informações que um estudo de inteligência
+artificial deve apresentar. O CLAIM reúne itens para estudos de inteligência
+artificial em imagem médica \cite{mongan2020claim}, o TRIPOD+AI, para modelos
+de predição clínica que usam aprendizado de máquina \cite{collins2024tripodai}
+e o CLEAR Derm, para relatos de inteligência artificial em imagens
+dermatológicas \cite{daneshjou2022clear}. Essas listas organizam o relato, mas
+não substituem a evidência clínica. A avaliação de inteligência artificial em
+saúde pode ser organizada em fases análogas às da pesquisa clínica
+\cite{park2020phases}. Neste trabalho, a evidência é organizada em quatro
+degraus: o teste interno retrospectivo, o teste externo em dados de outra
+origem, a acurácia prospectiva em serviço, comparada a um padrão de
+referência, e o impacto sobre desfechos e sobre o fluxo de cuidado. O estudo
+experimental do Capítulo~\ref{cap:metodologia-experimental} corresponde ao
+primeiro degrau.
