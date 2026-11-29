@@ -1291,27 +1291,21 @@ histopatologia (\estudo{E08}), a segmentação de feridas (\estudo{E21} e
 \endgroup
 \fonte{Autores.}
 
-Os três estudos com divisão por paciente ou teste externo (\estudo{E04},
-\estudo{E05} e \estudo{E13}) relatam desempenho por imagem mais modesto: a
-acurácia de 66,6\% do modelo só com imagem em \estudo{E13}, o Top-1 de
-76,61 a 84,63\% em \estudo{E05} e a sensibilidade Top-1 de 30,4 a 46,9\% em
-\estudo{E04}. Os cinco estudos com acurácia acima de 95\% (\estudo{E06},
-\estudo{E07}, \estudo{E14}, \estudo{E18} e \estudo{E26}) não declaram
-divisão por paciente; \estudo{E14} declara divisão por imagem, e os outros
-quatro não informam a unidade. A coincidência não prova vazamento, mas o
-risco não se descarta nesses estudos, e a validação cruzada de
-\estudo{E26} ainda recebe amostras sintéticas do \textit{SMOTE} aplicadas
-antes das dobras (Subseção~\ref{subsec:rq3-metodos}). Só \estudo{E04},
-\estudo{E05}, \estudo{E13} e \estudo{E15} descrevem a origem do rótulo, e a
-classe hanseníase no teste é pequena onde se informa: 19 casos em
-\estudo{E05}, $n = 41$ em \estudo{E15} e 40 pacientes em \estudo{E13}, sem
-número de casos positivos. Nenhum desses estudos reporta intervalo de confiança
-para o desempenho na hanseníase; \citeonline{barbieri2022} informam erros-padrão
-no teste, e \citeonline{lima2024skin}, desvio-padrão sobre as repetições da
-validação cruzada. Com classes de teste dessa dimensão, diferenças de
-poucos pontos percentuais não são interpretáveis. Essas três lacunas, a
-unidade da divisão, a origem do rótulo e o tamanho do teste, orientam as
-decisões do Capítulo~\ref{cap:metodologia-experimental}.
+Os estudos com divisão por paciente ou teste externo (\estudo{E04},
+\estudo{E05} e \estudo{E13}) relatam desempenho por imagem mais modesto
+(66,6\% só com imagem em \estudo{E13}; Top-1 até 84,63\% em \estudo{E05};
+sensibilidade Top-1 de 30,4 a 46,9\% em \estudo{E04}), enquanto os cinco
+com acurácia acima de 95\% (\estudo{E06}, \estudo{E07}, \estudo{E14},
+\estudo{E18} e \estudo{E26}) não declaram divisão por paciente, e
+\estudo{E26} aplica o \textit{SMOTE} antes das dobras
+(Subseção~\ref{subsec:rq3-metodos}); a coincidência não prova vazamento,
+mas não o descarta. Além disso, só quatro estudos descrevem a origem do
+rótulo, a classe hanseníase no teste é pequena (19 casos em \estudo{E05},
+41 imagens em \estudo{E15} e 40 pacientes em \estudo{E13}) e nenhum
+reporta intervalo de confiança para ela, o que torna ininterpretáveis
+diferenças de poucos pontos. Unidade da divisão, origem do rótulo e
+tamanho do teste orientam as decisões do
+Capítulo~\ref{cap:metodologia-experimental}.
 
 \section{Limitações da revisão}
 \label{sec:limitacoes-revisao}
