@@ -16,7 +16,7 @@ requisitos de uma revisão sistemática completa. Na tipologia de
 da busca, à avaliação da qualidade dos estudos e ao tipo de síntese; esta
 combina busca assistida por inteligência artificial (IA), extração
 padronizada e síntese narrativa, sem avaliação formal de qualidade. A
-Tabela~\ref{tab:desvios-kitchenham} lista os desvios em relação às
+Tabela~\ref{tab:desvios-kitchenham} lista as adaptações em relação às
 diretrizes de Kitchenham. As evidências reunidas fundamentam o
 planejamento do estudo de ciência de dados apresentado no
 Capítulo~\ref{cap:metodologia-experimental}. Todas as contagens e
@@ -69,9 +69,9 @@ questões secundárias (RQ1 a RQ8).
 	\hline
 	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana executada na Scopus (Seção~\ref{subsec:picoc-string-busca}) \\
 	\hline
-	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}); Scopus usada só para testar a \textit{string}, sem alimentar a triagem \\
+	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}), adotados depois que a busca booleana na Scopus retornou volume elevado de registros pouco específicos (Seção~\ref{subsec:picoc-string-busca}) \\
 	\hline
-	Filtros (só no teste da \textit{string} na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
+	Filtros (busca na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
 	\hline
 	Critérios de inclusão &
 	CI01. O texto completo está disponível para análise.\newline
@@ -105,11 +105,11 @@ questões secundárias (RQ1 a RQ8).
 \endgroup
 \fonte{Autores.}
 
-\subsection{Desvios em relação às diretrizes}
+\subsection{Adaptações em relação às diretrizes}
 \label{subsec:desvios-kitchenham}
 
-A Tabela~\ref{tab:desvios-kitchenham} reúne os desvios em relação a
-\citeonline{kitchenham2007}. Dois deles afetam a interpretação dos
+A Tabela~\ref{tab:desvios-kitchenham} reúne as adaptações em relação a
+\citeonline{kitchenham2007}. Duas delas afetam a interpretação dos
 resultados: a busca assistida por IA não permite estimar a cobertura, e a
 ausência de avaliação formal de qualidade impede ponderar os estudos. Em
 lugar da avaliação formal, aplicou-se uma checagem dirigida da unidade da
@@ -120,7 +120,7 @@ vazamento (Subseção~\ref{subsec:rq3-metodos}).
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{3.7cm}|}
-	\caption{Desvios desta revisão em relação às diretrizes de Kitchenham}\label{tab:desvios-kitchenham} \\
+	\caption{Adaptações desta revisão em relação às diretrizes de Kitchenham}\label{tab:desvios-kitchenham} \\
 	\hline
 	\textbf{Etapa} & \textbf{Diretriz} & \textbf{Esta revisão} & \textbf{Consequência} \\ \hline
 	\endfirsthead
@@ -131,7 +131,7 @@ vazamento (Subseção~\ref{subsec:rq3-metodos}).
 	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca assistida por IA (Consensus e Claude) com um \textit{prompt}; Scopus só para testar a \textit{string} & Recuperação não reprodutível e sem estimativa de cobertura \\ \hline
+	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca booleana na Scopus, substituída pela busca assistida por IA (Consensus e Claude) com um \textit{prompt} após retorno elevado e pouco específico & Procedimento replicável a partir do \textit{prompt} e das listas registradas (Apêndice~\ref{apend:registro-busca}); cobertura não estimada \\ \hline
 	Ampliação da busca & Verificação das referências dos estudos incluídos (\textit{snowballing}) & Não realizada & Estudos citados pelos incluídos não foram recuperados (Seção~\ref{sec:limitacoes-revisao}) \\ \hline
 	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; dois votos em seis dos 118 registros; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
 	Avaliação da qualidade & Lista de verificação aplicada a cada estudo primário & Sem avaliação formal; checagem dirigida da unidade da divisão, do teste externo e do vazamento & Estudos não ponderados pela qualidade \\ \hline
@@ -203,12 +203,22 @@ assistente.
 A estratégia de busca foi estruturada pelo modelo PICOC
 (\textit{Population, Intervention, Comparison, Outcome, Context})
 \cite{kitchenham2007}, que estende a formulação clínica PICO
-\cite{pai2004} com o componente de contexto. No modelo PICO, as interseções dos componentes concentram os estudos
+\cite{pai2004} com o componente de contexto. A Figura~\ref{fig:pico-pai} ilustra o
+modelo PICO, em que as interseções dos componentes concentram os estudos
 mais relevantes; nesta revisão, \textit{patient} foi adaptado como
-população. A Tabela~\ref{tab:picoc-termos} define cada componente e lista os
-termos usados: a população é formada por imagens de pele de pessoas com
+população, e a busca usou população, intervenção, resultado e contexto. A
+Tabela~\ref{tab:picoc-termos} define cada componente e lista os termos
+usados: a população é formada por imagens de pele de pessoas com
 hanseníase ou com suspeita da doença, e a intervenção, por modelos de
 visão computacional.
+
+\begin{figure}[H]
+	\centering
+	\caption{Representação dos componentes PICO para uma estratégia de busca}
+	\label{fig:pico-pai}
+	\includegraphics[width=0.68\textwidth]{figuras/pico-pai-2004.png}
+	\fonte{Adaptado de \citeonline{pai2004}.}
+\end{figure}
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
@@ -267,9 +277,10 @@ reúne termos genéricos de aprendizado de máquina. O filtro de área
 (\textit{Computer Science} e \textit{Engineering}) e o de tipo de fonte
 (só periódicos) restringiram o retorno de forma enviesada: tendem a excluir
 periódicos de saúde e as conferências, onde estão vários dos estudos
-incluídos. Os filtros da Tabela~\ref{tab:protocolo-busca} valeram só para
-esse teste na Scopus, que não alimentou a triagem; o \textit{prompt}
-enviado ao Consensus e ao Claude não continha esses filtros. Versões anteriores deste texto informavam 10.818
+incluídos. Diante desse retorno, a busca na Scopus foi substituída pela
+busca assistida, e seus resultados não alimentaram a triagem. Os filtros da
+Tabela~\ref{tab:protocolo-busca} valeram para a busca na Scopus; o
+\textit{prompt} enviado ao Consensus e ao Claude não continha esses filtros. Versões anteriores deste texto informavam 10.818
 artigos, e o valor foi substituído por 1.342, o associado aos filtros
 registrados; a configuração que originou a contagem anterior não foi
 preservada. [A CONFERIR: confirmar com os autores a origem de cada
@@ -289,11 +300,14 @@ indicadores exibidos pela ferramenta, como os 425,4 mil trabalhos
 recuperados, são saídas internas e não contagens auditadas de estudos
 únicos. O mesmo \textit{prompt} foi submetido ao Claude, que retornou 30
 referências; o documento dessa busca complementar foi criado em 25 de
-setembro de 2026. O modelo, a configuração e o registro da execução no
-Claude não foram preservados, e as saídas das duas ferramentas não
-identificam as bases consultadas. A busca assistida, portanto, não é
-reprodutível: uma nova execução pode retornar outras listas. Não houve
-busca manual nem verificação das referências dos estudos incluídos.
+setembro de 2026. O \textit{prompt}, as consultas geradas pelo Consensus
+e as listas retornadas estão registrados no
+Apêndice~\ref{apend:registro-busca}, o que permite repetir o procedimento.
+Como as ferramentas recuperam por similaridade e evoluem entre versões, uma
+nova execução pode retornar listas diferentes; por isso as listas obtidas
+foram preservadas. As saídas das ferramentas não identificam as bases
+consultadas, o que impede estimar a cobertura. Não houve busca manual nem
+verificação das referências dos estudos incluídos.
 
 \section{Seleção dos estudos}
 \label{sec:execucao-busca-selecao}
@@ -378,10 +392,11 @@ não 92 exclusões registradas. Segundo o relatório PRISMA, 67 das 91
 exclusões têm o motivo ``Não aborda hanseníase'' e 24 não têm motivo
 registrado; as planilhas de triagem não registram o motivo de cada
 exclusão. O registro~\estudo{114} (\textit{benchmark} de doenças tropicais
-negligenciadas cutâneas, \textit{JMIR Dermatology}, 2026) está entre os
-que não têm motivo registrado; a conferência posterior do título e do
-resumo indica que avalia podoconiose, tungíase e escabiose, sem
-hanseníase.
+negligenciadas cutâneas, \textit{JMIR Dermatology}, 2026) foi excluído na
+triagem de título e resumo em 28 de setembro de 2026: o resumo não menciona
+a hanseníase nem identifica as três classes de doenças avaliadas, de modo
+que o registro não atende ao CI01; o Jev Reviewer sugeriu a mesma
+exclusão, com maior valor de \texttt{fails} em CI01 e CI02.
 
 Dos 27 registros lidos na íntegra (os 26 selecionados na triagem e o
 capítulo E26), 26 foram incluídos e extraídos. O registro~\estudo{38}
@@ -1074,7 +1089,8 @@ divisão, do teste externo e do vazamento (Tabelas~\ref{tab:procedimentos-avalia
 e~\ref{tab:rigor-desempenho}). Os estudos, portanto, não foram ponderados
 pela qualidade. A triagem foi feita por um revisor, sem medida de
 concordância, e a extração teve apoio de IA, sem extração em duplicata. A
-busca assistida por IA não é reprodutível, não houve busca manual nem
+busca assistida por IA pode retornar listas diferentes em nova execução,
+o que levou ao registro do \textit{prompt} e das listas obtidas; não houve busca manual nem
 verificação das referências dos incluídos (\textit{snowballing}), e as
 contagens deste capítulo valem para os estudos recuperados.
 
