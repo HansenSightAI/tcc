@@ -655,36 +655,55 @@ Algoritmo~\ref{alg:procedimento-experimental} resume essa sequência.
 	\small
 	\renewcommand{\algorithmicif}{\textbf{se}}
 	\renewcommand{\algorithmicthen}{\textbf{então}}
+	\renewcommand{\algorithmicreturn}{\textbf{retorne}}
+	\providecommand{\var}[1]{\textit{#1}}
 	\begin{algorithmic}[1]
-		\Require base principal (31 CSD e Our Normal Skin) preparada e agrupada, Derm1M e modelos previstos
-		\Ensure escores, classes, métricas e intervalos no teste reservado
-		\State Auditar a divisão publicada e separar desenvolvimento e teste, mantendo os grupos juntos
-		\State Reservar cerca de 20\% do desenvolvimento para limiares e 80\% para validação cruzada
-		\State Formar cinco dobras na parte de validação cruzada, preservando grupos e proporções das categorias
+		\Require \var{base\_principal}: 31 CSD e Our Normal Skin preparados, com grupos de fotos relacionadas
+		\Statex \hspace{\algorithmicindent}\var{derm1m}: fotografias elegíveis do Derm1M (somente hanseníase)
+		\Statex \hspace{\algorithmicindent}\var{modelos}: DINOv3 ViT-S, DINOv3 ViT-B, DINOv3 ConvNeXt-B e PanDerm-Base
+		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou todos) e taxa de aprendizado
+		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }(0,00001, 0,00003 ou 0,0001), em 9 combinações
+		\Statex \hspace{\algorithmicindent}\var{sementes}: três sementes fixas
+		\Ensure métricas e intervalos de 95\% de cada abordagem no teste reservado
+		\Statex \textit{Partições (Subseção~\ref{subsec:particoes})}
+		\State \var{desenvolvimento}, \var{teste} $\gets$ \Call{DividirPorGrupos}{\var{base\_principal}} \Comment{cerca de 80\% e 20\%}
+		\State \var{validacao\_cruzada}, \var{particao\_limiar} $\gets$ \Call{DividirPorGrupos}{\var{desenvolvimento}}
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{validacao\_cruzada}, 5}
 		\If{alguma dobra tiver menos de 20 grupos de hanseníase}
-		\State Refazer essa divisão em três dobras para todas as abordagens
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{validacao\_cruzada}, 3} \Comment{vale para todas as abordagens}
 		\EndIf
-		\ForAll{modelo de fundação}
-		\ForAll{uma das nove combinações de hiperparâmetros previstas para o modelo}
-		\ForAll{dobra, alternando a validação até usar cada uma uma vez}
-		\State Reiniciar o modelo com os pesos pré-treinados de sua origem e descongelar os últimos blocos da configuração
-		\State Usar quatro dobras no treino e uma na validação; com três dobras, treinar em duas
-		\State Acrescentar ao treino o Derm1M sem imagens relacionadas à validação, ao limiar ou ao teste
-		\State Aplicar aumento de dados somente ao treino
-		\State Treinar, medir a AUC na dobra de validação e registrar a melhor AUC e sua época
+		\Statex \textit{Seleção da configuração de cada modelo de fundação}
+		\ForAll{\var{modelo} em \var{modelos}}
+		\ForAll{\var{configuracao} em \var{grade}}
+		\ForAll{\var{dobra} em \var{dobras}} \Comment{a \var{dobra} valida; Derm1M só no treino}
+		\State \var{treino} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}}
+		\State \var{rede} $\gets$ \Call{Carregar}{\var{modelo}} \Comment{pesos pré-treinados}
+		\State \Call{Descongelar}{\var{rede}, blocos da \var{configuracao}}
+		\State \var{auc}, \var{melhor\_epoca} $\gets$ \Call{Treinar}{\var{rede}, \var{treino} com aumento, \var{dobra}}
+		\State \Call{Registrar}{\var{modelo}, \var{configuracao}, \var{dobra}, \var{auc}, \var{melhor\_epoca}}
 		\EndFor
 		\EndFor
-		\State Escolher a combinação de hiperparâmetros com maior AUC média nas dobras
-		\State Reunir toda a parte de validação cruzada e o Derm1M elegível para o retreino, com aumento no treino
-		\State Reiniciar com os pesos pré-treinados e retreinar com três sementes, pela mediana das melhores épocas
-		\State Combinar os escores das três execuções pela média
-		\State Escolher os dois limiares na partição própria, pelas regras da Subseção~\ref{subsec:hiperparametros}
+		\State \var{escolhida} $\gets$ configuração com maior AUC média nas dobras
+		\State \var{epocas} $\gets$ mediana das melhores épocas da \var{escolhida}
+		\Statex \hspace{\algorithmicindent}\textit{Retreino final}
+		\State \var{treino\_final} $\gets$ \var{validacao\_cruzada} + \Call{SemRelacionadas}{\var{derm1m}}
+		\ForAll{\var{semente} em \var{sementes}}
+		\State treinar \var{modelo} com \var{escolhida}, por \var{epocas} épocas, em \var{treino\_final} com aumento
 		\EndFor
-		\State Ajustar as linhas de base nas mesmas parcelas de treino, com SMOTE apenas no treino de Lima
-		\State Combinar as três execuções de Lima e escolher seus limiares na partição própria
-		\State Fixar e registrar modelos e limiares antes de abrir o teste
-		\State Avaliar todas as abordagens no mesmo teste reservado
-		\State Calcular métricas e IC 95\% por \textit{bootstrap} de grupos
+		\State \var{escore}[\var{modelo}] $\gets$ média dos escores das três execuções
+		\State \var{limiares}[\var{modelo}] $\gets$ \Call{EscolherLimiares}{\var{escore}[\var{modelo}], \var{particao\_limiar}}
+		\EndFor
+		\Statex \textit{Linhas de base (Subseção~\ref{subsec:linhas-base})}
+		\State \var{escore}[Lima] $\gets$ \Call{Lima}{\var{treino\_final}, \var{sementes}} \Comment{configuração fixa; SMOTE só no treino}
+		\State \var{limiares}[Lima] $\gets$ \Call{EscolherLimiares}{\var{escore}[Lima], \var{particao\_limiar}}
+		\State \var{classe}[trivial] $\gets$ \Call{ClasseMajoritaria}{\var{treino\_final}}
+		\State \Call{Registrar}{modelos, escores e limiares} \Comment{antes de abrir o teste}
+		\Statex \textit{Avaliação única no teste reservado}
+		\ForAll{\var{abordagem} entre os modelos de fundação, Lima e o trivial}
+		\State \var{previsoes} $\gets$ \Call{Classificar}{\var{abordagem}, \var{teste}} \Comment{hanseníase se o escore passar do limiar}
+		\State \var{resultados}[\var{abordagem}] $\gets$ \Call{Metricas}{\var{previsoes}, \var{teste}} \Comment{IC 95\% por \textit{bootstrap} de grupos}
+		\EndFor
+		\State \Return \var{resultados}
 	\end{algorithmic}
 	\fonte{Autores.}
 \end{algorithm}
