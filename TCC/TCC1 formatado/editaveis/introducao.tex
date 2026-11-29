@@ -87,8 +87,7 @@ interesse.
 				};
 		\end{axis}
 	\end{tikzpicture}
-	\fonte{Elaborada pelos autores com dados da \citeonline{oms2026gho}. O período da
-		Índia vai de abril de 2025 a março de 2026 \cite{oms2026wer}.}
+	\fonte{Elaborada pelos autores com dados da \citeonline{oms2026gho}.}
 \end{figure}
 
 A análise automatizada de imagens dermatológicas tem sido investigada
@@ -210,22 +209,22 @@ extraídas dos estudos.
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{10.6cm}|}
-	\caption{Objetivo de análise organizado pelo GQM adaptado}\label{tab:gqm-adaptado} \\
+	\caption{Objetivo de análise organizado pelo GQM adaptado}\label{tab:gqm-adaptado}                                        \\
 	\hline
-	\textbf{Característica}       & \textbf{Valor}                                                                      \\ \hline
+	\textbf{Característica}       & \textbf{Valor}                                                                            \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-adaptado} (continuação)}}                       \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-adaptado} (continuação)}}                                     \\
 	\hline
-	\textbf{Característica}       & \textbf{Valor}                                                                      \\ \hline
+	\textbf{Característica}       & \textbf{Valor}                                                                            \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                         \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                      \\
 	\endfoot
 	\endlastfoot
 	\textbf{Analisar}             & Modelos de visão computacional aplicados à identificação de manifestações dermatológicas. \\ \hline
 	\textbf{Com o propósito de}   & Avaliar o desempenho dos modelos aplicados à identificação de padrões em imagens de pele. \\ \hline
-	\textbf{Com foco em}          & Identificação de características patológicas de hanseníase.                              \\ \hline
-	\textbf{Do ponto de vista de} & Pesquisadores das áreas de Engenharia de Software e da Medicina.                         \\ \hline
-	\textbf{No contexto de}       & Apoio à triagem de hanseníase na rede pública de saúde do Brasil.                        \\ \hline
+	\textbf{Com foco em}          & Identificação de características patológicas de hanseníase.                               \\ \hline
+	\textbf{Do ponto de vista de} & Pesquisadores das áreas de Engenharia de Software e da Medicina.                          \\ \hline
+	\textbf{No contexto de}       & Apoio à triagem de hanseníase na rede pública de saúde do Brasil.                         \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Adaptado de \citeonline{basili1994} e \citeonline{wohlin2024}.}
@@ -280,42 +279,41 @@ pública de saúde do Brasil.
 	      avaliar modelos de fundação na distinção entre fotografias de
 	      hanseníase e de outras condições de pele.
 \end{enumerate}
+% \section{Contribuições e recorte}\label{sec:contribuicoes}
 
-\section{Contribuições e recorte}\label{sec:contribuicoes}
+% O trabalho oferece quatro contribuições:
 
-O trabalho oferece quatro contribuições:
+% \begin{enumerate}
+% 	\def\labelenumi{\arabic{enumi}.}
+% 	\tightlist
+% 	\item
+% 	      um mapa das práticas de avaliação em 26 estudos sobre visão
+% 	      computacional e hanseníase, que registra tarefas, conjuntos de dados,
+% 	      procedimentos, métricas e evidências de generalização;
+% 	\item
+% 	      um conjunto de requisitos de avaliação derivado das lacunas dessa
+% 	      revisão (Capítulo~\ref{cap:conclusoes});
+% 	\item
+% 	      um protocolo pré-especificado, com divisão por grupos de fotografias
+% 	      relacionadas, limiar definido em partição própria e teste reservado
+% 	      avaliado uma única vez (Capítulo~\ref{cap:metodologia-experimental});
+% 	\item
+% 	      o plano de avaliação de modelos de fundação ainda não testados em
+% 	      hanseníase entre os estudos revisados.
+% \end{enumerate}
 
-\begin{enumerate}
-	\def\labelenumi{\arabic{enumi}.}
-	\tightlist
-	\item
-	      um mapa das práticas de avaliação em 26 estudos sobre visão
-	      computacional e hanseníase, que registra tarefas, conjuntos de dados,
-	      procedimentos, métricas e evidências de generalização;
-	\item
-	      um conjunto de requisitos de avaliação derivado das lacunas dessa
-	      revisão (Capítulo~\ref{cap:conclusoes});
-	\item
-	      um protocolo pré-especificado, com divisão por grupos de fotografias
-	      relacionadas, limiar definido em partição própria e teste reservado
-	      avaliado uma única vez (Capítulo~\ref{cap:metodologia-experimental});
-	\item
-	      o plano de avaliação de modelos de fundação ainda não testados em
-	      hanseníase entre os estudos revisados.
-\end{enumerate}
-
-O recorte do estudo planejado tem três escolhas. A primeira é a fotografia
-clínica, entre as imagens de lesões cutâneas que a maior parte dos estudos
-reunidos por \citeonline{fernandes2024} utiliza. A segunda é a classificação binária entre
-hanseníase e outras condições de pele, que permite relatar o resultado
-específico da doença, e não apenas o desempenho global
-\cite{yotsu2023}, e que corresponde à dificuldade clínica de distinguir a
-hanseníase de condições semelhantes \cite{fernandes2024}. A terceira é o
-uso de modelos de fundação, pré-treinados em grandes coleções de imagens, um
-deles voltado à dermatologia \cite{yan2025panderm}, cuja avaliação em
-hanseníase não consta nos estudos revisados. Ficam fora do recorte outras
-modalidades, como microfotografias e dados clínicos, e outras tarefas, como
-segmentação e detecção de lesões.
+% O recorte do estudo planejado tem três escolhas. A primeira é a fotografia
+% clínica, entre as imagens de lesões cutâneas que a maior parte dos estudos
+% reunidos por \citeonline{fernandes2024} utiliza. A segunda é a classificação binária entre
+% hanseníase e outras condições de pele, que permite relatar o resultado
+% específico da doença, e não apenas o desempenho global
+% \cite{yotsu2023}, e que corresponde à dificuldade clínica de distinguir a
+% hanseníase de condições semelhantes \cite{fernandes2024}. A terceira é o
+% uso de modelos de fundação, pré-treinados em grandes coleções de imagens, um
+% deles voltado à dermatologia \cite{yan2025panderm}, cuja avaliação em
+% hanseníase não consta nos estudos revisados. Ficam fora do recorte outras
+% modalidades, como microfotografias e dados clínicos, e outras tarefas, como
+% segmentação e detecção de lesões.
 
 \section{Metodologia}
 
@@ -464,17 +462,14 @@ limitações reunidas no primeiro estudo, em especial as relativas aos dados, ao
 procedimentos de avaliação e à generalização, fundamentam a formulação da
 questão específica e o planejamento apresentado no
 Capítulo~\ref{cap:metodologia-experimental}, que descreve os modelos de
-fundação e as linhas de base avaliados. Esse estudo é uma avaliação
-retrospectiva em coleções públicas de fotografias. Constitui, portanto, um
-primeiro degrau, anterior à validação externa e à validação prospectiva, e não
-equivale a uma validação em contexto assistencial.
+fundação e as linhas de base avaliados.
 
 \section{Organização do trabalho}
 \label{sec:organizacao}
 
 Este trabalho está organizado em cinco capítulos. O primeiro apresenta o
-contexto, o problema de pesquisa, a questão norteadora, os objetivos, as
-contribuições, a metodologia e o cronograma (Seção~\ref{sec:cronograma-fluxo}). O segundo reúne os fundamentos sobre pesquisa empírica,
+contexto, o problema de pesquisa, a questão norteadora, os objetivos,
+a metodologia e o cronograma (Seção~\ref{sec:cronograma-fluxo}). O segundo reúne os fundamentos sobre pesquisa empírica,
 ciência de dados, hanseníase, visão computacional e avaliação de modelos.
 O terceiro apresenta a
 revisão estruturada da literatura: o planejamento e o protocolo, a estratégia
@@ -499,15 +494,14 @@ tempo.
 \subsection{Atividades da primeira etapa}
 \label{subsec:atividades-primeira-etapa}
 
-Esta subseção descreve as atividades realizadas e previstas na Primeira Etapa
-da Monografia, no segundo semestre de 2026; a revisão final e a apresentação à
-banca são as atividades previstas. A
+Esta subseção descreve as atividades realizadas na Primeira Etapa
+da Monografia, no segundo semestre de 2026. A
 Figura~\ref{fig:fluxo-primeira-etapa} apresenta essas atividades em forma de
 fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 
 \begin{figure}[H]
 	\centering
-	\caption{Fluxo de Atividades Realizadas e Previstas na Primeira Etapa da Monografia}
+	\caption{Fluxo de Atividades Realizadas na Primeira Etapa da Monografia}
 	\label{fig:fluxo-primeira-etapa}
 	\begingroup
 	\definecolor{ganttMedio}{HTML}{7FC2E3}
@@ -569,12 +563,12 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		}
 	\end{tikzpicture}
 	\endgroup
-	\fonte{Autores. As atividades com contorno tracejado (revisão e correções finais; apresentação à banca) estão previstas.}
+	\fonte{Autores.}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\caption{Cronograma das Atividades Realizadas e Previstas na Primeira Etapa da Monografia (2026.2)}
+	\caption{Cronograma das Atividades Realizadas na Primeira Etapa da Monografia (2026.2)}
 	\label{fig:cronograma-tcc1}
 	\begingroup
 	\definecolor{ganttClaro}{HTML}{B8DBEC}
@@ -651,50 +645,50 @@ descreve as atividades realizadas e previstas na primeira etapa.
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
 	\caption{Atividades realizadas e previstas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
 	\hline
-	\textbf{Atividade}               & \textbf{Descrição}                                                \\
+	\textbf{Atividade}               & \textbf{Descrição}                                                            \\
 	\hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-primeira-etapa} (continuação)}}   \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-primeira-etapa} (continuação)}}               \\
 	\hline
-	\textbf{Atividade}               & \textbf{Descrição}                                                \\
+	\textbf{Atividade}               & \textbf{Descrição}                                                            \\
 	\hline
 	\endhead
 	\hline
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                 \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                             \\
 	\endfoot
 	\hline
 	\endlastfoot
 	GQM e questões de pesquisa       & Definição do objetivo do trabalho pela abordagem
 	GQM \cite{basili1994}, da questão norteadora e das questões de pesquisa da
-	revisão (Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}).                                         \\
+	revisão (Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}).                                                     \\
 	\hline
 	Protocolo da revisão             & Elaboração do protocolo conforme
 	\citeonline{kitchenham2007}, com o modelo PICOC, a \textit{string} de busca,
 	os critérios de inclusão e exclusão e o formulário de extração, registrados
-	no Evidentia.                                                                                        \\
+	no Evidentia.                                                                                                    \\
 	\hline
 	Busca e seleção dos estudos      & Busca no Consensus e no Claude, teste da
 	\textit{string} na Scopus, triagem com apoio do Jev Reviewer e leitura
-	integral dos selecionados (Seção~\ref{sec:execucao-busca-selecao}).                                  \\
+	integral dos selecionados (Seção~\ref{sec:execucao-busca-selecao}).                                              \\
 	\hline
 	Leitura e extração dos dados     & Leitura dos 26 estudos incluídos e
-	preenchimento do formulário de extração.                                                             \\
+	preenchimento do formulário de extração.                                                                         \\
 	\hline
 	Síntese e revisão das evidências & Síntese descritiva das respostas a cada
-	questão de pesquisa (Seção~\ref{sec:resultados-revisao}).                                            \\
+	questão de pesquisa (Seção~\ref{sec:resultados-revisao}).                                                        \\
 	\hline
 	Planejamento do estudo           & Planejamento do estudo de ciência de dados segundo
 	o padrão \textit{Data Science} da ACM SIGSOFT \cite{acmSigsoftDataScience}
-	(Capítulo~\ref{cap:metodologia-experimental}).                                                       \\
+	(Capítulo~\ref{cap:metodologia-experimental}).                                                                   \\
 	\hline
 	Redação da monografia            & Escrita do texto na organização descrita na
-	Seção~\ref{sec:organizacao}.                                                                         \\
+	Seção~\ref{sec:organizacao}.                                                                                     \\
 	\hline
 	Revisão e correções finais       & Revisão do texto e ajustes pedidos pelos
-	orientadores (prevista).                                                                             \\
+	orientadores (prevista).                                                                                         \\
 	\hline
 	Apresentação à banca             & Apresentação da primeira etapa da monografia à banca
-	avaliadora (prevista).                                                                               \\
+	avaliadora (prevista).                                                                                           \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -849,52 +843,52 @@ para a segunda etapa.
 \setlength{\LTpost}{0pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
-	\caption{Atividades previstas na segunda etapa da monografia}\label{tab:atividades-segunda-etapa} \\
+	\caption{Atividades previstas na segunda etapa da monografia}\label{tab:atividades-segunda-etapa}                                                      \\
 	\hline
-	\textbf{Atividade}                       & \textbf{Descrição}                                     \\
+	\textbf{Atividade}                       & \textbf{Descrição}                                                                                          \\
 	\hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-segunda-etapa} (continuação)}} \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-segunda-etapa} (continuação)}}                                                      \\
 	\hline
-	\textbf{Atividade}                       & \textbf{Descrição}                                     \\
+	\textbf{Atividade}                       & \textbf{Descrição}                                                                                          \\
 	\hline
 	\endhead
 	\hline
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                              \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                   \\
 	\endfoot
 	\hline
 	\endlastfoot
 	Ajustes pedidos pela banca               & Revisão do texto da primeira etapa a partir
-	das considerações da banca avaliadora e dos orientadores.                                         \\
+	das considerações da banca avaliadora e dos orientadores.                                                                                              \\
 	\hline
 	Curadoria e agrupamento                  & Obtenção do \textit{31 Classes of Skin Disease} (31 CSD), do Our Normal Skin e do subconjunto de hanseníase
 	do Derm1M, harmonização dos rótulos, agrupamento das fotografias relacionadas
 	e aplicação da máscara da marca d'água
-	(Subseção~\ref{subsec:curadoria-procedencia}).                                                    \\
+	(Subseção~\ref{subsec:curadoria-procedencia}).                                                                                                         \\
 	\hline
 	Partições e linhas de base               & Geração e registro das listas do teste reservado,
 	da validação cruzada e da partição de limiar, com semente fixa, e preparação
-	das linhas de base (Subseções~\ref{subsec:particoes} e~\ref{subsec:linhas-base}).                 \\
+	das linhas de base (Subseções~\ref{subsec:particoes} e~\ref{subsec:linhas-base}).                                                                      \\
 	\hline
 	Treino e seleção por validação cruzada   & Adaptação do DINOv3 (ViT-S, ViT-B e
 	ConvNeXt-B) e do PanDerm-Base, reprodução da abordagem de Lima et al. e escolha
 	da configuração de cada modelo pela validação cruzada por grupos (Subseções~\ref{subsec:procedimento-validacao}
-	e~\ref{subsec:hiperparametros}).                                                                  \\
+	e~\ref{subsec:hiperparametros}).                                                                                                                       \\
 	\hline
 	Retreino, limiares e fixação dos modelos & Retreino da configuração escolhida
 	com três sementes, definição dos limiares na partição própria e fixação dos
-	modelos antes do teste.                                                                           \\
+	modelos antes do teste.                                                                                                                                \\
 	\hline
 	Avaliação no teste e análises            & Avaliação única no teste reservado, com as
 	medidas e análises da Seção~\ref{sec:medidas-avaliacao-empirica}. Se o acesso
 	ao AI4Leprosy for concedido, a avaliação será repetida nessa coleção, sem
-	alterar o protocolo.                                                                              \\
+	alterar o protocolo.                                                                                                                                   \\
 	\hline
 	Redação dos resultados e da discussão    & Escrita dos capítulos de resultados,
-	discussão e conclusão.                                                                            \\
+	discussão e conclusão.                                                                                                                                 \\
 	\hline
 	Revisão e defesa                         & Revisão final com os orientadores e apresentação da
-	monografia à banca avaliadora.                                                                    \\
+	monografia à banca avaliadora.                                                                                                                         \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
