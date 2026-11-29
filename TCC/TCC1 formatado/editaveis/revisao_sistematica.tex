@@ -5,13 +5,25 @@
 
 A revisão foi planejada para identificar e analisar evidências sobre a
 avaliação de modelos de visão computacional aplicados a manifestações
-cutâneas associadas à hanseníase. A definição de questões, protocolo,
-critérios de seleção e procedimentos de extração e síntese segue
-\citeonline{kitchenham2007}, e a organização em planejamento, condução e
-relato segue o capítulo 4 de \citeonline{wohlin2024}, que trata a revisão
-sistemática como estudo secundário. As evidências reunidas fundamentam o
+cutâneas associadas à hanseníase. Chama-se aqui \textit{revisão estruturada}
+uma revisão com questões, protocolo, critérios de seleção e formulário de
+extração definidos antes da análise, que segue \citeonline{kitchenham2007}
+na definição de questões, protocolo, critérios de seleção e procedimentos
+de extração e síntese, e a organização em planejamento, condução e relato
+do capítulo 4 de \citeonline{wohlin2024}, mas não cumpre todos os
+requisitos de uma revisão sistemática completa. Na tipologia de
+\citeonline{grant2009typology}, as revisões diferem quanto à abrangência
+da busca, à avaliação da qualidade dos estudos e ao tipo de síntese; esta
+combina busca assistida por inteligência artificial (IA), extração
+padronizada e síntese narrativa, sem avaliação formal de qualidade. A
+Tabela~\ref{tab:desvios-kitchenham} lista os desvios em relação às
+diretrizes de Kitchenham. As evidências reunidas fundamentam o
 planejamento do estudo de ciência de dados apresentado no
-Capítulo~\ref{cap:metodologia-experimental}.
+Capítulo~\ref{cap:metodologia-experimental}. Todas as contagens e
+proporções do capítulo se referem aos estudos recuperados pela busca
+assistida e incluídos, e não estimam a literatura sobre o tema
+(Seção~\ref{sec:limitacoes-revisao}).
+
 
 \section{Planejamento e protocolo}
 \label{sec:planejamento-protocolo}
@@ -55,16 +67,16 @@ questões secundárias (RQ1 a RQ8).
 	RQ7. Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?\newline
 	RQ8. Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro? \\
 	\hline
-	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana (Seção~\ref{subsec:picoc-string-busca}) \\
+	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana executada na Scopus (Seção~\ref{subsec:picoc-string-busca}) \\
 	\hline
-	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}); Scopus usada para testar a \textit{string} \\
+	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}); Scopus usada só para testar a \textit{string}, sem alimentar a triagem \\
 	\hline
-	Filtros & Publicação de 2020 a 2027; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português; periódicos e anais de conferência \\
+	Filtros (só no teste da \textit{string} na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
 	\hline
 	Critérios de inclusão &
 	CI01. O texto completo está disponível para análise.\newline
 	CI02. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
-	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação ou comparação de desempenho.\textsuperscript{a}\newline
+	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\textsuperscript{a}\newline
 	CI04. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
 	CI05. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
 	\hline
@@ -87,49 +99,100 @@ questões secundárias (RQ1 a RQ8).
 		F8. \textit{Dataset} utilizado                  & F17. Método de validação                        \\
 		F9. Características da população e manifestação dermatológica & F18. Limitações e conclusões \\
 	\end{tabular} \\
+	\hline
+	\multicolumn{2}{|p{15.2cm}|}{\textsuperscript{a} A redação de CI03 foi recebida truncada no Evidentia, após ``resultados de estu''; a forma acima completa a parte legível (Apêndice~\ref{apend:registro-busca}).} \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
+\subsection{Desvios em relação às diretrizes}
+\label{subsec:desvios-kitchenham}
+
+A Tabela~\ref{tab:desvios-kitchenham} reúne os desvios em relação a
+\citeonline{kitchenham2007}. Dois deles afetam a interpretação dos
+resultados: a busca assistida por IA não permite estimar a cobertura, e a
+ausência de avaliação formal de qualidade impede ponderar os estudos. Em
+lugar da avaliação formal, aplicou-se uma checagem dirigida da unidade da
+divisão entre treino e teste, da existência de teste externo e do risco de
+vazamento (Subseção~\ref{subsec:rq3-metodos}).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{3.7cm}|}
+	\caption{Desvios desta revisão em relação às diretrizes de Kitchenham}\label{tab:desvios-kitchenham} \\
+	\hline
+	\textbf{Etapa} & \textbf{Diretriz} & \textbf{Esta revisão} & \textbf{Consequência} \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:desvios-kitchenham} (continuação)}} \\
+	\hline
+	\textbf{Etapa} & \textbf{Diretriz} & \textbf{Esta revisão} & \textbf{Consequência} \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca assistida por IA (Consensus e Claude) com um \textit{prompt}; Scopus só para testar a \textit{string} & Recuperação não reprodutível e sem estimativa de cobertura \\ \hline
+	Ampliação da busca & Verificação das referências dos estudos incluídos (\textit{snowballing}) & Não realizada & Estudos citados pelos incluídos não foram recuperados (Seção~\ref{sec:limitacoes-revisao}) \\ \hline
+	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; dois votos em seis dos 118 registros; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
+	Avaliação da qualidade & Lista de verificação aplicada a cada estudo primário & Sem avaliação formal; checagem dirigida da unidade da divisão, do teste externo e do vazamento & Estudos não ponderados pela qualidade \\ \hline
+	Extração & Extração por um pesquisador e conferência por outro & Campos redigidos com apoio de IA e conferidos pelos pesquisadores; sem extração em duplicata & Erros de extração não quantificados \\ \hline
+	Síntese & Quantitativa, quando possível & Narrativa, com contagens por estudo; sem metanálise & Valores de estudos distintos não são comparáveis \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores, com base em \citeonline{kitchenham2007}.}
+
+
 \subsection{Ferramentas de apoio e papel dos pesquisadores}
 \label{subsec:integracao-ferramentas}
 
-O protocolo foi executado com o apoio de quatro ferramentas
+O protocolo foi executado com o apoio de cinco recursos
 (Tabela~\ref{tab:papel-ferramentas}). O Evidentia Review, plataforma
 desenvolvida pelo CEDIS/UnB para revisões sistemáticas, organizou o
 protocolo e registrou as decisões de triagem e os dados extraídos. A busca
 usou o Consensus, buscador de literatura científica baseado em
 inteligência artificial, e o Claude, assistente de uso geral da Anthropic,
 ambos com o mesmo \textit{prompt} construído a partir da questão de
-pesquisa e do PICOC. Essa escolha decorreu de uma limitação da busca
-booleana: mesmo após diversos ajustes, a \textit{string} retornou um
-número elevado de artigos na Scopus (Seção~\ref{subsec:picoc-string-busca}), enquanto os
-trabalhos sobre inteligência artificial aplicada à hanseníase são poucos,
-o que dificulta separá-los dos demais apenas pela formulação booleana. Na
-triagem, o Jev Reviewer (\texttt{jev-1.13.0}) sugeriu inclusão, exclusão
-ou classificação incerta para cada registro. As sugestões aceleraram as
-exclusões evidentes, mas as inclusões exigiram verificação dos
-pesquisadores, que tomaram todas as decisões.
+pesquisa e do PICOC. Essa escolha decorreu da limitação da busca booleana
+na Scopus (Seção~\ref{subsec:picoc-string-busca}): a \textit{string}
+retornou um volume elevado de artigos, em boa parte alheios à hanseníase,
+o que dificultou separar os trabalhos pertinentes apenas pela formulação
+booleana. Na triagem, o Jev Reviewer (\texttt{jev-1.13.0}) sugeriu
+inclusão, exclusão ou classificação incerta para cada registro, e um
+revisor decidiu cada registro no Evidentia. As sugestões aceleraram as
+exclusões evidentes, mas as inclusões exigiram verificação.
+
+Na extração, um assistente de IA redigiu os campos do formulário a partir
+dos textos completos, e um \textit{script}
+(\texttt{preencher\_evidentia.py}) os carregou no Evidentia. Os
+pesquisadores conferiram os campos contra o texto integral, em especial
+valores numéricos, métricas, procedimentos de validação e achados sobre
+tom de pele, e registraram as divergências internas dos artigos nas
+colunas de observação das tabelas deste capítulo. [A CONFERIR: modelo e
+versão do assistente; quem conferiu e em que proporção dos campos.] Não
+houve extração em duplicata por dois revisores nem medida de concordância;
+a conferência reduz, mas não elimina, erros de extração e omissões do
+assistente.
 
 \begingroup
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{4.9cm}|>{\footnotesize\raggedright\arraybackslash}p{4.4cm}|>{\footnotesize\raggedright\arraybackslash}p{3.2cm}|}
 	\caption{Papel de cada ferramenta e dos pesquisadores no fluxo da revisão}\label{tab:papel-ferramentas} \\
 	\hline
-	\textbf{Ferramenta} & \textbf{Papel}                                                                                                                                            & \textbf{Saída que alimenta a etapa seguinte}                                                  & \textbf{Quem decide}      \\ \hline
+	\textbf{Ferramenta} & \textbf{Papel} & \textbf{Saída que alimenta a etapa seguinte} & \textbf{Quem decide} \\ \hline
 	\endfirsthead
 	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:papel-ferramentas} (continuação)}} \\
 	\hline
-	\textbf{Ferramenta} & \textbf{Papel}                                                                                                                                            & \textbf{Saída que alimenta a etapa seguinte}                                                  & \textbf{Quem decide}      \\ \hline
+	\textbf{Ferramenta} & \textbf{Papel} & \textbf{Saída que alimenta a etapa seguinte} & \textbf{Quem decide} \\ \hline
 	\endhead
 	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	Evidentia           & Organiza o protocolo (objetivo, questões, PICOC e critérios), registra as decisões de triagem, emite o relatório PRISMA e abriga o formulário de extração & Protocolo, que origina o \textit{prompt}; decisões de triagem; extração dos estudos incluídos & Pesquisadores             \\ \hline
-		Consensus           & Busca assistida, a partir de solicitação em inglês com a questão e os componentes do PICOC                                                                & Lista de 100 referências, salva pelos autores                                                 & Pesquisadores, ao triar   \\ \hline
-		Claude              & Busca complementar com o mesmo \textit{prompt} do Consensus                                                                                               & 30 referências informadas no relato                                                           & Pesquisadores, ao triar   \\ \hline
-		Jev Reviewer        & Classificação preliminar dos 119 registros segundo cinco critérios                                                                                        & Sugestão (inclusão, incerta ou exclusão) e valores de \texttt{fails}                          & Pesquisadores, ao revisar \\ \hline
-		Pesquisadores       & Reúnem as listas, removem duplicatas, revisam título e resumo, leem os textos completos e extraem os dados                                                & Decisões registradas no Evidentia; 27 estudos para leitura integral e 26 extraídos            & Pesquisadores             \\ \hline
+	Evidentia & Organiza o protocolo (objetivo, questões, PICOC e critérios), registra as decisões de triagem, emite o relatório PRISMA e abriga o formulário de extração & Protocolo, que origina o \textit{prompt}; decisões de triagem; campos extraídos dos estudos incluídos & Pesquisadores \\ \hline
+	Consensus & Busca assistida, a partir de solicitação em inglês com a questão e os componentes do PICOC & Lista de 100 referências, salva pelos autores & Pesquisadores, ao triar \\ \hline
+	Claude & Busca complementar com o mesmo \textit{prompt} do Consensus & 30 referências informadas no relato & Pesquisadores, ao triar \\ \hline
+	Jev Reviewer & Classificação preliminar dos 118 registros triados segundo cinco critérios & Sugestão (inclusão, incerta ou exclusão) e valores de \texttt{fails} & Pesquisadores, ao revisar \\ \hline
+	Assistente de IA (extração) & Redige os campos do formulário a partir dos textos completos; carga no Evidentia por \textit{script} & Campos do formulário para conferência & Pesquisadores, ao conferir \\ \hline
+	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 26 incluídos & Pesquisadores \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -140,68 +203,81 @@ pesquisadores, que tomaram todas as decisões.
 A estratégia de busca foi estruturada pelo modelo PICOC
 (\textit{Population, Intervention, Comparison, Outcome, Context})
 \cite{kitchenham2007}, que estende a formulação clínica PICO
-\cite{pai2004} com o componente de contexto. A Figura~\ref{fig:pico-pai} ilustra o
-modelo PICO, em que as interseções dos componentes concentram os estudos
+\cite{pai2004} com o componente de contexto. No modelo PICO, as interseções dos componentes concentram os estudos
 mais relevantes; nesta revisão, \textit{patient} foi adaptado como
-população, e a busca usou população, intervenção, resultado e contexto. A
-Tabela~\ref{tab:picoc-termos} resume o que cada componente abrange e os
-termos usados na busca.
-
-\begin{figure}[H]
-	\centering
-	\caption{Representação dos componentes PICO para uma estratégia de busca}
-	\label{fig:pico-pai}
-	\includegraphics[width=0.68\textwidth]{figuras/pico-pai-2004.png}
-	\fonte{Adaptado de \citeonline{pai2004}.}
-\end{figure}
+população. A Tabela~\ref{tab:picoc-termos} define cada componente e lista os
+termos usados: a população é formada por imagens de pele de pessoas com
+hanseníase ou com suspeita da doença, e a intervenção, por modelos de
+visão computacional.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{2.0cm}|>{\footnotesize\raggedright\arraybackslash}p{4.5cm}|>{\footnotesize\raggedright\arraybackslash}p{5.8cm}|}
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.7cm}|>{\footnotesize\raggedright\arraybackslash}p{4.4cm}|>{\footnotesize\raggedright\arraybackslash}p{8.2cm}|}
 	\caption{Componentes do modelo PICOC adaptado e termos de busca}\label{tab:picoc-termos} \\
 	\hline
-	\textbf{Componente} & \textbf{Termo central} & \textbf{O que abrange} & \textbf{Sinônimos e termos relacionados} \\ \hline
+	\textbf{Componente} & \textbf{Definição nesta revisão} & \textbf{Termos de busca (bloco da \textit{string} e campo no Evidentia)} \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:picoc-termos} (continuação)}} \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:picoc-termos} (continuação)}} \\
 	\hline
-	\textbf{Componente} & \textbf{Termo central} & \textbf{O que abrange} & \textbf{Sinônimos e termos relacionados} \\ \hline
+	\textbf{Componente} & \textbf{Definição nesta revisão} & \textbf{Termos de busca (bloco da \textit{string} e campo no Evidentia)} \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	\textbf{População} (\textit{Population}) & \textit{Computer Vision} / IA & Técnicas investigadas: visão computacional, IA, redes neurais, aprendizado de máquina e profundo & \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*} \\ \hline
-		\textbf{Intervenção} (\textit{Intervention}) & Modelos de aprendizado & Arquiteturas e algoritmos aplicados às imagens (CNNs, \textit{Transformers}, segmentação) & \textit{ResNet*}, \textit{DenseNet*}, \textit{EfficientNet*}, \textit{U-Net}, \textit{UNet}, \textit{Attention U-Net}, \textit{Vision Transformer*}, \textit{ViT}, \textit{ConvNeXt*}, \textit{Swin Transformer*}, \textit{transfer learning}, \textit{supervised learning} \\ \hline
-		\textbf{Comparação} (\textit{Comparison}) & Não aplicável & Revisão exploratória, sem grupo de controle nem modelo de referência & --- \\ \hline
-		\textbf{Resultado} (\textit{Outcome}) & Desempenho e métricas & Métricas de desempenho e tarefas de detecção, classificação ou segmentação & \textit{accuracy}, \textit{AUC}, \textit{ROC-AUC}, \textit{sensitivity}, \textit{specificity}, \textit{precision}, \textit{recall}, \textit{F1-score}, \textit{detection}, \textit{diagnosis}, \textit{evaluation}, \textit{segmentation} \\ \hline
-		\textbf{Contexto} (\textit{Context}) & Hanseníase & Hanseníase e análise de lesões cutâneas & \textit{leprosy}, \textit{Hansen disease}, \textit{Hansen's disease}, \textit{hanseniasis}, \textit{skin lesion classification}, \textit{skin lesion segmentation} \\ \hline
+	\textbf{População} (\textit{Population}) & Imagens de pele de pessoas com hanseníase ou com suspeita da doença & Bloco 4, campo ``Contexto'': \textit{leprosy}, \textit{Hansen disease}, \textit{Hansen's disease}, \textit{hanseniasis}, \textit{skin lesion classification}, \textit{skin lesion segmentation} \\ \hline
+	\textbf{Intervenção} (\textit{Intervention}) & Modelos de visão computacional: técnicas gerais e arquiteturas aplicadas às imagens & Bloco 1, campo ``População'': \textit{Computer Vision}, \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*}. Bloco 2, campo ``Intervenção'': \textit{ResNet*}, \textit{DenseNet*}, \textit{EfficientNet*}, \textit{U-Net}, \textit{Vision Transformer*}, \textit{transfer learning}, \textit{supervised learning}, entre outros (lista completa na \textit{string}) \\ \hline
+	\textbf{Comparação} (\textit{Comparison}) & Não aplicável: revisão exploratória, sem grupo de controle nem modelo de referência & --- \\ \hline
+	\textbf{Resultado} (\textit{Outcome}) & Desempenho, métricas e tarefas de detecção, classificação ou segmentação & Bloco 3: \textit{performance}, \textit{accuracy}, \textit{AUC}, \textit{ROC-AUC}, \textit{sensitivity}, \textit{specificity}, \textit{precision}, \textit{recall}, \textit{F1 score}, \textit{F1-score}, \textit{classification}, \textit{detection}, \textit{diagnosis}, \textit{evaluation}, \textit{identification}, \textit{recognition}, \textit{segmentation} \\ \hline
+	\textbf{Contexto} (\textit{Context}) & Rede pública de saúde do Brasil & Sem termo de busca \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-Os termos de cada componente foram unidos por \texttt{OR}, e os
-componentes, por \texttt{AND}:
+No protocolo do Evidentia e no \textit{prompt}, as técnicas de visão
+computacional constam no campo ``População'' e os termos da doença, no
+campo ``Contexto''. Essa atribuição não altera a busca por similaridade
+semântica, mas a definição adotada nesta revisão é a da
+Tabela~\ref{tab:picoc-termos}. Os termos de cada bloco foram unidos por
+\texttt{OR}, e os blocos, por \texttt{AND}. A \textit{string} executada na
+Scopus, tal como registrada no relatório PRISMA do Evidentia, foi:
 
 \begin{center}
 	\fbox{
 		\begin{minipage}{0.94\textwidth}
 			\footnotesize\ttfamily
+			TITLE-ABS-KEY( \\
 			( "Computer Vision" OR "artificial intelligence" OR "CNN" OR "convolutional neural network*" OR "deep learning" OR "machine learning" OR "neural network*" ) \\
 			\textbf{AND} \\
-			( "ResNet*" OR "DenseNet*" OR "EfficientNet*" OR "U-Net" OR "UNet" OR "Vision Transformer*" OR "ViT" OR "transfer learning" OR "supervised learning" OR "Few-shot" ) \\
+			( "Machine Learning Models" OR "active learning" OR "Attention U-Net" OR "CapsNet" OR "capsule network*" OR "contrastive learning" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "ensemble learning" OR "Faster R-CNN" OR "federated learning" OR "LSTM" OR "Mask R-CNN" OR "MedSAM" OR "MobileNet*" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "RNN" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT" OR "YOLO*" ) \\
 			\textbf{AND} \\
-			( "accuracy" OR "AUC" OR "sensitivity" OR "specificity" OR "precision" OR "recall" OR "F1-score" OR "ROC-AUC" OR "evaluation" OR "detection" OR "segmentation" ) \\
+			( "performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity" ) \\
 			\textbf{AND} \\
-			( "leprosy" OR "Hansen disease" OR "Hansen's disease" OR "hanseniasis" OR "skin lesion classification" OR "skin lesion segmentation" )
+			( "leprosy" OR "Hansen disease" OR "hanseniasis" OR "Hansen's disease" OR "skin lesion classification" OR "skin lesion segmentation" ) ) \\
+			AND PUBYEAR > 2019 AND PUBYEAR < 2028 AND ( LIMIT-TO ( SRCTYPE,"j" ) ) AND ( LIMIT-TO ( SUBJAREA,"COMP" ) OR LIMIT-TO ( SUBJAREA,"ENGI" ) ) AND ( LIMIT-TO ( LANGUAGE,"English" ) OR LIMIT-TO ( LANGUAGE,"Portuguese" ) )
 		\end{minipage}
 	}
 \end{center}
 
-Na Scopus, com os filtros da Tabela~\ref{tab:protocolo-busca}, a
-\textit{string} retornou 1.342 artigos. O limite inicial de 2020
-(critério CE02) se justifica porque as técnicas de aprendizado profundo
-usadas hoje em imagens médicas são recentes, porque o \textit{Vision
-	Transformer}, termo da \textit{string}, foi publicado em 2020
-\cite{dosovitskiy2020} e porque a revisão busca o estado da arte.
+A \textit{string} retornou 1.342 artigos na Scopus. Esse volume não decorre
+da escassez de estudos sobre hanseníase, e sim da própria formulação: o
+bloco de contexto inclui \textit{skin lesion classification} e
+\textit{skin lesion segmentation}, que recuperam a literatura geral de
+lesões de pele, em sua maioria sem hanseníase, e o bloco de intervenção
+reúne termos genéricos de aprendizado de máquina. O filtro de área
+(\textit{Computer Science} e \textit{Engineering}) e o de tipo de fonte
+(só periódicos) restringiram o retorno de forma enviesada: tendem a excluir
+periódicos de saúde e as conferências, onde estão vários dos estudos
+incluídos. Os filtros da Tabela~\ref{tab:protocolo-busca} valeram só para
+esse teste na Scopus, que não alimentou a triagem; o \textit{prompt}
+enviado ao Consensus e ao Claude não continha esses filtros. Versões anteriores deste texto informavam 10.818
+artigos, e o valor foi substituído por 1.342, o associado aos filtros
+registrados; a configuração que originou a contagem anterior não foi
+preservada. [A CONFERIR: confirmar com os autores a origem de cada
+contagem.] O limite inicial de 2020 (critério CE02) se justifica porque as
+técnicas de aprendizado profundo usadas hoje em imagens médicas são
+recentes, porque o \textit{Vision Transformer}, termo da \textit{string},
+foi publicado em 2020 \cite{dosovitskiy2020} e porque a revisão busca o
+estado da arte.
 
 No Consensus, o \textit{prompt} reuniu em inglês a questão principal, as
 questões secundárias e os termos da Tabela~\ref{tab:picoc-termos}
@@ -213,167 +289,218 @@ indicadores exibidos pela ferramenta, como os 425,4 mil trabalhos
 recuperados, são saídas internas e não contagens auditadas de estudos
 únicos. O mesmo \textit{prompt} foi submetido ao Claude, que retornou 30
 referências; o documento dessa busca complementar foi criado em 25 de
-setembro de 2026. O modelo, a configuração e o registro da execução no Claude,
-assim como as bases consultadas pelas duas ferramentas, ainda não foram
-integralmente documentados.
+setembro de 2026. O modelo, a configuração e o registro da execução no
+Claude não foram preservados, e as saídas das duas ferramentas não
+identificam as bases consultadas. A busca assistida, portanto, não é
+reprodutível: uma nova execução pode retornar outras listas. Não houve
+busca manual nem verificação das referências dos estudos incluídos.
 
 \section{Seleção dos estudos}
 \label{sec:execucao-busca-selecao}
 
 \subsection{Busca e identificação dos registros}
 
-Das 100 referências do Consensus, 98 tinham DOI. Somadas às 30 do Claude,
-formaram 130 registros; a remoção de 11 duplicatas, identificadas por DOI
-coincidente, deixou 119 registros para triagem. A
+Das 100 referências do Consensus, 98 tinham DOI. As duas listas somam 130
+referências, mas o arquivo carregado no Evidentia tem 129 registros; a
+diferença de um registro não foi rastreada. [A CONFERIR: origem da
+diferença entre 130 e 129.] A remoção de 11 duplicatas, todas com DOI
+idêntico ao do registro mantido, deixou 118 registros para triagem. Um
+registro adicional foi identificado por outro método: o capítulo de Lima
+et al. (2024) \cite{lima2024skin}, identificado como E26, foi acrescentado
+depois da busca, em substituição à dissertação de Lima (2023), que havia
+sido incluída antes e relata o mesmo experimento (Atlas Dermatológico,
+\textit{Inception V3}, \textit{SMOTE} e validação cruzada de 10 dobras
+repetida 30 vezes). Esse registro não passou pela triagem por título e
+resumo no Evidentia nem recebeu sugestão do Jev Reviewer. A
 Figura~\ref{fig:fluxo-metodologico-ia} mostra as seis etapas da revisão e
 a atuação de cada ferramenta, a Figura~\ref{fig:fluxo-triagem} resume as
-quantidades, e a Tabela~\ref{tab:registros-118} (Apêndice~\ref{apend:registros}) lista os
-119 registros e sua situação.
+quantidades, e a Tabela~\ref{tab:registros-busca}
+(Apêndice~\ref{apend:registros}) lista os 119 registros (118 triados e o
+E26) e sua situação.
 
 \subsection{Critérios de seleção}
 \label{subsec:criterios-selecao}
 
 Os critérios de inclusão (CI01 a CI05) e de exclusão (CE01 a CE05) estão
 na Tabela~\ref{tab:protocolo-busca}. Eles admitem estudos primários e
-revisões, distinguidos na extração. A disponibilidade e o idioma do texto
-completo podem exigir consulta além do título e do resumo.
+revisões, distinguidos na extração. Um registro era elegível quando atendia
+a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos
+ou revisões com várias doenças) e a nenhum critério de exclusão. [A
+CONFERIR: confirmar com os autores a regra de combinação, que o Evidentia
+não registra.] A disponibilidade e o idioma do texto completo podem exigir
+consulta além do título e do resumo.
+
+Três inclusões são exceções a essa regra. O estudo \estudo{E08} analisa
+microfotografias histopatológicas, e não fotografias clínicas ou
+dermatoscopia (CI04); foi mantido porque avalia modelos de aprendizado de
+máquina para o diagnóstico da hanseníase com métricas de desempenho, que
+alimentam as RQ3 e RQ4, e fica fora das contagens de técnicas de visão
+computacional e da frequência de modelos do Apêndice~\ref{apend:inventario-modelos},
+mas entra nas contagens de métricas, procedimentos e abordagens. O estudo
+\estudo{E11} é um protocolo, sem resultados de avaliação (CI03); foi
+mantido porque descreve a avaliação prospectiva do aplicativo da OMS
+discutida na RQ7, e não entra nas contagens com resultados. O estudo
+\estudo{E26} é um capítulo de livro; o protocolo prevê esse tipo de veículo
+na RQ8, e o filtro por periódicos valeu só para o teste na Scopus.
 
 \subsection{Triagem e seleção para leitura integral}
 
-O Jev Reviewer sugeriu três inclusões, 15 classificações incertas e 101
-exclusões para os 119 registros. Os pesquisadores revisaram título e
-resumo e registraram no Evidentia 91 exclusões, 27 inclusões e uma
-decisão intermediária. As sugestões automáticas divergiram das decisões:
-13 dos 27 registros incluídos tinham sugestão de exclusão, o que confirma
-que a ferramenta não substituiu o julgamento dos pesquisadores. O registro
-intermediário (registro~\estudo{9}, \citeonline{souza2021}) recebeu duas
-exclusões individuais e foi consolidado manualmente como intermediário; o
-registro~\estudo{90} \cite{baweja2016} teve conflito entre inclusão e
-exclusão, resolvido com exclusão. A diferença de 92 registros entre 119 e
-27 reúne, portanto, 91 exclusões e um registro intermediário, e não 92
-exclusões. Segundo o relatório PRISMA do Evidentia, 67 das 91 exclusões
-têm o motivo ``Não aborda hanseníase'' e 24 não têm motivo registrado; as
-planilhas de triagem não registram o motivo de cada exclusão.
+A triagem por título e resumo foi feita por um revisor, conforme o
+relatório PRISMA do Evidentia (``\textit{Title/abstract screening by one
+reviewer}''), e não por dois de forma independente. Seis dos 118 registros
+têm dois votos na plataforma: quatro com duas inclusões (\estudo{E01},
+\estudo{E02}, \estudo{E04} e \estudo{E05}), um com duas exclusões
+(registro~\estudo{9}) e um com conflito entre inclusão e exclusão
+(registro~\estudo{90}); os outros 112 têm um voto. Não se calculou medida
+de concordância. \citeonline{wohlin2024} recomendam a avaliação
+independente ao menos de uma amostra, o que não foi feito
+(Seção~\ref{sec:limitacoes-revisao}).
 
-Dos 27 registros lidos na íntegra, 26 foram confirmados e extraídos. O
-registro~\estudo{38} \cite{joerg2025}, sobre imagens dermatológicas
-geradas por inteligência artificial, consta no relatório PRISMA (de
-3 de novembro de 2026) como exclusão em texto completo, com o motivo ``Não
-aborda hanseníase'', embora as planilhas de triagem não registrem motivo.
-A documentação não permite afirmar que os dois pesquisadores avaliaram
-todos os registros de forma independente, prática recomendada por
-\citeonline{wohlin2024} ao menos para uma amostra; essa é uma limitação do
-processo. O Apêndice~\ref{apend:registro-busca} detalha os critérios do
-Jev Reviewer, o cruzamento completo entre sugestões e decisões e os
-estados intermediários da triagem.
+O Jev Reviewer sugeriu duas inclusões, 15 classificações incertas e 101
+exclusões para os 118 registros triados; a sugestão não se aplicou a E26.
+Os pesquisadores registraram no Evidentia 91 exclusões, 26 inclusões e uma
+decisão intermediária. As sugestões divergiram das decisões: 13 dos 26
+registros selecionados tinham sugestão de exclusão. Seguida isoladamente, a
+ferramenta teria descartado metade dos selecionados, o que indica risco de
+falsos negativos na triagem; esse risco vale também para a triagem por um
+único revisor, cujos descartes não passaram por segunda checagem e cuja
+taxa de erro não foi medida.
+
+O registro~\estudo{9} (\citeonline{souza2021}) recebeu duas exclusões
+individuais e foi consolidado manualmente como intermediário; é tratado
+aqui como excluído, porque usa dados tabulares do SINAN, e não imagens
+(CI04). Por isso o relatório PRISMA aponta um registro entre 118 sem
+decisão. O registro~\estudo{90} \cite{baweja2016} teve conflito entre
+inclusão e exclusão, resolvido com exclusão; o artigo é de 2016, anterior
+ao corte de 2020 (CE02). A diferença de 92 registros entre 118 e 26
+reúne, portanto, 91 exclusões e um intermediário tratado como exclusão, e
+não 92 exclusões registradas. Segundo o relatório PRISMA, 67 das 91
+exclusões têm o motivo ``Não aborda hanseníase'' e 24 não têm motivo
+registrado; as planilhas de triagem não registram o motivo de cada
+exclusão. O registro~\estudo{114} (\textit{benchmark} de doenças tropicais
+negligenciadas cutâneas, \textit{JMIR Dermatology}, 2026) está entre os
+que não têm motivo registrado; a conferência posterior do título e do
+resumo indica que avalia podoconiose, tungíase e escabiose, sem
+hanseníase.
+
+Dos 27 registros lidos na íntegra (os 26 selecionados na triagem e o
+capítulo E26), 26 foram incluídos e extraídos. O registro~\estudo{38}
+\cite{joerg2025}, sobre imagens dermatológicas geradas por inteligência
+artificial, consta no relatório PRISMA (de 3 de novembro de 2026) como
+exclusão em texto completo, com o motivo ``Não aborda hanseníase'', embora
+as planilhas de triagem não registrem motivo. O mesmo relatório registra uma
+única avaliação em texto completo, a do registro~\estudo{38}, e a leitura
+integral dos demais não está registrada na plataforma. O
+Apêndice~\ref{apend:registro-busca} detalha os critérios do Jev Reviewer, o
+cruzamento completo entre sugestões e decisões e os estados intermediários
+da triagem.
 
 \begin{figure}[H]
-	\centering
-	\caption{Fluxo metodológico da Revisão Estruturada da Literatura assistido por ferramentas de inteligência artificial}
-	\label{fig:fluxo-metodologico-ia}
-	\begin{tikzpicture}[
-		stage/.style={
-				draw=black!75,
-				fill=white,
-				thick,
-				rounded corners=3pt,
-				text width=6.4cm,
-				font=\small,
-				inner sep=6pt
-			},
-		tool/.style={
-				draw=black!30,
-				fill=blue!5,
-				rounded corners=2pt,
-				text width=5.2cm,
-				font=\scriptsize,
-				inner sep=5pt
-			},
-		excl/.style={
-				draw=red!70,
-				fill=red!5,
-				rounded corners=2pt,
-				text width=5.2cm,
-				font=\scriptsize,
-				inner sep=5pt
-			},
-		finalstage/.style={
-				draw=black!75,
-				fill=blue!8,
-				line width=1.1pt,
-				rounded corners=3pt,
-				text width=6.4cm,
-				font=\small,
-				inner sep=6pt
-			},
-		mainarrow/.style={
-		-{Stealth[length=2.5mm]},
-		line width=1.2pt,
-		draw=black!80
-		},
-		conn/.style={
-		-{Stealth[length=1.8mm]},
-		draw=black!60,
-		dashed,
-		thick
-		}
-		]
-		% 1. Protocolo
-		\node[stage] (s1) {\textbf{1. Planejamento e Protocolo}\\
-			\footnotesize Definição da questão principal, 8 RQs secundárias, matriz PICOC e critérios de elegibilidade (CI01--05 e CE01--05).};
-		\node[tool, right=0.6cm of s1] (t1) {\textbf{Evidentia Review} (\textit{Gestão})\\
-			Cadastro estruturado do protocolo, formulários de extração e governança do processo.};
-		% Headers
-		\node[font=\bfseries\small, align=center, anchor=south] (h1) at ([yshift=0.25cm]s1.north) {Etapas Metodológicas\\da revisão estruturada};
-		\node[font=\bfseries\small, align=center, anchor=south] (h2) at (h1.south -| t1) {Ferramentas de IA\\e Desdobramentos};
-		% 2. Busca e Identificação
-		\node[stage, below=0.45cm of s1] (s2) {\textbf{2. Busca e Identificação Inicial}\\
-			\footnotesize Execução de buscas especializadas com prompt semântico estruturado em língua inglesa.};
-		\node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 reg., 98 com DOI)\\
-			$\rightarrow$ Busca semântica e grafo biomédico\\
-			\textbf{Claude} (30 reg. complementares)\\
-			\textbf{Total Bruto: 130 registros}};
-		% 3. Deduplicação
-		\node[stage, below=0.45cm of s2] (s3) {\textbf{3. Deduplicação e Pré-Triagem}\\
-			\footnotesize Resolução de redundâncias bibliográficas via cruzamento automatizado por DOI e títulos.};
-		\node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
-			\textit{Aplicação do critério CE01 (Duplicatas)}\\
-			$\rightarrow$ Restam \textbf{119 registros únicos} para triagem.};
-		% 4. Triagem Título/Resumo
-		\node[stage, below=0.45cm of s3] (s4) {\textbf{4. Triagem por Título e Resumo}\\
-			\footnotesize Avaliação preditiva acelerada por IA associada ao julgamento crítico por pares da dupla.};
-		\node[tool] (t4) at (s4 -| t1) {\textbf{JevReviewer}: predição e 5 \textit{fail scores}\\
-			\textbf{Evidentia Review} (decisão por pares):\\
-			$\bullet$ 91 excluídos \quad $\bullet$ 1 intermediário\\
-			$\bullet$ \textbf{27 selecionados para texto integral}};
-		% 5. Leitura na Íntegra
-		\node[stage, below=0.45cm of s4] (s5) {\textbf{5. Avaliação de Elegibilidade}\\
-			\footnotesize Leitura minuciosa de 27 artigos integrais e checagem de conformidade com os critérios.};
-		\node[excl] (t5) at (s5 -| t1) {\textbf{1 estudo selecionado e não extraído}\\
-			Registro~\estudo{38}\\
-			PRISMA do Evidentia: 1 exclusão em texto completo (``Não aborda hanseníase'').};
-		% 6. Extração e Síntese
-		\node[finalstage, below=0.45cm of s5] (s6) {\textbf{6. Extração Padronizada e Síntese}\\
-			\footnotesize Preenchimento estruturado de \textbf{18 campos padronizados} sobre os \textbf{26 estudos definitivos}.};
-		\node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review \& Síntese Final}\\
-			Matriz de dados consolidada:\\
-			$\bullet$ Extração de modelos, métricas e fototipos\\
-			$\bullet$ Respostas aprofundadas para RQ1 a RQ8};
-		% Downward main arrows
-		\draw[mainarrow] (s1) -- (s2);
-		\draw[mainarrow] (s2) -- (s3);
-		\draw[mainarrow] (s3) -- (s4);
-		\draw[mainarrow] (s4) -- (s5);
-		\draw[mainarrow] (s5) -- (s6);
-		% Horizontal connections
-		\draw[conn] (t1) -- (s1);
-		\draw[conn] (t2) -- (s2);
-		\draw[conn] (s3) -- (t3);
-		\draw[conn] (t4) -- (s4);
-		\draw[conn] (s5) -- (t5);
-		\draw[conn] (t6) -- (s6);
-	\end{tikzpicture}
-	\fonte{Autores.}
+\centering
+\caption{Fluxo metodológico da revisão estruturada da literatura com apoio de ferramentas de inteligência artificial}
+\label{fig:fluxo-metodologico-ia}
+\begin{tikzpicture}[
+stage/.style={
+draw=black!75,
+fill=white,
+thick,
+rounded corners=3pt,
+text width=6.4cm,
+font=\small,
+inner sep=6pt
+},
+tool/.style={
+draw=black!30,
+fill=blue!5,
+rounded corners=2pt,
+text width=5.2cm,
+font=\scriptsize,
+inner sep=5pt
+},
+excl/.style={
+draw=red!70,
+fill=red!5,
+rounded corners=2pt,
+text width=5.2cm,
+font=\scriptsize,
+inner sep=5pt
+},
+finalstage/.style={
+draw=black!75,
+fill=blue!8,
+line width=1.1pt,
+rounded corners=3pt,
+text width=6.4cm,
+font=\small,
+inner sep=6pt
+},
+mainarrow/.style={
+-{Stealth[length=2.5mm]},
+line width=1.2pt,
+draw=black!80
+},
+conn/.style={
+-{Stealth[length=1.8mm]},
+draw=black!60,
+dashed,
+thick
+}
+]
+% 1. Protocolo
+\node[stage] (s1) {\textbf{1. Planejamento e protocolo}\\
+\footnotesize Definição da questão principal, 8 RQs secundárias, matriz PICOC e critérios de elegibilidade (CI01--05 e CE01--05).};
+\node[tool, right=0.6cm of s1] (t1) {\textbf{Evidentia Review} (registro)\\
+Cadastro do protocolo, do formulário de extração e das decisões do processo.};
+% Headers
+\node[font=\bfseries\small, align=center, anchor=south] (h1) at ([yshift=0.25cm]s1.north) {Etapas metodológicas\\da revisão estruturada};
+\node[font=\bfseries\small, align=center, anchor=south] (h2) at (h1.south -| t1) {Ferramentas\\e registros};
+% 2. Busca e Identificação
+\node[stage, below=0.45cm of s1] (s2) {\textbf{2. Busca e identificação}\\
+\footnotesize Busca assistida por IA com um \textit{prompt} estruturado em inglês.};
+\node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 ref., 98 com DOI)\\
+\textbf{Claude} (30 ref. complementares)\\
+\textbf{Carregados no Evidentia: 129 registros}};
+% 3. Deduplicação
+\node[stage, below=0.45cm of s2] (s3) {\textbf{3. Deduplicação}\\
+\footnotesize Remoção de registros com DOI idêntico.};
+\node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
+\textit{Aplicação do critério CE01 (Duplicatas)}\\
+$\rightarrow$ Restam \textbf{118 registros} para triagem.};
+% 4. Triagem Título/Resumo
+\node[stage, below=0.45cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
+\footnotesize Sugestão automática por IA e julgamento dos pesquisadores (um revisor por registro).};
+\node[tool] (t4) at (s4 -| t1) {\textbf{Jev Reviewer}: sugestão e 5 \textit{fail scores}\\
+\textbf{Evidentia Review} (registro de decisões):\\
+$\bullet$ 91 excluídos \quad $\bullet$ 1 intermediário\\
+$\bullet$ \textbf{26 selecionados para texto integral}};
+% 5. Leitura na Íntegra
+\node[stage, below=0.45cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
+\footnotesize Leitura de 27 textos completos (26 da triagem e o E26, acrescentado após a busca) e checagem dos critérios.};
+\node[excl] (t5) at (s5 -| t1) {\textbf{1 registro excluído em texto completo}\\
+Registro~\estudo{38}\\
+Motivo no PRISMA do Evidentia: ``Não aborda hanseníase''.};
+% 6. Extração e Síntese
+\node[finalstage, below=0.45cm of s5] (s6) {\textbf{6. Extração e síntese}\\
+\footnotesize Formulário de \textbf{18 campos} para os \textbf{26 estudos incluídos}, com apoio de IA e conferência dos pesquisadores.};
+\node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review e síntese narrativa}\\
+Matriz de dados consolidada:\\
+$\bullet$ Extração de modelos, métricas e fototipos\\
+$\bullet$ Respostas às RQ1 a RQ8};
+% Downward main arrows
+\draw[mainarrow] (s1) -- (s2);
+\draw[mainarrow] (s2) -- (s3);
+\draw[mainarrow] (s3) -- (s4);
+\draw[mainarrow] (s4) -- (s5);
+\draw[mainarrow] (s5) -- (s6);
+% Horizontal connections
+\draw[conn] (t1) -- (s1);
+\draw[conn] (t2) -- (s2);
+\draw[conn] (s3) -- (t3);
+\draw[conn] (t4) -- (s4);
+\draw[conn] (s5) -- (t5);
+\draw[conn] (t6) -- (s6);
+\end{tikzpicture}
+\fonte{Autores.}
 \end{figure}
 
 \begin{figure}[H]
@@ -385,21 +512,25 @@ estados intermediários da triagem.
 		wide/.style={box,text width=7.8cm},
 		arrow/.style={-{Stealth[length=2.3mm]},thick}
 		]
-		\node[wide] (identified) {Registros retornados: 130\\(Consensus: 100; Claude: 30)};
-		\node[wide,below=1.3cm of identified] (screened) {Registros após deduplicação: 119\\para triagem por título e resumo};
-		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {11 registros removidos\\(duplicatas por DOI)} (screened);
+		\node[wide] (identified) {Registros identificados: 129\\(Consensus: 100; Claude: 30; listas somam 130)};
+		\node[wide,below=1.3cm of identified] (screened) {Registros triados por título e resumo: 118};
+		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {11 registros removidos\\(duplicatas, DOI idêntico)} (screened);
 
-		\node[box,text width=4.6cm,below=1.2cm of screened,xshift=-4.9cm] (excluded) {Registros excluídos: 91\\Não aborda hanseníase: 67\\Sem motivo registrado: 24};
-		\node[box,text width=3.6cm,below=1.2cm of screened] (included) {Incluídos na triagem\\27 registros};
-		\node[box,text width=3.9cm,below=1.2cm of screened,xshift=4.7cm] (intermediate) {Decisão\\intermediária: 1};
+		\node[box,text width=4.6cm,below=1.2cm of screened,xshift=-4.9cm] (excluded) {Excluídos: 91\\Não aborda hanseníase: 67\\Sem motivo registrado: 24};
+		\node[box,text width=3.6cm,below=1.2cm of screened] (included) {Selecionados na triagem\\26 registros};
+		\node[box,text width=3.9cm,below=1.2cm of screened,xshift=4.7cm] (intermediate) {Intermediário: 1\\(registro 9), tratado como exclusão};
 		\draw[arrow] (screened.south) -- ++(0,-0.45) -| (excluded.north);
 		\draw[arrow] (screened.south) -- (included.north);
 		\draw[arrow] (screened.south) -- ++(0,-0.45) -| (intermediate.north);
 
-		\node[box,text width=3.8cm,below=1.3cm of included] (fulltext) {Leitura integral\\e extração\\26 estudos incluídos};
-		\node[box,text width=4.4cm,right=0.7cm of fulltext] (not_extracted) {Excluído em texto\\completo: 1};
+		\node[box,text width=3.8cm,below=1.3cm of included] (fulltext) {Leitura integral\\27 registros};
+		\node[box,text width=4.3cm,left=0.7cm of fulltext] (other) {Outros métodos: 1\\(E26, acrescentado após a busca)};
+		\node[box,text width=4.2cm,right=0.7cm of fulltext] (not_extracted) {Excluído em texto completo: 1\\(registro 38)};
+		\node[box,text width=3.8cm,below=1.0cm of fulltext] (final) {Estudos incluídos\\26};
 		\draw[arrow] (included.south) -- (fulltext.north);
+		\draw[arrow] (other.east) -- (fulltext.west);
 		\draw[arrow] (fulltext.east) -- (not_extracted.west);
+		\draw[arrow] (fulltext.south) -- (final.north);
 	\end{tikzpicture}
 	\fonte{Autores.}
 \end{figure}
@@ -412,19 +543,22 @@ registrar as características dos estudos e os dados necessários à síntese
 \cite{wohlin2024}. O formulário do Evidentia tem 18 campos
 (Tabela~\ref{tab:protocolo-busca}), que cobrem a identificação do estudo
 e as respostas às questões secundárias. Os 26 estudos tiveram todos os campos preenchidos,
-com cada achado associado à tabela ou ao trecho de origem. A síntese
+com cada achado associado à tabela ou ao trecho de origem; o preenchimento
+teve apoio de IA e conferência dos pesquisadores
+(Subseção~\ref{subsec:integracao-ferramentas}). A síntese
 distingue estudos primários de revisões, para não atribuir a um estudo
 métricas que ele apenas cita, e separa classificação, detecção e
 segmentação.
 
+
 \section{Resultados da revisão}
 \label{sec:resultados-revisao}
 
-Os 26 estudos incluídos estão na Tabela~\ref{tab:estudos-incluidos}, que
+Os 26 estudos incluídos estão na Tabela~\ref{tab:estudos-incluidos} (Apêndice~\ref{apend:registros}), que
 atribui a cada um o identificador (E01 a E26) usado nas tabelas e figuras; os registros da triagem fora desse conjunto são
-citados pelo número de 1 a 119 (por exemplo, registro~\estudo{9};
-Tabela~\ref{tab:registros-118}). Os estudos foram classificados em dois
-grupos (Figura~\ref{fig:primarios-secundarios}): A, estudos primários, que
+citados pelo número de 1 a 119 (por exemplo, registro~\estudo{9}; o 119 é o E26, identificado por outro método;
+Tabela~\ref{tab:registros-busca}). Os estudos foram classificados em dois
+grupos: A, estudos primários, que
 produzem dados próprios, e B, estudos secundários, que sintetizam ou
 discutem a literatura. O grupo A reúne 18 estudos: 16 desenvolvem e
 avaliam modelo, \citeonline{deps2026} validam externamente um modelo de
@@ -432,90 +566,6 @@ terceiros e \citeonline{sall2025} apresentam um protocolo ainda sem
 resultados. O grupo B reúne oito: seis revisões, a perspectiva de
 \citeonline{deps2024} e o editorial de \citeonline{yotsu2025}. Os 17
 estudos primários com resultados formam a base das contagens desta seção.
-
-\begin{figure}[H]
-	\centering
-	\caption{Classificação dos 26 estudos incluídos em primários e secundários}
-	\label{fig:primarios-secundarios}
-	\begin{tikzpicture}
-		\begin{axis}[
-				xbar stacked,
-				width=0.86\textwidth,
-				height=3.5cm,
-				xmin=0, xmax=20,
-				xlabel={},
-				symbolic y coords={{B -- Secundários (8)},{A -- Primários (18)}},
-				ytick=data,
-				yticklabel style={font=\footnotesize},
-				xticklabel style={font=\footnotesize},
-				label style={font=\footnotesize},
-				bar width=16pt,
-				enlarge y limits=0.6,
-				xmajorgrids=true,
-				grid style=dashed,
-				nodes near coords={\pgfmathfloatifflags{\pgfplotspointmeta}{0}{}{\pgfmathprintnumber{\pgfplotspointmeta}}},
-				every node near coord/.append style={font=\scriptsize},
-				legend cell align=left,
-				legend style={at={(0.5,1.05)}, anchor=south, legend columns=3, font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=8pt}}
-			]
-			\addplot[fill=blue!70!black, draw=black, every node near coord/.append style={text=white}] coordinates {(16,{A -- Primários (18)}) (0,{B -- Secundários (8)})};
-			\addplot[fill=blue!40, draw=black] coordinates {(1,{A -- Primários (18)}) (0,{B -- Secundários (8)})};
-			\addplot[fill=blue!12, draw=black] coordinates {(1,{A -- Primários (18)}) (0,{B -- Secundários (8)})};
-			\addplot[fill=teal!70!black, draw=black, every node near coord/.append style={text=white}] coordinates {(0,{A -- Primários (18)}) (6,{B -- Secundários (8)})};
-			\addplot[fill=teal!40, draw=black] coordinates {(0,{A -- Primários (18)}) (1,{B -- Secundários (8)})};
-			\addplot[fill=teal!12, draw=black] coordinates {(0,{A -- Primários (18)}) (1,{B -- Secundários (8)})};
-			\legend{Desenvolvem e avaliam modelo, Validação externa, Protocolo, Revisões, Perspectiva, Editorial}
-		\end{axis}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
-
-\begingroup
-\scriptsize
-\SingleSpacing
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|l|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{2.6cm}|l|l|>{\raggedright\arraybackslash}p{2.5cm}|}
-	\caption[Estudos inclu\'idos na revis\~ao, com identificador (ID)]{Estudos inclu\'idos na revis\~ao (n = 26), com identificador (ID). Grupos: A, estudo prim\'ario; B, estudo secund\'ario}\label{tab:estudos-incluidos}                                                                                                                                                                                                                     \\ \hline
-	\textbf{ID}                   & \textbf{Publicação}                & \textbf{T\'itulo}                                                                                                                                                                                                   & \textbf{Ve\'iculo}                                                                                 & \textbf{Tipo} & \textbf{Gr.} & \textbf{DOI}                                                                                            \\ \hline
-	\endfirsthead
-	\multicolumn{7}{l}{\scriptsize\textit{Tabela~\ref{tab:estudos-incluidos} (continua\c{c}\~ao)}}                                                                                                                                                                                                                                                                                                                                                                                                                                         \\ \hline
-	\textbf{ID}                   & \textbf{Publicação}                & \textbf{T\'itulo}                                                                                                                                                                                                   & \textbf{Ve\'iculo}                                                                                 & \textbf{Tipo} & \textbf{Gr.} & \textbf{DOI}                                                                                            \\ \hline
-	\endhead
-
-	\multicolumn{7}{r}{\scriptsize\textit{continua na pr\'oxima p\'agina}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                 \\
-	\endfoot
-
-	\endlastfoot
-	\hypertarget{estudo:E01}{}E01 & \citeonline{fernandes2024}         & Artificial Intelligence on Diagnostic Aid of Leprosy: A Systematic Literature Review                                                                                                                                & Journal of Clinical Medicine                                                                       & Revista       & B            & \href{https://doi.org/10.3390/jcm13010180}{\nolinkurl{10.3390/jcm13010180}}                             \\ \hline
-	\hypertarget{estudo:E02}{}E02 & \citeonline{andrade2025}           & On the usage of artificial intelligence in leprosy care: A systematic literature review                                                                                                                             & PLOS Computational Biology                                                                         & Revista       & B            & \href{https://doi.org/10.1371/journal.pcbi.1012550}{\nolinkurl{10.1371/journal.pcbi.1012550}}           \\ \hline
-	\hypertarget{estudo:E03}{}E03 & \citeonline{deps2024}              & The potential role of artificial intelligence in the clinical management of Hansen's disease (leprosy)                                                                                                              & Frontiers in Medicine                                                                              & Revista       & B            & \href{https://doi.org/10.3389/fmed.2024.1338598}{\nolinkurl{10.3389/fmed.2024.1338598}}                 \\ \hline
-	\hypertarget{estudo:E04}{}E04 & \citeonline{deps2026}              & Independent assessment of the WHO Skin Neglected Tropical Diseases application for leprosy detection                                                                                                                & Revista Panamericana de Salud Pública                                                              & Revista       & A            & \href{https://doi.org/10.26633/RPSP.2026.40}{\nolinkurl{10.26633/RPSP.2026.40}}                         \\ \hline
-	\hypertarget{estudo:E05}{}E05 & \citeonline{yotsu2023}             & Deep learning for AI-based diagnosis of skin-related neglected tropical diseases: A pilot study                                                                                                                     & PLOS Neglected Tropical Diseases                                                                   & Revista       & A            & \href{https://doi.org/10.1371/journal.pntd.0011230}{\nolinkurl{10.1371/journal.pntd.0011230}}           \\ \hline
-	\hypertarget{estudo:E06}{}E06 & \citeonline{jitendra2024deep}      & Deep Semantic Segmentation Assisted Region-of-Interest Sensitive Deep Spatio-Textural Feature Learning Framework for Leprosy Detection and Classification                                                           & SN Computer Science                                                                                & Revista       & A            & \href{https://doi.org/10.1007/s42979-024-03054-2}{\nolinkurl{10.1007/s42979-024-03054-2}}               \\ \hline
-	\hypertarget{estudo:E07}{}E07 & \citeonline{nyatte2022}            & Optimized real-time diagnosis of neglected tropical diseases by automatic recognition of skin lesions                                                                                                               & Informatics in Medicine Unlocked                                                                   & Revista       & A            & \href{https://doi.org/10.1016/j.imu.2022.101078}{\nolinkurl{10.1016/j.imu.2022.101078}}                 \\ \hline
-	\hypertarget{estudo:E08}{}E08 & \citeonline{vargasclavijo2025}     & Evaluating Advanced Machine Learning Models for Histopathological Diagnosis of Hansen Disease                                                                                                                       & The American Journal of Dermatopathology                                                           & Revista       & A            & \href{https://doi.org/10.1097/dad.0000000000002875}{\nolinkurl{10.1097/dad.0000000000002875}}           \\ \hline
-	\hypertarget{estudo:E09}{}E09 & \citeonline{goswami2026}           & Unveiling leprosy through machines: a review of artificial intelligence in a neglected tropical disease                                                                                                             & Portuguese Journal of Dermatology and Venereology                                                  & Revista       & B            & \href{https://doi.org/10.24875/PJDV.25000080}{\nolinkurl{10.24875/PJDV.25000080}}                       \\ \hline
-	\hypertarget{estudo:E10}{}E10 & \citeonline{prayitno2026}          & Utilization of digital health in the screening, diagnosis, and management of Morbus Hansen                                                                                                                          & Malahayati International Journal of Nursing and Health Science                                     & Revista       & B            & \href{https://doi.org/10.33024/minh.v9i4.3415}{\nolinkurl{10.33024/minh.v9i4.3415}}                     \\ \hline
-	\hypertarget{estudo:E11}{}E11 & \citeonline{sall2025}              & Potential of the World Health Organization's Skin NTDs App to Support and Improve the Detection of Skin-Related Neglected Tropical Diseases: Protocol for a Performance Evaluation and Feasibility Study in Senegal & JMIR Research Protocols                                                                            & Revista       & A            & \href{https://doi.org/10.2196/69420}{\nolinkurl{10.2196/69420}}                                         \\ \hline
-	\hypertarget{estudo:E12}{}E12 & \citeonline{ahikpa2025}            & A Machine Learning-Based Diagnosis of Leprosy: Study                                                                                                                                                                & 2025 IEEE International Conference on Emerging Trends in Computing and Communication (ETCOM)       & Conferência   & B            & \href{https://doi.org/10.1109/ETCOM66606.2025.11436464}{\nolinkurl{10.1109/ETCOM66606.2025.11436464}}   \\ \hline
-	\hypertarget{estudo:E13}{}E13 & \citeonline{barbieri2022}          & Reimagining leprosy elimination with AI analysis of a combination of skin lesion images with demographic and clinical data                                                                                          & The Lancet Regional Health -- Americas                                                             & Revista       & A            & \href{https://doi.org/10.1016/j.lana.2022.100192}{\nolinkurl{10.1016/j.lana.2022.100192}}               \\ \hline
-	\hypertarget{estudo:E14}{}E14 & \citeonline{baweja2023}            & Leprosy Diagnosis using Explainable Artificial Intelligence Techniques                                                                                                                                              & 2023 International Conference on Sustainable Computing and Data Communication Systems (ICSCDS)     & Conferência   & A            & \href{https://doi.org/10.1109/ICSCDS56580.2023.10104958}{\nolinkurl{10.1109/ICSCDS56580.2023.10104958}} \\ \hline
-	\hypertarget{estudo:E15}{}E15 & \citeonline{pons2026}              & The World Health Organization skin neglected tropical diseases app: A dynamic capacity-building training tool enhanced with artificial intelligence                                                                 & Journal of Investigative Dermatology                                                               & Revista       & A            & \href{https://doi.org/10.1016/j.jid.2026.03.043}{\nolinkurl{10.1016/j.jid.2026.03.043}}                 \\ \hline
-	\hypertarget{estudo:E16}{}E16 & \citeonline{innocent2026}          & Explainable AI for differential diagnosis of skin-manifesting neglected tropical diseases (NTDS) in darker skin tones                                                                                               & BMC Artificial Intelligence                                                                        & Revista       & B            & \href{https://doi.org/10.1186/s44398-026-00033-w}{\nolinkurl{10.1186/s44398-026-00033-w}}               \\ \hline
-	\hypertarget{estudo:E17}{}E17 & \citeonline{beesetty2023}          & Leprosy Skin Lesion Detection: An AI Approach Using Few Shot Learning in a Small Clinical Dataset                                                                                                                   & Indian Journal of Leprosy                                                                          & Revista       & A            & não informado na fonte                                                                                  \\ \hline
-	\hypertarget{estudo:E18}{}E18 & \citeonline{jitendra2024heuristic} & Heuristic Segmentation Assisted Deep-Spatial Feature Learning Model for Leprosy Detection                                                                                                                           & SN Computer Science                                                                                & Revista       & A            & \href{https://doi.org/10.1007/s42979-024-03053-3}{\nolinkurl{10.1007/s42979-024-03053-3}}               \\ \hline
-	\hypertarget{estudo:E19}{}E19 & \citeonline{gawali2024}            & Enhancing Diagnosis of Infectious Skin Disease: A Professional Approach using Deep Learning for Leprosy Detection                                                                                                   & 2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT) & Conferência   & A            & \href{https://doi.org/10.1109/ICCCNT61001.2024.10725616}{\nolinkurl{10.1109/ICCCNT61001.2024.10725616}} \\ \hline
-	\hypertarget{estudo:E20}{}E20 & \citeonline{yotsu2025}             & Harnessing artificial intelligence for skin-related neglected tropical diseases (skin NTDs): opportunities, challenges and future directions                                                                        & International Health                                                                               & Revista       & B            & \href{https://doi.org/10.1093/inthealth/ihaf068}{\nolinkurl{10.1093/inthealth/ihaf068}}                 \\ \hline
-	\hypertarget{estudo:E21}{}E21 & \citeonline{sanchez2024}           & Co2Wounds-V2: Extended Chronic Wounds Dataset from Leprosy Patients                                                                                                                                                 & 2024 IEEE International Conference on Image Processing (ICIP)                                      & Conferência   & A            & \href{https://doi.org/10.1109/ICIP51287.2024.10647641}{\nolinkurl{10.1109/ICIP51287.2024.10647641}}     \\ \hline
-	\hypertarget{estudo:E22}{}E22 & \citeonline{mehta2026}             & Integrative Image Processing Framework for Enhanced Detection of Leprosy-Associated Chronic Wounds                                                                                                                  & The International Journal of Lower Extremity Wounds                                                & Revista       & A            & \href{https://doi.org/10.1177/15347346251412645}{\nolinkurl{10.1177/15347346251412645}}                 \\ \hline
-	\hypertarget{estudo:E23}{}E23 & \citeonline{eita2025}              & A trustworthy and explainable deep learning framework for skin lesion detection in smart dermatology                                                                                                                & Engineering Applications of Artificial Intelligence                                                & Revista       & A            & \href{https://doi.org/10.1016/j.engappai.2025.111594}{\nolinkurl{10.1016/j.engappai.2025.111594}}       \\ \hline
-	\hypertarget{estudo:E24}{}E24 & \citeonline{jaikishore2021}        & AI Driven Edge Device for Screening Skin Lesion and Its Severity in Peripheral Communities                                                                                                                          & 2021 IEEE 18th India Council International Conference (INDICON)                                    & Conferência   & A            & \href{https://doi.org/10.1109/INDICON52576.2021.9691666}{\nolinkurl{10.1109/INDICON52576.2021.9691666}} \\ \hline
-	\hypertarget{estudo:E25}{}E25 & \citeonline{banerjee2023}          & Skin Diseases Detection Using LBP and WLD: An Ensembling Approach                                                                                                                                                   & SN Computer Science                                                                                & Revista       & A            & \href{https://doi.org/10.1007/s42979-023-02395-8}{\nolinkurl{10.1007/s42979-023-02395-8}}               \\ \hline
-	\hypertarget{estudo:E26}{}E26 & \citeonline{lima2024skin} & Skin Cancer and Hansen's Disease Diagnosis & \textit{Biomedical Imaging: Principles and Advancements} (CRC Press) & Capítulo de livro & A & \href{https://doi.org/10.1201/9781003359418-12}{\nolinkurl{10.1201/9781003359418-12}} \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
 
 \subsection{Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?}
 \label{subsec:rq1-tecnicas}
@@ -525,47 +575,26 @@ estudos primários com resultados formam a base das contagens desta seção.
 \subsection{Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?}
 \label{subsec:rq2-datasets}
 
-A Tabela~\ref{tab:datasets-sintese} resume os conjuntos dos estudos com
-dados, distinguindo imagens, pacientes e outras unidades; o
-Apêndice~\ref{apend:inventario-datasets} detalha população e
-disponibilidade. Os estudos secundários (grupo B) não têm coleta própria, e
-\citeonline{sall2025} apenas a planejam.
-
-\begingroup
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{7.0cm}|}
-	\caption[Conjuntos de dados utilizados nos estudos]{Conjuntos de dados utilizados diretamente nos estudos com dados}\label{tab:datasets-sintese}                                                       \\ \hline
-	\textbf{Estudo e conjunto}                    & \textbf{Origem}                                            & \textbf{Amostra descrita}                                                                 \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\scriptsize\textit{Tabela~\ref{tab:datasets-sintese} (continuação)}}                                                                                                                \\ \hline
-	\textbf{Estudo e conjunto}                    & \textbf{Origem}                                            & \textbf{Amostra descrita}                                                                 \\ \hline
-	\endhead
-
-	\multicolumn{3}{r}{\scriptsize\textit{continua na próxima página}}                                                                                                                                     \\
-	\endfoot
-
-	\endlastfoot
-	\estudo{E04} Conjunto externo                 & Curadoria UFES--OMS; coleta não localizada                 & 439 imagens iniciais de 208 casos; 423 imagens analisadas após exclusões.                 \\ \hline
-	\estudo{E05} Coleção clínica                  & Costa do Marfim e Gana                                     & 1.709 imagens de 506 pacientes; 131 imagens e 38 pacientes com hanseníase.                \\ \hline
-	\estudo{E06} Coleção clínica e fontes on-line & Instituições e repositórios; país não localizado           & 220 imagens iniciais e 450 imagens de hanseníase após aumento; pacientes não localizados. \\ \hline
-	\estudo{E07} Coleção clínica                  & Camarões                                                   & 1.054 imagens; pacientes e lesões distintas não informados.                               \\ \hline
-	\estudo{E08} Histopatologia                   & Instituto Colombiano de Medicina Tropical/Universidad CES  & 106 lâminas (55 de pacientes com hanseníase e 51 de controles); 640 microfotografias.     \\ \hline
-	\estudo{E13} AI4Leprosy                       & Fiocruz, Brasil                                            & 1.226 imagens e 582 lesões de 222 pacientes, conforme os resultados do estudo.            \\ \hline
-	\estudo{E14} DermNet e web                    & Fontes on-line                                             & Quantidades de imagens e pacientes não localizadas.                                       \\ \hline
-	\estudo{E15} WHO Skin NTDs                    & OMS e parceiros; Fitzpatrick 17k e ImageNet                & 74.806 imagens ou recortes de diferentes categorias; pacientes não localizados.           \\ \hline
-	\estudo{E17} Coleção Sivananda                & Telangana, Índia                                           & 1.931 imagens de 396 lesões em 151 pacientes.                                             \\ \hline
-	\estudo{E18} Coleção clínica e fontes on-line & Hospitais e fontes secundárias; país não localizado        & 220 imagens iniciais e 450 imagens após processamento; pacientes não localizados.         \\ \hline
-	\estudo{E19} Base curada                      & Kaggle; origem da população não localizada                 & Total informado de 1.476 imagens; divisão 1.476/62/62 não conciliada.                     \\ \hline
-	\estudo{E21,E22} Co2Wounds-V2                 & Sanatorio de Contratación, Colômbia, conforme \estudo{E21} & 764 imagens de 96 pacientes, reutilizadas em \estudo{E22}.                                \\ \hline
-	\estudo{E23} Fredrick e HAM10000              & Roboflow                                                   & 1.101 imagens na primeira base; tamanho da amostra testada na segunda não localizado.     \\ \hline
-	\estudo{E24} Coleção da web                   & DermNet NZ e outras fontes abertas                         & 1.524 imagens; artigo apresenta divergência na distribuição por classe.                   \\ \hline
-	\estudo{E25} JUCMATER: Skindb.v1              & School of Tropical Medicine, Calcutá, Índia                & 876 imagens de 141 pacientes.                                                             \\ \hline
-	\estudo{E26} Atlas Dermatológico               & Atlas público; coleta não detalhada                        & 11.606 imagens no atlas; quantidade usada e pacientes não informados.                     \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+A Tabela~\ref{tab:inventario-datasets} (Apêndice~\ref{apend:inventario-datasets})
+detalha, estudo a estudo, origem, amostra, população e disponibilidade
+dos conjuntos; imagens, pacientes, lesões, lâminas e anotações são
+unidades distintas. Os estudos secundários (grupo B) não têm coleta
+própria, e \citeonline{sall2025} apenas a planejam. Entre os estudos com
+dados, quatro coleções informam imagens e pacientes: a de Costa do Marfim e
+Gana \cite{yotsu2023} (1.709 imagens de 506 pacientes, com 131 imagens e 38
+pacientes com hanseníase), o AI4Leprosy \cite{barbieri2022} (1.226 imagens
+e 582 lesões de 222 pacientes), a coleção Sivananda \cite{beesetty2023}
+(1.931 imagens de 396 lesões em 151 pacientes) e o JUCMATER
+\cite{banerjee2023} (876 imagens de 141 pacientes). O Co2Wounds-V2
+\cite{sanchez2024,mehta2026} tem 764 imagens de 96 pacientes, e o conjunto
+externo de \citeonline{deps2026}, 439 imagens iniciais de 208 casos. Os
+estudos \estudo{E06}, \estudo{E07}, \estudo{E14}, \estudo{E15},
+\estudo{E18}, \estudo{E19}, \estudo{E23}, \estudo{E24} e \estudo{E26}
+não informam o número de pacientes, e \citeonline{vargasclavijo2025}
+trabalham com 106 lâminas de histopatologia (640 microfotografias). O
+inventário do Apêndice~\ref{apend:inventario-datasets} não inclui o
+conjunto histopatológico de \estudo{E08} nem a coleta planejada em
+\estudo{E11}, que não envolvem fotografias.
 
 A base de \citeonline{deps2026}, curada em acordo entre UFES e OMS, não
 informa quantos dos 208 casos restaram após a exclusão de 16 imagens. O
@@ -591,7 +620,7 @@ população atendida pelo SUS.
 \label{subsec:rq3-metodos}
 
 Entre os 16 estudos que desenvolvem e avaliam modelo
-(Tabela~\ref{tab:procedimentos-avaliacao}),
+(Tabela~\ref{tab:procedimentos-avaliacao}, Apêndice~\ref{apend:inventario-modelos}),
 14 usam \textit{hold-out}, \citeonline{beesetty2023} dividem por classes
 disjuntas e \citeonline{nyatte2022} não descrevem a divisão. Só dois declaram $k$:
 \citeonline{barbieri2022} combinam \textit{hold-out} por paciente com
@@ -610,41 +639,15 @@ fotos do mesmo paciente caem no treino e no teste, o desempenho pode ficar
 inflado por vazamento (Subseção~\ref{subsec:ciencia-de-dados})
 \cite{kapoor2023}, risco que não se descarta nesses 14 estudos.
 
-\begingroup
-\footnotesize
-\SingleSpacing
-\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{7.4cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
-	\caption{Procedimento de avaliação e separação por paciente nos 16 estudos que desenvolvem e avaliam um modelo}
-	\label{tab:procedimentos-avaliacao}                                                                                                                                                                                                                                                                                                                                             \\ \hline
-	\textbf{Estudo} & \textbf{Unidade da divisão} & \textbf{Procedimento}                                                                                                                                                                            & \textbf{Separação por paciente}                                                                                              \\ \hline
-	\endfirsthead
-	\caption[]{Procedimento de avaliação e separação por paciente (continuação)}                                                                                                                                                                                                                                                                                                    \\ \hline
-	\textbf{Estudo} & \textbf{Unidade da divisão} & \textbf{Procedimento}                                                                                                                                                                            & \textbf{Separação por paciente}                                                                                              \\ \hline
-	\endhead
-
-	\endlastfoot
-	\estudo{E05}    & Paciente                    & \textit{Hold-out} aleatório treino/teste, com $k$ de 30 a 70\%; sem $k$-fold; sem teste externo descrito                                                                                         & Adotada (sem sobreposição de pacientes)                                                                                      \\ \hline
-	\estudo{E13}    & Paciente (teste)            & \textit{Hold-out} de 182/40 pacientes e 5-\textit{fold} nos 182; o modelo de interpretação usa 10-\textit{fold} repetido no conjunto completo (222), incluindo os 40 de teste; sem teste externo & Adotada no \textit{hold-out} de teste (40 pacientes); unidade das dobras do 5-\textit{fold} não detalhada no texto principal \\ \hline
-	\estudo{E06}    & Não informada               & 70\% treino e 30\% \textit{out-of-bag}, com validação cruzada sem $k$ declarado; ordem entre ampliação e partição não informada                                                                  & Não informada                                                                                                                \\ \hline
-	\estudo{E18}    & Não informada               & 80\% treino e 20\% validação cruzada interna (sem $k$ declarado); provável sobreposição da base de 220/450 imagens com \estudo{E06}                                                              & Não informada                                                                                                                \\ \hline
-	\estudo{E07}    & Não informada               & Divisão não descrita                                                                                                                                                                             & Não informada                                                                                                                \\ \hline
-	\estudo{E08}    & Microfotografia             & \textit{Hold-out} 80/20; sem $k$-fold; sem teste externo                                                                                                                                         & Não informada                                                                                                                \\ \hline
-	\estudo{E19}    & Imagem                      & Treino, validação e teste declarados como 1476/62/62 (soma 1.600, divergente do total informado de 1.476); sem teste externo                                                                     & Não informada                                                                                                                \\ \hline
-	\estudo{E14}    & Imagem (sorteio aleatório)  & \textit{Hold-out} 80:20; sem $k$-fold; ordem entre ampliação e divisão não especificada                                                                                                          & Não informada                                                                                                                \\ \hline
-	\estudo{E15}    & Imagem (inferida)           & \textit{Hold-out} estratificado 75/15/10; remoção de duplicatas por similaridade visual antes da divisão; sem teste externo                                                                      & Não informada                                                                                                                \\ \hline
-	\estudo{E17}    & Classe                      & Classes disjuntas (9 de treino e 7 de teste) e 320 tarefas episódicas; sem $k$-fold; sem teste externo                                                                                           & Não informada (divisão por classe)                                                                                           \\ \hline
-	\estudo{E25}    & Imagem (inferida)           & \textit{Hold-out} 4:1; partição utilizada no \textit{grid search} de $C$ e $\gamma$ não detalhada                                                                                                & Não informada                                                                                                                \\ \hline
-	\estudo{E21}    & Não informada               & \textit{Hold-out} 485/122/157 (teste sem rótulos no repositório público); partição avaliada na Tabela 1 não explicitada                                                                          & Não informada                                                                                                                \\ \hline
-	\estudo{E22}    & Não informada               & Mesmo \textit{hold-out} 485/122/157; sem $k$-fold; métricas de teste reportadas embora o subconjunto de teste seja citado como não anotado                                                       & Não informada                                                                                                                \\ \hline
-	\estudo{E23}    & Imagem aumentada            & \textit{Hold-out} 85/10/5 sobre o conjunto já ampliado; teste também em outra base                                                                                                               & Não informada                                                                                                                \\ \hline
-	\estudo{E24}    & Imagem                      & \textit{Hold-out} 80/20 (1.220/304 imagens); aplicação de aumento de dados no teste não informada                                                                                                & Não informada                                                                                                                \\ \hline
-	\estudo{E26}    & Não informada               & \textit{Hold-out} 80/20 (20\% para o teste final); SMOTE aplicado só ao conjunto de treino e validação; validação cruzada de 10 dobras repetida 30 vezes; sem teste externo & Não informada \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
-
-Apenas \citeonline{eita2025} testam também em outra base; os outros 15 avaliam só
-na própria. Fora desses 16, \citeonline{deps2026} fizeram a única
+Só \citeonline{eita2025} testam também em outra base (\textit{HAM10000} no Roboflow), sem
+informar as classes avaliadas; não há prova de que a hanseníase estivesse
+nesse teste. Os outros 15 avaliam só na própria base. No estudo \estudo{E26},
+o \textit{SMOTE} foi aplicado ao conjunto de treino e validação antes da
+validação cruzada, conforme o capítulo (Seção 3.3) e os fluxogramas da
+dissertação de Lima (2023) que o originou (Figuras 15 e 16); amostras
+sintéticas geradas a partir de vizinhos que caem em dobras distintas podem
+inflar os 95\% a 97\% da validação cruzada, embora o teste de 20\% tenha
+sido reservado. Fora desses 16, \citeonline{deps2026} fizeram a única
 validação externa independente, com o classificador da OMS aplicado a 423
 de 439 imagens de 208 casos, coletadas de 1996 a 2024.
 
@@ -658,74 +661,26 @@ IoU ou mIoU e $F_1$ \cite{sanchez2024,mehta2026}. \citeonline{jitendra2024deep} 
 \citeonline{jitendra2024heuristic} não medem a segmentação que usam como
 etapa. As
 Tabelas~\ref{tab:resultados-classificacao}
-e~\ref{tab:resultados-deteccao-segmentacao} trazem métricas e valores, que
-não são comparáveis entre estudos porque bases, tarefas e procedimentos
-diferem.
-
-\begingroup
-\footnotesize
-\SingleSpacing
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{3.8cm}|}
-	\caption{Métricas e resultados reportados nos estudos de classificação (valores literais dos artigos; não comparáveis entre linhas)}
-	\label{tab:resultados-classificacao}                                                                                                                                                                                                                                                                       \\ \hline
-	\textbf{Estudo} & \textbf{Métricas utilizadas} & \textbf{Resultado reportado} & \textbf{Escopo e valores ausentes} \\ \hline
-	\endfirsthead
-	\caption[]{Métricas e resultados reportados nos estudos de classificação (continuação)} \\ \hline
-	\textbf{Estudo} & \textbf{Métricas utilizadas} & \textbf{Resultado reportado} & \textbf{Escopo e valores ausentes} \\ \hline
-	\endhead
-
-	\endlastfoot
-	\estudo{E05} & Acurácia Top-1 e MCC & Top-1 de 76,61 a 84,63\% (Tabela 2, $k$ de 30 a 70\%). Classe hanseníase: acerto de 12,0\% e 13,0\% (Fig. 1, Tarefa 2) & Global e hanseníase; sem sensibilidade, especificidade, F1 nem Grad-CAM \\ \hline
-	\estudo{E13} & Acurácia, AUC, sensibilidade e especificidade & Só imagem (ResNet-50, \textit{close-up}, validação cruzada): acurácia 0,6660 e AUC 0,7456. Teste em 40 pacientes, \textit{elastic-net} com saídas do Modelo 2 e informações do paciente (sem saídas de imagem): acurácia 90\%, AUC 96,46\%, sensibilidade 89 e especificidade 91; floresta aleatória só com informações do paciente: AUC 98,74\% & Binário, nível de paciente; erros-padrão no teste: $\pm 0,047$ (acurácia), $\pm 0,074$ (sensibilidade) e $\pm 0,061$ (especificidade) \\ \hline
-	\estudo{E06} & Acurácia, precisão, \textit{recall} e F-score & RF com atributo híbrido: acurácia 97,24\% (resumo: 97,20\% e 97,80\%), precisão 99,69, \textit{recall} 95,82 e F 0,98. O valor 95,45\% é o da árvore de decisão com o atributo híbrido & Binário; número de imagens normais não informado \\ \hline
-	\estudo{E18} & Acurácia, precisão, \textit{recall} e F-score (sensibilidade e especificidade só na introdução) & Híbrido GLCM+AlexNet: acurácia 96,6\%, precisão 99,7, \textit{recall} 95,8 e F 0,9771. Possível sobreposição de base com \estudo{E06} & Binário; número de imagens normais não informado \\ \hline
-	\estudo{E07} & Acurácia, especificidade, F-score, \textit{recall}, ``precisão/sensibilidade'' e tempo & BHO-SVM: acurácia 96, especificidade 94, F-score 89, \textit{recall} 90 e precisão/sensibilidade 92 (Tabela 2) & Global, 3 doenças; nenhum valor isolado para hanseníase; pacientes não informados \\ \hline
-	\estudo{E08} & Acurácia, sensibilidade, especificidade, matriz de confusão e ROC & ANN: acurácia 70\%, sensibilidade 74\%, especificidade 65\%; DT 67/59/78; LR 65/55/78; SVM 61/47/80 (Tabela 3); AUC da ANN 0,71. RF: o texto traz 63/63/71 e a Tabela 3, 0,66/0,63/0,71 & Binário (histopatologia); inconsistência interna do artigo no RF \\ \hline
-	\estudo{E19} & Precisão, \textit{recall} e F1; acurácia de treino e de validação & EfficientNet B0: precisão 0,9138, \textit{recall} 0,9298 e F1 0,9217 (Tabela I); acurácia de treino 0,95 e de validação 0,90. O resumo chama 0,9138 de ``acurácia'' & Binário; sem acurácia de teste \\ \hline
-	\estudo{E14} & Matriz de confusão, precisão, \textit{recall}, F1, acurácia e ROC/AUC & LeprosyNet: acurácia 0,98, precisão 0,975, \textit{recall} 0,98 e F1 0,975. Classe hanseníase (Fig. 8): precisão 0,99, \textit{recall} 0,97 e F1 0,98 & Global e hanseníase; AUC sem valor numérico; imagens e pacientes não informados \\ \hline
-	\estudo{E15} & Sensibilidade, especificidade, acurácia, precisão, F1 e \textit{top-k} & Global, top-1/top-5: sensibilidade 80,4/99,8, especificidade 98,7/62,4, acurácia 97,7/66,6. Hanseníase ($n=41$), top-1/top-5: sensibilidade 87,8/97,6, especificidade 95,7/35,6, precisão 61,10/10,34 & Média macro entre 12 DTNs; hanseníase com $n=41$ (Tabela 2) \\ \hline
-	\estudo{E17} & Acurácia episódica; sensibilidade e especificidade (um contra todos) & 2-\textit{way} 1-\textit{shot}: acurácia 73,13\% (resumo: 73,12\%; texto: 73,0\%); sensibilidade/especificidade 72,39/73,66 (2-\textit{way}) e 69,33/77,65 (3-\textit{way}) & Hanseníase $\times$ demais; proporção treino/teste não informada \\ \hline
-	\estudo{E25} & Apenas acurácia & Acurácia 91,3793\% (cogriWeberLBP e Multi-SVM); melhor CNN: 89 (ResNet101) & Global, 4 classes; sem sensibilidade e especificidade \\ \hline
-	\estudo{E24} & Acurácia, precisão, \textit{recall}, F1 e perda; tamanho do modelo (cerca de 14 MB) & SkinLesion Net: acurácia de teste 94,32\% (4 classes). Os 91\% são da SeverityNet, que não inclui hanseníase & Global; sem especificidade; latência e uso de memória não medidos \\ \hline
-	\estudo{E26} & Acurácia, especificidade, sensibilidade, AUC e kappa (média e desvio padrão em 30 repetições de 10 dobras); tempos; matriz de confusão & Inception v3 e Random Forest, sete classes (quatro tipos de hanseníase e três de câncer de pele), validação cruzada: com 100 árvores, acurácia 0,9533, sensibilidade 0,9818, especificidade 0,9936, AUC 0,9991 e kappa 0,9455; com 500 árvores, acurácia 0,9668 & Global; teste final apresentado só em matriz de confusão \\ \hline
-	\estudo{E04} (validação externa) & Sensibilidade Top-1 a Top-5 & Sensibilidade Top-5 84,9\% (359/423); 87,2\% nas lesões clássicas e 69,6\% nas reacionais ou atípicas. Top-1: 46,9\% (clássicas) e 30,4\% (reacionais ou atípicas), por subconjunto; sem Top-1 global & Só hanseníase; especificidade, VPP, VPN e acurácia não calculáveis (só casos confirmados) \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
-
-\begingroup
-\begin{longtable}{|>{\small\raggedright\arraybackslash}p{1.4cm}|>{\small\raggedright\arraybackslash}p{2.3cm}|>{\small\raggedright\arraybackslash}p{6.4cm}|>{\small\raggedright\arraybackslash}p{4.0cm}|}
-	\caption{Resultados reportados nos estudos de detecção e de segmentação}\label{tab:resultados-deteccao-segmentacao} \\
-	\hline
-	\textbf{Estudo} & \textbf{Tarefa}                             & \textbf{Resultado reportado}                                                                     & \textbf{Observação}                                                                                                       \\ \hline
-	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:resultados-deteccao-segmentacao} (continuação)}} \\
-	\hline
-	\textbf{Estudo} & \textbf{Tarefa}                             & \textbf{Resultado reportado}                                                                     & \textbf{Observação}                                                                                                       \\ \hline
-	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\endlastfoot
-	\estudo{E23}    & Detecção (YOLOv8n), 6 classes               & Teste: P 90,4, R 85,6, F1 87,9 e mAP50 91,2. Em outra base: P 74,1, R 78,2, F1 76,0 e mAP50 82,4 & Também mAP@50-95; sem acurácia, AUC, ECE nem Brier. O texto cita mAP@0,5 = 0,858 e a tabela, 91,2\%; as classes da segunda base não são listadas \\ \hline
-		\estudo{E21}    & Segmentação binária (ferida $\times$ fundo) & Melhor mIoU 70,13 (U-Net/SegFormer; F1 79,26). DeepLabV3+/ResNet-101: mIoU 66,88 e F1 76,55      & Também acurácia de pixel, precisão e \textit{recall}; partição avaliada não discriminada (teste público não anotado)                                              \\ \hline
-		\estudo{E22}    & Segmentação binária                         & Teste: IoU 86,50 e F1 92,50. Validação: IoU 87,09 e F1 93,10                                     & Também precisão, \textit{recall} e acurácia; métricas de teste reportadas apesar de o teste ser citado como não anotado                                 \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+e~\ref{tab:resultados-deteccao-segmentacao} (Apêndice~\ref{apend:inventario-modelos})
+trazem métricas e valores literais dos artigos, que não são comparáveis entre
+estudos porque bases, tarefas e procedimentos diferem; os valores centrais
+constam nos parágrafos a seguir e na Tabela~\ref{tab:rigor-desempenho}.
 
 A Tabela~\ref{tab:metricas-codigos} relaciona as métricas definidas na
 Subseção~\ref{subsec:metricas-avaliacao} ao seu uso nos 17 estudos com
-dados. Sensibilidade (M1) e acurácia (M5) são as mais frequentes; nenhum
-estudo reporta acurácia balanceada (M11), calibração (M12) ou diferença de
-desempenho entre tons de pele (M6), e só \citeonline{eita2025} reportam a
-mesma métrica em duas bases (M7). Medidas adicionais incluem o MCC
+dados. Acurácia (M5) e \textit{recall} (M1) são as mais frequentes, com 15
+estudos cada, mas o \textit{recall} de pixel (\estudo{E21} e \estudo{E22})
+e o de detecção (\estudo{E23}) não equivalem à sensibilidade diagnóstica,
+que 12 estudos reportam. Nenhum estudo recuperado reporta acurácia
+balanceada (M11), calibração (M12) ou diferença de desempenho entre tons de
+pele (M6), e só \citeonline{eita2025} reportam a mesma métrica em duas
+bases (M7). Medidas adicionais incluem o MCC
 \cite{yotsu2023}, o índice kappa \cite{lima2024skin} e a sensibilidade
 \textit{top-k} \cite{deps2026,pons2026}.
 
 \begingroup
 \begin{longtable}{|>{\footnotesize}l|>{\footnotesize\raggedright\arraybackslash}p{4.6cm}|>{\footnotesize}c|>{\footnotesize\raggedright\arraybackslash}p{7.0cm}|}
-	\caption{Uso das métricas definidas no referencial nos 17 estudos com dados}\label{tab:metricas-codigos} \\
+	\caption{Uso das métricas definidas no referencial nos 17 estudos com dados, com o \textit{recall} separado por unidade}\label{tab:metricas-codigos} \\
 	\hline
 	\textbf{Código} & \textbf{Métrica} & \textbf{n/17} & \textbf{Estudos} \\ \hline
 	\endfirsthead
@@ -736,7 +691,9 @@ mesma métrica em duas bases (M7). Medidas adicionais incluem o MCC
 	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	M1  & Sensibilidade (\textit{recall}) & 15 & \estudo{E04,E06,E07,E08,E13,E14,E15,E17,E18,E19,E21,E22,E23,E24,E26} \\ \hline
+	M1  & Sensibilidade diagnóstica (por imagem, paciente ou caso) & 12 & \estudo{E04,E06,E07,E08,E13,E14,E15,E17,E18,E19,E24,E26} \\ \hline
+		M1  & \textit{Recall} de pixel (segmentação) & 2 & \estudo{E21,E22} \\ \hline
+		M1  & \textit{Recall} de detecção (caixas) & 1 & \estudo{E23} \\ \hline
 		M5  & Acurácia                        & 15 & \estudo{E05,E06,E07,E08,E13,E14,E15,E17,E18,E19,E21,E22,E24,E25,E26} \\ \hline
 		M3  & Precisão                        & 10 & \estudo{E06,E07,E14,E15,E18,E19,E21,E22,E23,E24} \\ \hline
 		M4  & $F_1$                           & 10 & \estudo{E06,E07,E14,E15,E18,E19,E21,E22,E23,E24} \\ \hline
@@ -757,31 +714,35 @@ desses estudos: falta de validação em outros contextos \cite{baweja2023}, em
 outras regiões \cite{banerjee2023} e em bases mais diversas
 \cite{barbieri2022}, custo computacional \cite{nyatte2022}, viés do
 aumento de dados \cite{jaikishore2021} e amostra restrita
-\cite{beesetty2023}. A revisão inclui ainda um estudo com dados tabulares
-do SINAN \cite{souza2021}, registro~\estudo{9} da triagem, com acurácia de
-93,38\% conferida só na revisão e fora do escopo de imagens.
+\cite{beesetty2023}. A revisão de \citeonline{andrade2025} inclui ainda um
+estudo com dados tabulares do SINAN \cite{souza2021}, registro~\estudo{9} da
+triagem, com acurácia de 93,38\% relatada apenas nessa revisão; ele foi
+excluído da presente revisão por não usar imagens.
 
 A acurácia em testes internos costuma passar de 90\%, como os 98\% de
 \citeonline{baweja2023}, mas o quadro muda quando se isola a hanseníase
-ou se avalia fora da base. Em \citeonline{yotsu2023}, o Top-1 global foi
-de 76,61\% a 84,63\%, e a classe hanseníase teve 12,0\% a 13,0\% de
-acerto. Em \citeonline{deps2026}, a sensibilidade Top-5 foi de 84,9\%, e a
-Top-1, de 46,9\% nas lesões clássicas e 30,4\% nas reacionais ou atípicas.
-No AI4Leprosy \cite{barbieri2022}, o modelo só com fotos teve acurácia de
-66,6\% (AUC de 74,56\%) em validação cruzada; no teste com 40 pacientes, a
-maior AUC (98,74\%) foi da floresta aleatória com dados do paciente, e o
-modelo escolhido pela amostra pequena, uma \textit{elastic-net} com
-atributos clínicos da lesão e dados do paciente (acurácia de 90\%, AUC de
+ou se avalia fora da base. Em \citeonline{yotsu2023}, a acurácia global da
+Tarefa 2(b) foi de 80\%, e a classe hanseníase (19 casos no teste) teve
+13,0\% de acerto, com 64\% dos casos classificados como escabiose; na
+Tarefa 2(a), os valores foram 77\% e 12,0\%. O Top-1 global da Tarefa 1
+(76,61\% a 84,63\%, conforme a proporção de treino) mede outra tarefa e não
+se compara a esses 13\%. Em \citeonline{deps2026}, a sensibilidade Top-5 foi
+de 84,9\%, e a Top-1, de 46,9\% nas lesões clássicas e 30,4\% nas reacionais
+ou atípicas. No AI4Leprosy \cite{barbieri2022}, o modelo só com fotos teve
+acurácia de 66,6\% (AUC de 74,56\%) em validação cruzada; no teste com 40
+pacientes, a maior AUC (98,74\%) foi da floresta aleatória com dados do
+paciente, e o modelo escolhido pela amostra pequena, uma \textit{elastic-net}
+com atributos clínicos da lesão e dados do paciente (acurácia de 90\%, AUC de
 96,46\%), não usa as imagens. Esses casos não permitem generalizar, mas
 mostram que o indicador global ou o Top-5 pode esconder o desempenho para
 a doença; na atenção primária, sensibilidade abaixo de 50\% significaria
 perder casos, atrasar a poliquimioterapia e favorecer incapacidades e
-transmissão. A Figura~\ref{fig:dicotomia-desempenho} reúne esses
-valores.
+transmissão. A Figura~\ref{fig:dicotomia-desempenho} reúne esses valores,
+cujas tarefas e métricas diferem.
 
 \begin{figure}[htbp]
 	\centering
-	\caption{Acurácia reportada em testes internos e sensibilidade reportada para hanseníase em avaliações externas ou por classe}
+	\caption{Acurácia global e desempenho para a hanseníase relatados em estudos selecionados (valores literais dos artigos; tarefas e métricas diferem entre os grupos de barras)}
 	\label{fig:dicotomia-desempenho}
 	\begin{tikzpicture}
 		\begin{axis}[
@@ -789,13 +750,13 @@ valores.
 				width=0.64\textwidth,
 				height=9cm,
 				xmin=0, xmax=118,
-				xlabel={Desempenho (\%)},
+				xlabel={Valor reportado (\%)},
 				symbolic y coords={
 						{Deps et al. (2026) [Top-1 reacionais]},
 						{Deps et al. (2026) [Top-1 clássicas]},
 						{Deps et al. (2026) [Top-5]},
-						{Yotsu et al. (2023) [multiclasse]},
-						{Barbieri et al. (2022) [teste, 40 pac.]},
+						{Yotsu et al. (2023) [Tarefa 2(b)]},
+						{Barbieri et al. (2022) [sem imagem, teste]},
 						{Barbieri et al. (2022) [só imagem, VC]},
 						{Baweja, Aditya e Kanchana (2023) [interno]},
 						{Lima et al. (2024) [interno, VC]}
@@ -804,14 +765,14 @@ valores.
 						{Deps et al. (2026) [Top-1 reacionais]},
 						{Deps et al. (2026) [Top-1 clássicas]},
 						{Deps et al. (2026) [Top-5]},
-						{Yotsu et al. (2023) [multiclasse]},
-						{Barbieri et al. (2022) [teste, 40 pac.]},
+						{Yotsu et al. (2023) [Tarefa 2(b)]},
+						{Barbieri et al. (2022) [sem imagem, teste]},
 						{Barbieri et al. (2022) [só imagem, VC]},
 						{Baweja, Aditya e Kanchana (2023) [interno]},
 						{Lima et al. (2024) [interno, VC]}
 					},
 				yticklabel style={font=\footnotesize},
-				nodes near coords={\pgfmathprintnumber\pgfplotspointmeta\%},
+				nodes near coords={\pgfmathprintnumber[fixed,precision=2,use comma]{\pgfplotspointmeta}\%},
 				nodes near coords align={horizontal},
 				every node near coord/.append style={font=\scriptsize},
 				bar width=8pt,
@@ -824,28 +785,28 @@ valores.
 					(95.33,{Lima et al. (2024) [interno, VC]})
 					(98.0,{Baweja, Aditya e Kanchana (2023) [interno]})
 					(66.6,{Barbieri et al. (2022) [só imagem, VC]})
-					(90.0,{Barbieri et al. (2022) [teste, 40 pac.]})
-					(84.63,{Yotsu et al. (2023) [multiclasse]})
+					(90.0,{Barbieri et al. (2022) [sem imagem, teste]})
+					(80.0,{Yotsu et al. (2023) [Tarefa 2(b)]})
 				};
 			\addplot[fill=red!70!black, draw=black] coordinates {
-					(89.0,{Barbieri et al. (2022) [teste, 40 pac.]})
-					(13.0,{Yotsu et al. (2023) [multiclasse]})
+					(89.0,{Barbieri et al. (2022) [sem imagem, teste]})
+					(13.0,{Yotsu et al. (2023) [Tarefa 2(b)]})
 					(84.9,{Deps et al. (2026) [Top-5]})
 					(46.9,{Deps et al. (2026) [Top-1 clássicas]})
 					(30.4,{Deps et al. (2026) [Top-1 reacionais]})
 				};
-			\legend{Acurácia (ou Top-1) reportada, Sensibilidade ou acerto da classe hanseníase}
+			\legend{Acurácia reportada (global ou do modelo), Sensibilidade ou acerto da classe hanseníase}
 		\end{axis}
 	\end{tikzpicture}
-	\fonte{Autores.}
+	\fonte{Autores, com valores de \citeonline{lima2024skin}, \citeonline{baweja2023}, \citeonline{barbieri2022}, \citeonline{yotsu2023} e \citeonline{deps2026}. VC: validação cruzada; ``sem imagem'': modelo com dados clínicos e do paciente, sem as saídas de imagem.}
 \end{figure}
 
 \subsection{Como o desempenho varia entre diferentes grupos ou tons de pele?}
 \label{subsec:rq5-rq6-tom-pele}
 
-A RQ5, central para este trabalho, foi examinada em dois aspectos:
-caracterização do tom de pele das bases e desempenho por tom. Nenhum dos
-17 estudos com dados reporta desempenho por tom no texto principal, e só
+A RQ5, dimensão complementar da avaliação neste trabalho, foi examinada em
+dois aspectos: caracterização do tom de pele das bases e desempenho por
+tom. Nenhum dos 17 estudos recuperados com dados reporta desempenho por tom no texto principal, e só
 três caracterizam o tom da base. \citeonline{pons2026} dividem as imagens
 de treino em peles claras (4\%, fototipos I--II), moderadas (26\%,
 III--IV) e escuras (70\%, V--VI). \citeonline{deps2026} registram o
@@ -854,12 +815,14 @@ de 367 imagens com metadados), 1,1\% de II, 52,5\% de III, 18,5\% de IV,
 16,6\% de V e 11,3\% de VI; nas reações e formas atípicas (56 imagens),
 7,1\% de II, 64,3\% de III, 8,9\% de IV, 0\% de V e 7,1\% de VI, com
 12,5\% sem registro. \citeonline{yotsu2023} só afirmam que as imagens são
-de populações africanas com fototipo IV ou superior. Dos outros 14, cinco
-mencionam diversidade, limitação ou um campo de registro de tom sem
-apresentar dados
-\cite{jitendra2024deep,barbieri2022,beesetty2023,jitendra2024heuristic,eita2025},
-e nove não tratam do tema
-\cite{nyatte2022,vargasclavijo2025,baweja2023,gawali2024,sanchez2024,mehta2026,jaikishore2021,banerjee2023,lima2024skin}; o AI4Leprosy, por exemplo,
+de populações africanas com fototipo IV ou superior. Dos outros 14, quatro
+mencionam diversidade ou limitação sem apresentar dados
+\cite{jitendra2024deep,barbieri2022,jitendra2024heuristic,eita2025},
+e dez não tratam do tema
+\cite{nyatte2022,vargasclavijo2025,baweja2023,gawali2024,sanchez2024,mehta2026,jaikishore2021,banerjee2023,lima2024skin,beesetty2023};
+o campo de pigmentação do formulário de \citeonline{beesetty2023} descreve
+a lesão (hipo, normo ou hiperpigmentada), e não o tom de pele da pessoa. O
+AI4Leprosy, por exemplo,
 cita ``diversidade de manifestações clínicas e tipos de pele''
 \cite[seção Introdução, tradução nossa]{barbieri2022}, sem escala nem
 distribuição.
@@ -879,84 +842,25 @@ desempenho até 20\% menor em pele escura em modelos com acurácia acima de
 incluídos. O contraste de lesões hipocrômicas ou eritematosas pode
 depender da pigmentação, hipótese que esses estudos não testam; sem
 resultados estratificados, não se pode afirmar que os sistemas funcionem
-de forma equitativa no SUS (Figura~\ref{fig:vazio-tom-pele}).
-
-\begin{figure}[htbp]
-	\centering
-	\caption{Caracterização do tom de pele e desempenho estratificado por tom nos 17 estudos com dados (RQ5)}
-	\label{fig:vazio-tom-pele}
-	\begin{tikzpicture}
-		\begin{axis}[
-				ybar,
-				width=0.85\textwidth,
-				height=6.6cm,
-				ymin=0, ymax=19,
-				ylabel={Número de estudos (n = 17)},
-				symbolic x coords={
-						{Caracterização do tom},
-						{Desempenho por tom}
-					},
-				xtick=data,
-				nodes near coords,
-				nodes near coords align={vertical},
-				every node near coord/.append style={font=\footnotesize},
-				bar width=20pt,
-				enlarge x limits=0.45,
-				ymajorgrids=true,
-				grid style=dashed,
-				legend style={at={(0.5, 1.04)}, anchor=south, legend columns=1, font=\footnotesize, draw=none}
-			]
-			\addplot[fill=red!75!black, draw=black] coordinates {
-					({Caracterização do tom}, 14)
-					({Desempenho por tom}, 17)
-				};
-			\addplot[fill=blue!65!black, draw=black] coordinates {
-					({Caracterização do tom}, 3)
-					({Desempenho por tom}, 0)
-				};
-			\legend{Não informa no texto principal, Caracteriza o tom ou reporta desempenho por tom}
-		\end{axis}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
+de forma equitativa no SUS.
 
 \subsection{Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?}
 \label{subsec:rq6-modelos}
 \label{subsec:rq-modelos-abordagens}
 
 Cada publicação conta uma vez por modelo ou componente, incluindo
-comparadores testados. A
-Tabela~\ref{tab:tarefas-ia} liga tarefas e etapas aos estudos; em
-\citeonline{mehta2026}, um classificador sucede a segmentação, e em
-\citeonline{jaikishore2021} a classificação de gravidade abrange só eczema
-e sarampo.
+comparadores testados. A Tabela~\ref{tab:tarefas-ia}
+(Apêndice~\ref{apend:inventario-modelos}) liga tarefas e etapas aos
+estudos: 13 classificam doenças em imagens cutâneas (\estudo{E04},
+\estudo{E05}, \estudo{E06}, \estudo{E07}, \estudo{E13}, \estudo{E14},
+\estudo{E15}, \estudo{E17}, \estudo{E18}, \estudo{E19}, \estudo{E24},
+\estudo{E25} e \estudo{E26}), \estudo{E08} classifica microfotografias
+histopatológicas, \estudo{E23} detecta lesões por caixas, e \estudo{E21} e
+\estudo{E22} segmentam feridas. Em \citeonline{mehta2026}, um classificador
+sucede a segmentação, e em \citeonline{jaikishore2021} a classificação de
+gravidade abrange só eczema e sarampo.
 
-\begingroup
-\begin{longtable}{|>{\small\raggedright\arraybackslash}p{7.4cm}|>{\small\raggedright\arraybackslash}p{6.3cm}|}
-	\caption{Tarefas e etapas dos sistemas por estudo}\label{tab:tarefas-ia} \\
-	\hline
-	\textbf{Tarefa ou etapa}                                                 & \textbf{Estudos}                                         \\ \hline
-	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:tarefas-ia} (continuação)}} \\
-	\hline
-	\textbf{Tarefa ou etapa}                                                 & \textbf{Estudos}                                         \\ \hline
-	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\endlastfoot
-	Classificação de doenças em imagens cutâneas                             & \estudo{E04,E05,E06,E07,E13,E14,E15,E17,E18,E19,E24,E25,E26} \\ \hline
-		Classificação em microfotografias histopatológicas                       & \estudo{E08}                                             \\ \hline
-		Detecção por caixas delimitadoras e classificação das lesões localizadas & \estudo{E23}                                             \\ \hline
-		Segmentação binária de ferida e fundo                                    & \estudo{E21,E22}                                         \\ \hline
-		Delimitação da região de interesse como etapa da classificação           & \estudo{E06,E07,E18}                                     \\ \hline
-		Classificação após a segmentação como etapa do sistema                   & \estudo{E22}                                             \\ \hline
-		Classificação de gravidade para eczema e sarampo                         & \estudo{E24}                                             \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
-
-As abordagens (Tabela~\ref{tab:abordagens-ia} e
-Figura~\ref{fig:abordagens-ia}) não são exclusivas; a híbrida exige
+As abordagens (Tabela~\ref{tab:abordagens-ia}) não são exclusivas; a híbrida exige
 técnicas na mesma configuração, e o aprendizado profundo só é contado com
 evidência da profundidade da rede. A transferência de aprendizado aparece,
 por exemplo, em \citeonline{yotsu2023}, \citeonline{gawali2024} e
@@ -983,67 +887,38 @@ por exemplo, em \citeonline{yotsu2023}, \citeonline{gawali2024} e
 \endgroup
 \fonte{Autores.}
 
-\begin{figure}[htbp]
-	\centering
-	\caption{Quantidade de estudos por abordagem de IA}
-	\label{fig:abordagens-ia}
-	\begin{tikzpicture}[x=0.39cm,y=0.70cm]
-		\draw[->] (0,0) -- (16.7,0) node[right,font=\footnotesize] {Estudos};
-		\foreach \x in {0,4,8,12,16} {\draw (\x,0.1) -- (\x,-0.1) node[below,font=\footnotesize] {\x};}
-		\foreach \y/\n/\rotulo in {4/15/Aprendizado profundo,3/9/Aprendizado tradicional,2/6/Abordagem híbrida,1/1/Poucos exemplos} {
-				\fill[blue!65!black] (0,\y-0.25) rectangle (\n,\y+0.25);
-				\node[left,font=\footnotesize] at (0,\y) {\rotulo};
-				\node[right,font=\footnotesize] at (\n,\y) {\n};}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
-
 A Tabela~\ref{tab:modelos-resumo} lista os itens com três ou mais
-ocorrências (inventário completo na Tabela~\ref{tab:frequencia-modelos},
+ocorrências nos 16 estudos com aplicação direta em imagens, que excluem
+\estudo{E08} (inventário completo na Tabela~\ref{tab:frequencia-modelos},
 Apêndice~\ref{apend:inventario-modelos}): U-Net inclui a adaptação de
 \citeonline{mehta2026}; ResNet-101, o uso como extrator; e SVM, a variante
-multinível e a otimizada por buraco negro. Na
-Figura~\ref{fig:ocorrencias-modelos}, um estudo pode somar em várias
-barras, e o comprimento não indica desempenho.
+multinível e a otimizada por buraco negro. O estudo \estudo{E08} compara
+\textit{Random Forest}, SVM, rede neural artificial, árvore de decisão e
+regressão logística em microfotografias \cite{vargasclavijo2025}. Um
+estudo pode somar em várias linhas, e a frequência não indica desempenho.
 
 \begingroup
 \begin{longtable}{|l|c|l|}
 	\caption{Modelos e componentes com maior ocorrência nos estudos analisados}\label{tab:modelos-resumo} \\
 	\hline
-	\textbf{Modelo ou componente}     & \textbf{Estudos (n/17)} & \textbf{Identificadores} \\ \hline
+	\textbf{Modelo ou componente}     & \textbf{Estudos (n/16)} & \textbf{Identificadores} \\ \hline
 	\endfirsthead
 	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:modelos-resumo} (continuação)}} \\
 	\hline
-	\textbf{Modelo ou componente}     & \textbf{Estudos (n/17)} & \textbf{Identificadores} \\ \hline
+	\textbf{Modelo ou componente}     & \textbf{Estudos (n/16)} & \textbf{Identificadores} \\ \hline
 	\endhead
 	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	Random Forest                     & 5/17                    & \estudo{E06,E08,E13,E18,E26} \\ \hline
-		SVM / Multi-SVM                   & 4/17                    & \estudo{E06,E07,E08,E25} \\ \hline
-		ResNet-101                        & 3/17                    & \estudo{E06,E21,E25}     \\ \hline
-		VGG-16                            & 3/17                    & \estudo{E05,E19,E24}     \\ \hline
-		U-Net, incluindo adaptação        & 3/17                    & \estudo{E06,E21,E22}     \\ \hline
-		ANN, arquitetura não especificada & 3/17                    & \estudo{E06,E07,E08}     \\ \hline
-		Inception V3                      & 3/17                    & \estudo{E17,E24,E26}     \\ \hline
+	Random Forest                     & 4/16                    & \estudo{E06,E13,E18,E26} \\ \hline
+		SVM / Multi-SVM                   & 3/16                    & \estudo{E06,E07,E25} \\ \hline
+		ResNet-101                        & 3/16                    & \estudo{E06,E21,E25}     \\ \hline
+		VGG-16                            & 3/16                    & \estudo{E05,E19,E24}     \\ \hline
+		U-Net, incluindo adaptação        & 3/16                    & \estudo{E06,E21,E22}     \\ \hline
+		Inception V3                      & 3/16                    & \estudo{E17,E24,E26}     \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
-
-\begin{figure}[htbp]
-	\centering
-	\caption{Quantidade de estudos por modelo ou componente selecionado}
-	\label{fig:ocorrencias-modelos}
-	\begin{tikzpicture}[x=1.0cm,y=0.65cm]
-		\draw[->] (0,0) -- (5.8,0) node[right,font=\footnotesize] {Estudos};
-		\foreach \x in {0,1,2,3,4,5} {\draw (\x,0.1) -- (\x,-0.1) node[below,font=\footnotesize] {\x};}
-		\foreach \y/\n/\rotulo in {7/5/Random Forest,6/4/SVM e Multi-SVM,5/3/ResNet-101,4/3/VGG-16,3/3/U-Net incluindo adaptação,2/3/ANN não especificada,1/3/Inception V3} {
-				\fill[teal!70!black] (0,\y-0.25) rectangle (\n,\y+0.25);
-				\node[left,font=\footnotesize] at (0,\y) {\rotulo};
-				\node[right,font=\footnotesize] at (\n,\y) {\n};}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
 
 Os classificadores tradicionais incluem SVM otimizada \cite{nyatte2022},
 Multi-SVM com descritores de textura \cite{banerjee2023}, SVM, Random
@@ -1060,8 +935,7 @@ imagens, sem esclarecer como combinaram os modos de captura.
 
 Há mecanismos de atenção no SegFormer \cite{sanchez2024}, no MEPS e no
 HSTFC \cite{mehta2026} e no comparador baseado em ViT \cite{eita2025}, em
-que a cabeça Transformer do YOLOv9t permanece incerta; essas
-configurações são candidatas à análise experimental posterior. A CNN
+que a cabeça Transformer do YOLOv9t permanece incerta. A CNN
 avaliada por \citeonline{deps2026} é o segundo estágio do aplicativo da
 OMS, sem arquitetura informada, e \citeonline{pons2026} descrevem uma
 DenseNet-121 com triagem binária seguida de classificação entre 12 doenças
@@ -1090,10 +964,14 @@ sintomas.
 \subsection{Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?}
 \label{subsec:rq7-generalizacao}
 
-A generalização é pouco avaliada (Figura~\ref{fig:tipos-validacao}). Em
-15 dos 16 estudos que desenvolvem modelo, treino e teste vêm da mesma coleta, o que
-impede medir o desempenho em outras condições de captura; só \citeonline{eita2025}
-testam em outra base, com mAP50 caindo de 91,2 para 82,4. Em 14 estudos, a
+A generalização é pouco avaliada nos estudos recuperados: dos
+26 estudos, 8 são revisões, perspectiva ou editorial, 1 é protocolo, 1
+valida externamente um modelo de terceiros e 16 desenvolvem modelo. Em 15 dos 16 estudos que desenvolvem
+modelo, treino e teste vêm da mesma coleta, o que impede medir o
+desempenho em outras condições de captura; só \citeonline{eita2025} testam
+em outra base, com mAP@50 caindo de 91,2 para 82,4, sem informar as classes
+avaliadas, de modo que não há prova de que a hanseníase estivesse nesse
+teste. Em 14 estudos, a
 falta de informação sobre a unidade da divisão deixa aberto o vazamento
 entre imagens do mesmo paciente (Subseção~\ref{subsec:rq3-metodos}), e a
 única validação externa, de \citeonline{deps2026}, foi retrospectiva e depende do número
@@ -1107,46 +985,6 @@ diagnóstico por fotografia. Nenhum estudo relata uso em serviço de saúde:
 só o protocolo de \citeonline{sall2025}, no Senegal, prevê avaliar o
 aplicativo em pacientes.
 
-\begin{figure}[htbp]
-	\centering
-	\caption{Distribuição dos 26 estudos por abordagem de validação do modelo}
-	\label{fig:tipos-validacao}
-	\begin{tikzpicture}
-		\begin{axis}[
-				xbar,
-				width=0.55\textwidth,
-				height=6.6cm,
-				xmin=0, xmax=18,
-				xlabel={Número de estudos (n = 26)},
-				symbolic y coords={
-						{Revisões, perspectivas e editorial},
-						{Protocolo sem resultados},
-						{Validação externa de modelo de terceiros},
-						{Teste em outra base},
-						{Somente na própria base}
-					},
-				ytick=data,
-				yticklabel style={font=\footnotesize, text width=3.6cm, align=right},
-				nodes near coords,
-				nodes near coords align={horizontal},
-				every node near coord/.append style={font=\scriptsize},
-				bar width=14pt,
-				enlarge y limits=0.16,
-				xmajorgrids=true,
-				grid style=dashed
-			]
-			\addplot[fill=teal!65!black, draw=black] coordinates {
-					(8,{Revisões, perspectivas e editorial})
-					(1,{Protocolo sem resultados})
-					(1,{Validação externa de modelo de terceiros})
-					(1,{Teste em outra base})
-					(15,{Somente na própria base})
-				};
-		\end{axis}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
-
 \subsection{Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro?}
 \label{subsec:rq8-veiculos}
 
@@ -1156,58 +994,96 @@ computação aplicada, como \textit{SN Computer Science}
 \cite{jitendra2024deep,jitendra2024heuristic,banerjee2023}; cinco (19,2\%) em conferências do IEEE, voltadas a
 desenvolvimento de modelos, segmentação e dispositivos embarcados; e um
 (3,8\%) como capítulo de livro da CRC Press \cite{lima2024skin}. Vinte estudos
-são de 2024 a 2026, 16 deles em periódicos; a
-Figura~\ref{fig:veiculos-evolucao} mostra a distribuição por ano e
-veículo, e a Tabela~\ref{tab:estudos-incluidos}, cada veículo.
+são de 2024 a 2026, 16 deles em periódicos, e a
+Tabela~\ref{tab:estudos-incluidos} traz o veículo de cada estudo.
 
-\begin{figure}[htbp]
-	\centering
-	\caption{Evolução temporal e distribuição dos 26 estudos por tipo de veículo de publicação (2021--2026)}
-	\label{fig:veiculos-evolucao}
-	\begin{tikzpicture}
-		\begin{axis}[
-				ybar,
-				width=0.88\textwidth,
-				height=4.6cm,
-				ymin=0, ymax=7.5,
-				ylabel={Número de publicações},
-				xlabel={Ano de publicação},
-				symbolic x coords={2021, 2022, 2023, 2024, 2025, 2026},
-				xtick=data,
-				nodes near coords,
-				every node near coord/.append style={font=\scriptsize},
-				bar width=8pt,
-				enlarge x limits=0.14,
-				ymajorgrids=true,
-				grid style=dashed,
-				legend style={at={(0.5, 1.08)}, anchor=south, legend columns=3, font=\footnotesize, draw=none}
-			]
-			\addplot[fill=blue!70!black, draw=black] coordinates {
-					(2021, 0)
-					(2022, 2)
-					(2023, 2)
-					(2024, 5)
-					(2025, 5)
-					(2026, 6)
-				};
-			\addplot[fill=orange!80!black, draw=black] coordinates {
-					(2021, 1)
-					(2022, 0)
-					(2023, 1)
-					(2024, 2)
-					(2025, 1)
-					(2026, 0)
-				};
-			\addplot[fill=green!55!black, draw=black] coordinates {
-					(2021, 0)
-					(2022, 0)
-					(2023, 0)
-					(2024, 1)
-					(2025, 0)
-					(2026, 0)
-				};
-			\legend{{Periódico (76,9\%)}, {Conferência (19,2\%)}, {Capítulo de livro (3,8\%)}}
-		\end{axis}
-	\end{tikzpicture}
-	\fonte{Autores.}
-\end{figure}
+\subsection{Rigor da avaliação e desempenho relatado}
+\label{subsec:rigor-desempenho}
+
+A Tabela~\ref{tab:rigor-desempenho} cruza o rigor da avaliação com o
+desempenho relatado nos estudos de classificação diagnóstica em fotografia
+clínica: os 12 que desenvolvem e avaliam modelo (\estudo{E05},
+\estudo{E06}, \estudo{E07}, \estudo{E13}, \estudo{E14}, \estudo{E15},
+\estudo{E17}, \estudo{E18}, \estudo{E19}, \estudo{E24}, \estudo{E25} e
+\estudo{E26}) e a validação externa de \estudo{E04}. Ficam de fora a
+histopatologia (\estudo{E08}), a segmentação de feridas (\estudo{E21} e
+\estudo{E22}), a detecção por caixas (\estudo{E23}) e o protocolo
+(\estudo{E11}).
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.7cm}|}
+	\caption{Rigor da avaliação e desempenho relatado na classificação diagnóstica em fotografia clínica (valores literais dos artigos; não comparáveis entre linhas)}
+	\label{tab:rigor-desempenho} \\ \hline
+	\textbf{Estudo} & \textbf{Unidade da divisão e teste externo} & \textbf{Origem dos rótulos} & \textbf{Hanseníase no teste} & \textbf{Desempenho reportado} \\ \hline
+	\endfirsthead
+	\multicolumn{5}{l}{\footnotesize\textit{Tabela~\ref{tab:rigor-desempenho} (continuação)}} \\ \hline
+	\textbf{Estudo} & \textbf{Unidade da divisão e teste externo} & \textbf{Origem dos rótulos} & \textbf{Hanseníase no teste} & \textbf{Desempenho reportado} \\ \hline
+	\endhead
+	\multicolumn{5}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	\estudo{E04} & Validação externa de modelo de terceiros; 423 imagens de 208 casos & Casos clinicamente confirmados por especialistas & Só hanseníase: 423 imagens & Sensibilidade Top-5 de 84,9\%; Top-1 de 46,9\% (clássicas) e 30,4\% (reacionais ou atípicas) \\ \hline
+	\estudo{E05} & Paciente; sem teste externo & Dois dermatologistas, à distância ou presencial; confirmação laboratorial só para parte de úlcera de Buruli e bouba & 19 casos (Tarefa 2) & Top-1 de 76,61 a 84,63\%; acerto da hanseníase de 12,0 e 13,0\% (Tarefa 2) \\ \hline
+	\estudo{E13} & Paciente (teste de 40 pacientes); sem teste externo & Biópsia e baciloscopia confirmaram ou excluíram a doença & 40 pacientes (casos positivos não localizados) & Só imagem: acurácia de 66,6\% (validação cruzada); modelos sem imagem: AUC de 96,46 a 98,74\% \\ \hline
+	\estudo{E15} & Imagem (inferida); duplicatas removidas; sem teste externo & Dermatologistas ou especialistas na coleta (padrão de referência declarado) & $n = 41$ & Global: sensibilidade top-1 de 80,4\%; hanseníase: 87,8\% \\ \hline
+	\estudo{E06} & Não informada; sem teste externo & Não localizada & Não localizado & Acurácia de 97,24\% \\ \hline
+	\estudo{E18} & Não informada; sem teste externo & Não localizada & Não localizado & Acurácia de 96,6\% \\ \hline
+	\estudo{E07} & Não informada; sem teste externo & Não localizada & Não localizado & Acurácia de 96 \\ \hline
+	\estudo{E14} & Imagem (sorteio aleatório); sem teste externo & Não localizada (imagens da web) & Não localizado & Acurácia de 0,98 \\ \hline
+	\estudo{E26} & Não informada; teste de 20\%; sem teste externo & Atlas público; sem confirmação descrita & Não localizado & Acurácia de 0,9533 (validação cruzada) \\ \hline
+	\estudo{E24} & Imagem; sem teste externo & Não localizada (fontes abertas) & Não localizado & Acurácia de 94,32\% \\ \hline
+	\estudo{E25} & Imagem (inferida); sem teste externo & Não localizada & Não localizado & Acurácia de 91,3793\% \\ \hline
+	\estudo{E19} & Imagem; sem teste externo & Não localizada (Kaggle) & Não localizado & $F_1$ de 0,9217; acurácia de validação de 0,90 \\ \hline
+	\estudo{E17} & Classe; sem teste externo & Não localizada & Não localizado & Acurácia episódica de 73,13\% \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+Os três estudos com divisão por paciente ou teste externo (\estudo{E04},
+\estudo{E05} e \estudo{E13}) relatam desempenho por imagem mais modesto: a
+acurácia de 66,6\% do modelo só com imagem em \estudo{E13}, o Top-1 de
+76,61 a 84,63\% em \estudo{E05} e a sensibilidade Top-1 de 30,4 a 46,9\% em
+\estudo{E04}. Os cinco estudos com acurácia acima de 95\% (\estudo{E06},
+\estudo{E07}, \estudo{E14}, \estudo{E18} e \estudo{E26}) não declaram
+divisão por paciente; \estudo{E14} declara divisão por imagem, e os outros
+quatro não informam a unidade. A coincidência não prova vazamento, mas o
+risco não se descarta nesses estudos, e a validação cruzada de
+\estudo{E26} ainda recebe amostras sintéticas do \textit{SMOTE} aplicadas
+antes das dobras (Subseção~\ref{subsec:rq3-metodos}). Só \estudo{E04},
+\estudo{E05}, \estudo{E13} e \estudo{E15} descrevem a origem do rótulo, e a
+classe hanseníase no teste é pequena onde se informa: 19 casos em
+\estudo{E05}, $n = 41$ em \estudo{E15} e 40 pacientes em \estudo{E13}, sem
+número de casos positivos. Nenhum desses estudos reporta intervalo de confiança
+para o desempenho na hanseníase; \citeonline{barbieri2022} informam erros-padrão
+no teste, e \citeonline{lima2024skin}, desvio-padrão sobre as repetições da
+validação cruzada. Com classes de teste dessa dimensão, diferenças de
+poucos pontos percentuais não são interpretáveis. Essas três lacunas, a
+unidade da divisão, a origem do rótulo e o tamanho do teste, orientam as
+decisões do Capítulo~\ref{cap:metodologia-experimental}.
+
+\section{Limitações da revisão}
+\label{sec:limitacoes-revisao}
+
+A revisão não teve avaliação formal da qualidade nem do risco de viés dos
+estudos primários, com instrumentos como QUADAS-2, PROBAST ou o CLEAR Derm
+\cite{daneshjou2022clear}; houve apenas checagem dirigida da unidade da
+divisão, do teste externo e do vazamento (Tabelas~\ref{tab:procedimentos-avaliacao}
+e~\ref{tab:rigor-desempenho}). Os estudos, portanto, não foram ponderados
+pela qualidade. A triagem foi feita por um revisor, sem medida de
+concordância, e a extração teve apoio de IA, sem extração em duplicata. A
+busca assistida por IA não é reprodutível, não houve busca manual nem
+verificação das referências dos incluídos (\textit{snowballing}), e as
+contagens deste capítulo valem para os estudos recuperados.
+
+A cobertura é incompleta. Estudos citados nas tabelas das revisões
+incluídas não foram recuperados pela busca nem constam entre os 119
+registros: \citeonline{fernandes2024}, nas páginas 9 e 10, citam Rafay e
+Hussain (2023), origem do conjunto \textit{31 Classes of Skin Disease} (31
+CSD) usado no Capítulo~\ref{cap:metodologia-experimental}, Jin et al. (2020)
+e Mondal et al. (2020); \citeonline{andrade2025}, nas páginas 9 e 10, citam
+Surasinghe et al. (2023), De Goma et al. (2020), Pattnayak et al. (2024) e
+Nyatte et al. (2023). Esses estudos não entram nas contagens, e as
+afirmações sobre ``a literatura'' se restringem aos estudos recuperados.
