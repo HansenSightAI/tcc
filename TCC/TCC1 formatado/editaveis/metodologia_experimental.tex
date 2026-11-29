@@ -30,11 +30,11 @@ análise das ameaças à validade se apoiam nos capítulos 8 e 9 de
 \subsection{Por que é oportuno investigar o problema}
 \label{subsec:oportunidade}
 
-O planejamento responde às lacunas identificadas no
+O planejamento responde às seguintes lacunas identificadas no
 Capítulo~\ref{cap:revisao-literatura}: apenas 2 dos 16 estudos que
-desenvolvem modelos declaram separar os dados por paciente, só um testa o
-modelo em outra base, e os estudos que isolam a hanseníase relatam
-sensibilidade bem inferior aos indicadores globais. Nos estudos revisados
+desenvolvem modelos declaram separar os dados por paciente e os estudos
+que isolam a hanseníase relatam
+sensibilidade bem inferior aos indicadores globais. Além disso, nos estudos revisados
 também não foram encontrados modelos de fundação aplicados à hanseníase,
 embora esses modelos já tenham sido avaliados em outras doenças de pele
 \cite{yan2025panderm}. A disponibilidade de coleções públicas com imagens de
@@ -42,107 +42,107 @@ hanseníase e de outras dermatoses e de modelos de fundação com pesos
 públicos torna viável examinar essas questões com um protocolo
 reprodutível.
 
-\subsection{Aplicabilidade do padrão e suplementos}
-\label{subsec:aplicabilidade}
+% \subsection{Aplicabilidade do padrão e suplementos}
+% \label{subsec:aplicabilidade}
 
-O padrão \textit{Data Science} se aplica a estudos que analisam fenômenos
-existentes por meio de modelagem preditiva, preventiva ou corretiva
-\cite{acmSigsoftDataScience}. Este estudo se enquadra nesse escopo: os
-dados já existem, não há intervenção sobre participantes nem manipulação
-controlada de tratamentos, e a análise consiste em ajustar modelos
-preditivos a fotografias de coleções públicas e medir seu desempenho em
-fotografias não usadas no ajuste. Por isso, ele não é tratado como
-experimento nem como estudo de caso, mas como estudo observacional que
-utiliza ciência de dados.
+% O padrão \textit{Data Science} se aplica a estudos que analisam fenômenos
+% existentes por meio de modelagem preditiva, preventiva ou corretiva
+% \cite{acmSigsoftDataScience}. Este estudo se enquadra nesse escopo: os
+% dados já existem, não há intervenção sobre participantes nem manipulação
+% controlada de tratamentos, e a análise consiste em ajustar modelos
+% preditivos a fotografias de coleções públicas e medir seu desempenho em
+% fotografias não usadas no ajuste. Por isso, ele não é tratado como
+% experimento nem como estudo de caso, mas como estudo observacional que
+% utiliza ciência de dados.
 
-O padrão também indica outros padrões e suplementos conforme as
-características do estudo. Dois se aplicam aqui. O suplemento de
-Amostragem se aplica porque o estudo analisa subconjuntos dos dados
-disponíveis: o 31 CSD, o Our Normal Skin e o subconjunto de hanseníase do Derm1M. Entram apenas as fotografias
-clínicas elegíveis, divididas em partições
-(Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}).
-O suplemento de Visualização de Informação se aplica porque o estudo
-apresentará imagens de exemplo, curvas ROC, diagramas de confiabilidade e
-matrizes de confusão. Os demais
-encaminhamentos do padrão não se aplicam: o foco
-não é a ferramenta em si (padrão de Artefatos), não se trata de um único
-contexto analisado em profundidade (Estudo de Caso), não há análise da
-dimensão temporal (Estudos Longitudinais) e os dados não são mensagens
-trocadas entre pessoas (Análise de Discurso).
+% O padrão também indica outros padrões e suplementos conforme as
+% características do estudo. Dois se aplicam aqui. O suplemento de
+% Amostragem se aplica porque o estudo analisa subconjuntos dos dados
+% disponíveis: o 31 CSD, o Our Normal Skin e o subconjunto de hanseníase do Derm1M. Entram apenas as fotografias
+% clínicas elegíveis, divididas em partições
+% (Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}).
+% O suplemento de Visualização de Informação se aplica porque o estudo
+% apresentará imagens de exemplo, curvas ROC, diagramas de confiabilidade e
+% matrizes de confusão. Os demais
+% encaminhamentos do padrão não se aplicam: o foco
+% não é a ferramenta em si (padrão de Artefatos), não se trata de um único
+% contexto analisado em profundidade (Estudo de Caso), não há análise da
+% dimensão temporal (Estudos Longitudinais) e os dados não são mensagens
+% trocadas entre pessoas (Análise de Discurso).
 
-O padrão organiza seus critérios em atributos essenciais, que todo estudo
-do tipo deve atender, desejáveis, que o fortalecem sem ser obrigatórios, e
-extraordinários. Entre os desejáveis, o planejamento adota o pacote de
-replicação, o uso de mais de um tipo de modelo, a repetição do
-processamento com dobras e sementes diferentes, a seleção criteriosa de
-hiperparâmetros e a
-inspeção manual de parte dos dados. Entre os extraordinários, a
-triangulação com outras fontes de dados será possível se o acesso ao
-AI4Leprosy for concedido, pois a mesma avaliação poderá ser repetida nessa
-coleção sem alterar o protocolo; a análise longitudinal, a triangulação
-com análise qualitativa e o retorno aos criadores dos artefatos não estão
-previstos.
+% O padrão organiza seus critérios em atributos essenciais, que todo estudo
+% do tipo deve atender, desejáveis, que o fortalecem sem ser obrigatórios, e
+% extraordinários. Entre os desejáveis, o planejamento adota o pacote de
+% replicação, o uso de mais de um tipo de modelo, a repetição do
+% processamento com dobras e sementes diferentes, a seleção criteriosa de
+% hiperparâmetros e a
+% inspeção manual de parte dos dados. Entre os extraordinários, a
+% triangulação com outras fontes de dados será possível se o acesso ao
+% AI4Leprosy for concedido, pois a mesma avaliação poderá ser repetida nessa
+% coleção sem alterar o protocolo; a análise longitudinal, a triangulação
+% com análise qualitativa e o retorno aos criadores dos artefatos não estão
+% previstos.
 
-A Tabela~\ref{tab:atributos-data-science} relaciona cada atributo
-essencial às partes do trabalho: a coluna central indica onde os
-capítulos anteriores e os apêndices fundamentam ou motivam o atributo, e a
-coluna da direita, a seção ou subseção deste capítulo que o atende.
+% A Tabela~\ref{tab:atributos-data-science} relaciona cada atributo
+% essencial às partes do trabalho: a coluna central indica onde os
+% capítulos anteriores e os apêndices fundamentam ou motivam o atributo, e a
+% coluna da direita, a seção ou subseção deste capítulo que o atende.
 
-\begingroup
-\footnotesize
-\SingleSpacing
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
-	\caption{Atributos essenciais do padrão \textit{Data Science} e sua relação com as partes do trabalho}\label{tab:atributos-data-science}                                                                                                                                                                                                                                                           \\
-	\hline
-	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:atributos-data-science} (continuação)}}                                                                                                                                                                                                                                                                                                    \\
-	\hline
-	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
-	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                               \\
-	\endfoot
-	\endlastfoot
-	Por que é oportuno investigar o problema com o método proposto
-	                            & Seções~\ref{contexto} e~\ref{problema}: relevância da hanseníase e problema de pesquisa. Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq7-generalizacao}: lacunas de separação por paciente e de teste em outras bases
-	                            & Subseção~\ref{subsec:oportunidade}: lacunas que motivam o estudo e disponibilidade de coleções públicas e de modelos de fundação. Subseção~\ref{subsec:aplicabilidade}: aplicabilidade do padrão e suplementos                                                                                                                                                       \\ \hline
-	Como e por que os dados foram selecionados
-	                            & Subseção~\ref{subsec:rq2-datasets} e Apêndice~\ref{apend:inventario-datasets}: conjuntos usados na literatura, origem e condições de acesso
-	                            & Subseção~\ref{subsec:justificativa-colecao}: escolha do 31 CSD, do Our Normal Skin e do subconjunto de hanseníase do Derm1M e descarte do CO2Wounds-V2 e do AI4Leprosy                                                                                                                                                                                               \\ \hline
-	Configuração experimental, por exemplo com diagrama de fluxo de dados
-	                            & Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}: GQM. Subseção~\ref{subsec:ciencia-de-dados}: papéis da validação e do teste reservado
-	                            & Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados na forma de arquitetura do \textit{pipeline} (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo})                                                                                                 \\ \hline
-	Engenharia de atributos e transformações aplicadas
-	                            & Seção~\ref{sec:ia-visao-computacional}: representações aprendidas por redes convolucionais. Subseção~\ref{subsec:rq1-tecnicas}: preparo das imagens, aumento de dados e atributos usados nos estudos
-	                            & Subseção~\ref{subsec:preprocessamento-arquiteturas}: máscara da marca d'água, redimensionamento, normalização, atributos dos modelos pré-treinados e aumento de dados apenas no treino                                                                                                                                                                               \\ \hline
-	Pré-processamento, filtragem e categorização dos dados
-	                            & Subseção~\ref{subsec:ciencia-de-dados}: unidade de agrupamento e vazamento entre treino e teste. Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq3-metodos}: unidades de amostra e divisão por imagem na literatura
-	                            & Subseção~\ref{subsec:curadoria-procedencia}: seleção, harmonização dos rótulos, agrupamento de duplicatas e máscara da marca d'água. Subseção~\ref{subsec:particoes}: divisão por grupos                                                                                                                                                                             \\ \hline
-	Linhas de base do estado da arte, ou justificativa de sua ausência ou da impraticabilidade da comparação direta
-	                            & Subseção~\ref{subsec:ciencia-de-dados}: exigência do padrão. Subseções~\ref{subsec:rq4-metricas} e~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: modelos e resultados relatados nos estudos
-	                            & Subseção~\ref{subsec:linhas-base}: reprodução da abordagem de Lima et al., classificador trivial e impraticabilidade da comparação direta com os demais estudos                                                                                                                                                                                                      \\ \hline
-	Definição da abordagem de modelagem, em geral com pseudocódigo
-	                            & Seção~\ref{sec:ia-visao-computacional}: aprendizado profundo e tarefas de análise de imagens. Subseção~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: abordagem de \citeonline{lima2024skin} (Inception V3 e Random Forest) e ausência de modelos de fundação nos estudos
-	                            & Subseções~\ref{subsec:abordagem-modelagem}, \ref{subsec:procedimento-validacao} e~\ref{subsec:hiperparametros} e Algoritmo~\ref{alg:procedimento-experimental}                                                                                                                                                                                                       \\ \hline
-	Infraestrutura de hardware e software
-	                            & Subseção~\ref{subsec:ciencia-de-dados}: disponibilização de materiais para replicação
-	                            & Subseção~\ref{subsec:infraestrutura}: equipamento e ferramentas de software                                                                                                                                                                                                                                                                                          \\ \hline
-	Justificativa das estatísticas e das heurísticas
-	                            & Subseção~\ref{subsec:ciencia-de-dados}: incerteza das estimativas. Seção~\ref{sec:avaliacao-generalizacao}: interpretação conforme o desenho do estudo
-	                            & Subseção~\ref{subsec:justificativa-estatisticas}: \textit{bootstrap} de grupos, tamanho do teste, validação cruzada, limiares, parada antecipada e limiares de similaridade                                                                                                                                                                                          \\ \hline
-	Descrição e justificativa das métricas
-	                            & Subseção~\ref{subsec:metricas-avaliacao}: definição das métricas \metrica{M1} a \metrica{M12}. Subseção~\ref{subsec:rq4-metricas}: métricas relatadas nos estudos
-	                            & Tabela~\ref{tab:gqm-questoes-metricas} e Subseção~\ref{subsec:descricao-metricas}: acurácia balanceada como medida principal e medidas complementares                                                                                                                                                                                                                \\ \hline
-	Resultados além de valores únicos (variação e incerteza)
-	                            & Subseção~\ref{subsec:ciencia-de-dados}: relato da variabilidade. Subseção~\ref{subsec:rq4-metricas}: forma como os estudos relatam os resultados
-	                            & Subseção~\ref{subsec:justificativa-estatisticas}: intervalos de 95\% e variação entre dobras e sementes                                                                                                                                                                                                                                                              \\ \hline
-	Pressupostos técnicos e ameaças à validade específicos de ciência de dados
-	                            & Subseção~\ref{subsec:ciencia-de-dados} e Seção~\ref{sec:avaliacao-generalizacao}: vazamento, avaliação interna e externa. Subseção~\ref{subsec:rq7-generalizacao}: limites das evidências em outras bases
-	                            & Subseção~\ref{sec:validade-avaliacao-empirica}: pressupostos técnicos e validade de construto, interna, de conclusão e externa                                                                                                                                                                                                                                       \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+% \begingroup
+% \footnotesize
+% \SingleSpacing
+% \setlength{\tabcolsep}{4pt}
+% \begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+% 	\caption{Atributos essenciais do padrão \textit{Data Science} e sua relação com as partes do trabalho}\label{tab:atributos-data-science}                                                                                                                                                                                                                                                           \\
+% 	\hline
+% 	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
+% 	\endfirsthead
+% 	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:atributos-data-science} (continuação)}}                                                                                                                                                                                                                                                                                                    \\
+% 	\hline
+% 	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
+% 	\endhead
+% 	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                               \\
+% 	\endfoot
+% 	\endlastfoot
+% 	Por que é oportuno investigar o problema com o método proposto
+% 	                            & Seções~\ref{contexto} e~\ref{problema}: relevância da hanseníase e problema de pesquisa. Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq7-generalizacao}: lacunas de separação por paciente e de teste em outras bases
+% 	                            & Subseção~\ref{subsec:oportunidade}: lacunas que motivam o estudo e disponibilidade de coleções públicas e de modelos de fundação. Subseção~\ref{subsec:aplicabilidade}: aplicabilidade do padrão e suplementos                                                                                                                                                       \\ \hline
+% 	Como e por que os dados foram selecionados
+% 	                            & Subseção~\ref{subsec:rq2-datasets} e Apêndice~\ref{apend:inventario-datasets}: conjuntos usados na literatura, origem e condições de acesso
+% 	                            & Subseção~\ref{subsec:justificativa-colecao}: escolha do 31 CSD, do Our Normal Skin e do subconjunto de hanseníase do Derm1M e descarte do CO2Wounds-V2 e do AI4Leprosy                                                                                                                                                                                               \\ \hline
+% 	Configuração experimental, por exemplo com diagrama de fluxo de dados
+% 	                            & Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}: GQM. Subseção~\ref{subsec:ciencia-de-dados}: papéis da validação e do teste reservado
+% 	                            & Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados na forma de arquitetura do \textit{pipeline} (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo})                                                                                                 \\ \hline
+% 	Engenharia de atributos e transformações aplicadas
+% 	                            & Seção~\ref{sec:ia-visao-computacional}: representações aprendidas por redes convolucionais. Subseção~\ref{subsec:rq1-tecnicas}: preparo das imagens, aumento de dados e atributos usados nos estudos
+% 	                            & Subseção~\ref{subsec:preprocessamento-arquiteturas}: máscara da marca d'água, redimensionamento, normalização, atributos dos modelos pré-treinados e aumento de dados apenas no treino                                                                                                                                                                               \\ \hline
+% 	Pré-processamento, filtragem e categorização dos dados
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: unidade de agrupamento e vazamento entre treino e teste. Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq3-metodos}: unidades de amostra e divisão por imagem na literatura
+% 	                            & Subseção~\ref{subsec:curadoria-procedencia}: seleção, harmonização dos rótulos, agrupamento de duplicatas e máscara da marca d'água. Subseção~\ref{subsec:particoes}: divisão por grupos                                                                                                                                                                             \\ \hline
+% 	Linhas de base do estado da arte, ou justificativa de sua ausência ou da impraticabilidade da comparação direta
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: exigência do padrão. Subseções~\ref{subsec:rq4-metricas} e~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: modelos e resultados relatados nos estudos
+% 	                            & Subseção~\ref{subsec:linhas-base}: reprodução da abordagem de Lima et al., classificador trivial e impraticabilidade da comparação direta com os demais estudos                                                                                                                                                                                                      \\ \hline
+% 	Definição da abordagem de modelagem, em geral com pseudocódigo
+% 	                            & Seção~\ref{sec:ia-visao-computacional}: aprendizado profundo e tarefas de análise de imagens. Subseção~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: abordagem de \citeonline{lima2024skin} (Inception V3 e Random Forest) e ausência de modelos de fundação nos estudos
+% 	                            & Subseções~\ref{subsec:abordagem-modelagem}, \ref{subsec:procedimento-validacao} e~\ref{subsec:hiperparametros} e Algoritmo~\ref{alg:procedimento-experimental}                                                                                                                                                                                                       \\ \hline
+% 	Infraestrutura de hardware e software
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: disponibilização de materiais para replicação
+% 	                            & Subseção~\ref{subsec:infraestrutura}: equipamento e ferramentas de software                                                                                                                                                                                                                                                                                          \\ \hline
+% 	Justificativa das estatísticas e das heurísticas
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: incerteza das estimativas. Seção~\ref{sec:avaliacao-generalizacao}: interpretação conforme o desenho do estudo
+% 	                            & Subseção~\ref{subsec:justificativa-estatisticas}: \textit{bootstrap} de grupos, tamanho do teste, validação cruzada, limiares, parada antecipada e limiares de similaridade                                                                                                                                                                                          \\ \hline
+% 	Descrição e justificativa das métricas
+% 	                            & Subseção~\ref{subsec:metricas-avaliacao}: definição das métricas \metrica{M1} a \metrica{M12}. Subseção~\ref{subsec:rq4-metricas}: métricas relatadas nos estudos
+% 	                            & Tabela~\ref{tab:gqm-questoes-metricas} e Subseção~\ref{subsec:descricao-metricas}: acurácia balanceada como medida principal e medidas complementares                                                                                                                                                                                                                \\ \hline
+% 	Resultados além de valores únicos (variação e incerteza)
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: relato da variabilidade. Subseção~\ref{subsec:rq4-metricas}: forma como os estudos relatam os resultados
+% 	                            & Subseção~\ref{subsec:justificativa-estatisticas}: intervalos de 95\% e variação entre dobras e sementes                                                                                                                                                                                                                                                              \\ \hline
+% 	Pressupostos técnicos e ameaças à validade específicos de ciência de dados
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados} e Seção~\ref{sec:avaliacao-generalizacao}: vazamento, avaliação interna e externa. Subseção~\ref{subsec:rq7-generalizacao}: limites das evidências em outras bases
+% 	                            & Subseção~\ref{sec:validade-avaliacao-empirica}: pressupostos técnicos e validade de construto, interna, de conclusão e externa                                                                                                                                                                                                                                       \\ \hline
+% \end{longtable}
+% \endgroup
+% \fonte{Autores.}
 
 \section{Objetivo e questões do estudo}
 \label{sec:objetivo-avaliacao-empirica}
