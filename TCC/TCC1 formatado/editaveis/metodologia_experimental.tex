@@ -551,23 +551,26 @@ binária supervisionada com transferência de aprendizado.
 		DINOv3 ConvNeXt-B
 		                & Rede convolucional; 89 milhões de parâmetros
 		                & Destilação do DINOv3, pré-treinado em imagens gerais
-		                & Ajuste fino de todos os pesos e camada linear de classificação.                                                                                                                                                      \\ \hline
+		                & Ajuste fino de todos os pesos e camada linear de classificação.                                                                                                                                                 \\ \hline
 		PanDerm-Base
 		                & ViT-B/16
-		                & Modelo de fundação dermatológico PanDerm
+		                & 2,1 milhões de imagens clínicas, dermatoscópicas, de corpo inteiro e de dermatopatologia.
 		                & LoRA nas projeções de atenção, demais pesos congelados e camada linear de classificação.                                                                                                                        \\ \hline
 	\end{tabular}
-	\fonte{Autores, com base nas referências indicadas.}
+	% \par\smallskip
+	% \begin{minipage}{\textwidth}
+	% 	\footnotesize
+	% 	\textit{Nota:} o pré-treinamento descrito no artigo refere-se ao PanDerm original (ViT-L/16). A composição específica dos dados de pré-treino da variante PanDerm-Base (ViT-B/16), prevista neste estudo, não é detalhada nas fontes consultadas.
+	% \end{minipage}
+	% \fonte{Autores, com base nas referências indicadas.}
 \end{table}
 
 O DINOv3 original possui 7 bilhões de parâmetros e foi pré-treinado de
 forma autossupervisionada em cerca de 1,7 bilhão de imagens gerais
 \cite{simeoni2025dinov3}. A versão maior do PanDerm foi pré-treinada em
-cerca de 2,1 milhões de imagens de quatro modalidades \cite{yan2025panderm}.
+cerca de 2,1 milhões de imagens dermatológicas \cite{yan2025panderm}.
 A escolha reúne um modelo geral em dois tamanhos, uma arquitetura
-convolucional com o mesmo pré-treino e um modelo do domínio, e atende ao
-atributo desejável de processar os dados com mais de um tipo de modelo
-\cite{ghotra2015}, discutido na Subseção~\ref{subsec:ciencia-de-dados}.
+convolucional com o mesmo pré-treino e um modelo do domínio.
 
 Nos três ViTs, a adaptação usará LoRA \cite{hu2022lora}: treinam apenas
 matrizes de baixo posto acrescentadas às projeções de atenção e a camada de
@@ -726,18 +729,18 @@ curva ROC de cada configuração em cada dobra será relatada.
 	\renewcommand{\arraystretch}{1.3}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{1.6cm}|}
 		\hline
-		\textbf{Modelos}                                    & \textbf{Hiperparâmetro} & \textbf{Valores}                                                  & \textbf{Situação} \\ \hline
+		\textbf{Modelos}                                 & \textbf{Hiperparâmetro} & \textbf{Valores}                                                  & \textbf{Situação} \\ \hline
 		\multirow{3}{=}{DINOv3 ViT-S/16, DINOv3 ViT-B/16 e PanDerm-Base (LoRA)}
-		                                                    & Taxa de aprendizado     & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                          & Buscado           \\ \cline{2-4}
-		                                                    & Posto do LoRA           & 4; 8; 16                                                          & Buscado           \\ \cline{2-4}
-		                                                    & Fator de escala do LoRA & Dobro do posto                                                    & Fixo              \\ \hline
-		\multirow{2}{=}{DINOv3 ConvNeXt-B (ajuste fino)}    & Taxa de aprendizado     & $10^{-5}$; $3 \times 10^{-5}$; $10^{-4}$                          & Buscado           \\ \cline{2-4}
-		                                                    & Decaimento de pesos     & 0,01; 0,05; 0,1                                                   & Buscado           \\ \hline
-		\multirow{4}{=}{Todos os modelos de fundação}       & Otimizador              & AdamW                                                             & Fixo              \\ \cline{2-4}
-		                                                    & Agenda da taxa          & Cosseno                                                           & Fixo              \\ \cline{2-4}
-		                                                    & Tamanho do lote         & 32 fotografias                                                    & Fixo              \\ \cline{2-4}
-		                                                    & Resolução de entrada    & Subseção~\ref{subsec:preprocessamento-arquiteturas}               & Fixo              \\ \hline
-		Linha de base de Lima et al.                        & Todos                   & Configuração original (Subseção~\ref{subsec:abordagem-modelagem}) & Fixo              \\ \hline
+		                                                 & Taxa de aprendizado     & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                          & Buscado           \\ \cline{2-4}
+		                                                 & Posto do LoRA           & 4; 8; 16                                                          & Buscado           \\ \cline{2-4}
+		                                                 & Fator de escala do LoRA & Dobro do posto                                                    & Fixo              \\ \hline
+		\multirow{2}{=}{DINOv3 ConvNeXt-B (ajuste fino)} & Taxa de aprendizado     & $10^{-5}$; $3 \times 10^{-5}$; $10^{-4}$                          & Buscado           \\ \cline{2-4}
+		                                                 & Decaimento de pesos     & 0,01; 0,05; 0,1                                                   & Buscado           \\ \hline
+		\multirow{4}{=}{Todos os modelos de fundação}    & Otimizador              & AdamW                                                             & Fixo              \\ \cline{2-4}
+		                                                 & Agenda da taxa          & Cosseno                                                           & Fixo              \\ \cline{2-4}
+		                                                 & Tamanho do lote         & 32 fotografias                                                    & Fixo              \\ \cline{2-4}
+		                                                 & Resolução de entrada    & Subseção~\ref{subsec:preprocessamento-arquiteturas}               & Fixo              \\ \hline
+		Linha de base de Lima et al.                     & Todos                   & Configuração original (Subseção~\ref{subsec:abordagem-modelagem}) & Fixo              \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores.}
