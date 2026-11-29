@@ -280,11 +280,7 @@ periódicos de saúde e as conferências, onde estão vários dos estudos
 incluídos. Diante desse retorno, a busca na Scopus foi substituída pela
 busca assistida, e seus resultados não alimentaram a triagem. Os filtros da
 Tabela~\ref{tab:protocolo-busca} valeram para a busca na Scopus; o
-\textit{prompt} enviado ao Consensus e ao Claude não continha esses filtros. Versões anteriores deste texto informavam 10.818
-artigos, e o valor foi substituído por 1.342, o associado aos filtros
-registrados; a configuração que originou a contagem anterior não foi
-preservada. [A CONFERIR: confirmar com os autores a origem de cada
-contagem.] O limite inicial de 2020 (critério CE02) se justifica porque as
+\textit{prompt} enviado ao Consensus e ao Claude não continha esses filtros. O limite inicial de 2020 (critério CE02) se justifica porque as
 técnicas de aprendizado profundo usadas hoje em imagens médicas são
 recentes, porque o \textit{Vision Transformer}, termo da \textit{string},
 foi publicado em 2020 \cite{dosovitskiy2020} e porque a revisão busca o
@@ -315,17 +311,20 @@ verificação das referências dos estudos incluídos.
 \subsection{Busca e identificação dos registros}
 
 Das 100 referências do Consensus, 98 tinham DOI. As duas listas somam 130
-referências, mas o arquivo carregado no Evidentia tem 129 registros; a
-diferença de um registro não foi rastreada. [A CONFERIR: origem da
-diferença entre 130 e 129.] A remoção de 11 duplicatas, todas com DOI
-idêntico ao do registro mantido, deixou 118 registros para triagem. Um
-registro adicional foi identificado por outro método: o capítulo de Lima
-et al. (2024) \cite{lima2024skin}, identificado como E26, foi acrescentado
-depois da busca, em substituição à dissertação de Lima (2023), que havia
-sido incluída antes e relata o mesmo experimento (Atlas Dermatológico,
-\textit{Inception V3}, \textit{SMOTE} e validação cruzada de 10 dobras
-repetida 30 vezes). Esse registro não passou pela triagem por título e
-resumo no Evidentia nem recebeu sugestão do Jev Reviewer. A
+referências. Uma delas, a dissertação de Lima (2023), retornada pelo
+Claude, foi excluída antes da carga no Evidentia por não ser publicação em
+periódico ou em anais de conferência, o que explica os 129 registros
+carregados. A remoção de 11 duplicatas, todas com DOI idêntico ao do
+registro mantido, deixou 118 registros para triagem. A dissertação foi
+depois reconsiderada, por descrever um estudo de classificação de
+hanseníase em fotografias com a configuração detalhada, e substituída pelo
+capítulo de Lima et al. (2024) \cite{lima2024skin}, publicado em livro,
+que relata o mesmo experimento (Atlas Dermatológico, \textit{Inception V3},
+\textit{SMOTE} e validação cruzada de 10 dobras repetida 30 vezes) e é a
+versão usada nesta revisão, identificada como E26. Por ter sido
+identificado a partir da dissertação, e não pela busca, esse registro é
+contado como identificado por outro método e não passou pela triagem por
+título e resumo no Evidentia nem recebeu sugestão do Jev Reviewer. A
 Figura~\ref{fig:fluxo-metodologico-ia} mostra as seis etapas da revisão e
 a atuação de cada ferramenta, a Figura~\ref{fig:fluxo-triagem} resume as
 quantidades, e a Tabela~\ref{tab:registros-busca}
@@ -474,6 +473,7 @@ Cadastro do protocolo, do formulário de extração e das decisões do processo.
 \footnotesize Busca assistida por IA com um \textit{prompt} estruturado em inglês.};
 \node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 ref., 98 com DOI)\\
 \textbf{Claude} (30 ref. complementares)\\
+1 excluído antes da carga: dissertação\\ de Lima (2023), pelo tipo de fonte\\
 \textbf{Carregados no Evidentia: 129 registros}};
 % 3. Deduplicação
 \node[stage, below=0.45cm of s2] (s3) {\textbf{3. Deduplicação}\\
@@ -527,9 +527,9 @@ $\bullet$ Respostas às RQ1 a RQ8};
 		wide/.style={box,text width=7.8cm},
 		arrow/.style={-{Stealth[length=2.3mm]},thick}
 		]
-		\node[wide] (identified) {Registros identificados: 129\\(Consensus: 100; Claude: 30; listas somam 130)};
-		\node[wide,below=1.3cm of identified] (screened) {Registros triados por título e resumo: 118};
-		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {11 registros removidos\\(duplicatas, DOI idêntico)} (screened);
+		\node[wide] (identified) {Registros identificados: 130\\(Consensus: 100; Claude: 30)};
+		\node[wide,below=2.1cm of identified] (screened) {Registros triados por título e resumo: 118};
+		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {1 excluído pelo tipo de fonte\\(dissertação de Lima, 2023)\\11 duplicatas removidas\\(DOI idêntico)} (screened);
 
 		\node[box,text width=4.6cm,below=1.2cm of screened,xshift=-4.9cm] (excluded) {Excluídos: 91\\Não aborda hanseníase: 67\\Sem motivo registrado: 24};
 		\node[box,text width=3.6cm,below=1.2cm of screened] (included) {Selecionados na triagem\\26 registros};
@@ -539,7 +539,7 @@ $\bullet$ Respostas às RQ1 a RQ8};
 		\draw[arrow] (screened.south) -- ++(0,-0.45) -| (intermediate.north);
 
 		\node[box,text width=3.8cm,below=1.3cm of included] (fulltext) {Leitura integral\\27 registros};
-		\node[box,text width=4.3cm,left=0.7cm of fulltext] (other) {Outros métodos: 1\\(E26, acrescentado após a busca)};
+		\node[box,text width=4.3cm,left=0.7cm of fulltext] (other) {Outros métodos: 1\\(E26, capítulo de Lima et al., 2024, em substituição à dissertação)};
 		\node[box,text width=4.2cm,right=0.7cm of fulltext] (not_extracted) {Excluído em texto completo: 1\\(registro 38)};
 		\node[box,text width=3.8cm,below=1.0cm of fulltext] (final) {Estudos incluídos\\26};
 		\draw[arrow] (included.south) -- (fulltext.north);
