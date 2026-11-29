@@ -528,8 +528,8 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		\node[grupoB] (a5) at (14.00,0) {Síntese e revisão\\das evidências};
 		\node[grupoB] (a6) at (14.00,-2.5) {Planejamento\\do estudo};
 		\node[grupoC] (a7) at (10.95,-2.5) {Redação da\\monografia};
-		\node[grupoC, draw=ganttMedio, densely dashed, very thick] (a8) at (7.90,-2.5) {Revisão e\\correções finais};
-		\node[grupoC, draw=ganttMedio, densely dashed, very thick] (a9) at (4.85,-2.5) {Apresentação\\à banca};
+		\node[grupoC] (a8) at (7.90,-2.5) {Revisão e\\correções finais};
+		\node[grupoC] (a9) at (4.85,-2.5) {Apresentação\\à banca};
 		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (2.4,-2.5) {};
 		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
 
@@ -617,33 +617,30 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 		{Síntese e revisão das evidências}/{outubro e novembro}/2026-10-26/2026-11-06/ganttAzul,
 		{Planejamento do estudo}/{novembro}/2026-11-06/2026-11-13/ganttAzul,
 		{Redação da monografia}/{novembro e dezembro}/2026-11-16/2026-12-04/ganttEscuro,
-		{Revisão e correções finais}/{dezembro, prevista}/2026-12-07/2026-12-14/ganttEscuro,
-		{Apresentação à banca}/{dezembro, prevista}/2026-12-15/2026-12-18/ganttEscuro%
+		{Revisão e correções finais}/{dezembro}/2026-12-07/2026-12-14/ganttEscuro,
+		{Apresentação à banca}/{dezembro}/2026-12-15/2026-12-18/ganttEscuro%
 		}{
 		\diaCronograma{\inicio}{\esquerda}
 		\diaCronograma{\fim+1}{\direita}
 		\node[rotulo,xshift=-0.38\linewidth] at (0,-\linha)
 		{\textbf{\nome}\\[-1pt]{\scriptsize\textcolor{black!65}{\periodo}}};
-		\ifnum\linha>7\relax
-			\draw[\cor, dashed, line width=0.4pt, fill=\cor!35] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
-		\else
-			\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
-		\fi
+		\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
+
 		}
 	\end{tikzpicture}
 	\endgroup
-	\fonte{Autores. As barras tracejadas indicam atividades previstas.}
+	\fonte{Autores.}
 \end{figure}
 
 A Tabela~\ref{tab:atividades-primeira-etapa}
-descreve as atividades realizadas e previstas na primeira etapa.
+descreve as atividades realizadas na primeira etapa.
 
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
-	\caption{Atividades realizadas e previstas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
+	\caption{Atividades realizadas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
 	\hline
 	\textbf{Atividade}               & \textbf{Descrição}                                                            \\
 	\hline
@@ -685,10 +682,10 @@ descreve as atividades realizadas e previstas na primeira etapa.
 	Seção~\ref{sec:organizacao}.                                                                                     \\
 	\hline
 	Revisão e correções finais       & Revisão do texto e ajustes pedidos pelos
-	orientadores (prevista).                                                                                         \\
+	orientadores.                                                                                         \\
 	\hline
 	Apresentação à banca             & Apresentação da primeira etapa da monografia à banca
-	avaliadora (prevista).                                                                                           \\
+	avaliadora.                                                                                           \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
