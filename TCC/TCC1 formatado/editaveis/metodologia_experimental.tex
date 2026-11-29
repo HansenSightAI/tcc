@@ -261,7 +261,7 @@ decisões de uso.
 	\endfoot
 	\endlastfoot
 	31 CSD, versão 1 \cite{kelixo31CSD2025}                                                                                                       & Sim: 3 categorias de hanseníase e 28 de outras condições dermatológicas                                & Público (Kaggle, CC BY-SA 4.0)                              & Selecionado para a base principal                                  \\ \hline
-	Our Normal Skin, versão 2 \cite{ourNormalSkin2023}                                                                                            & Só pele normal, conforme anotação da fonte                                                             & Público (Kaggle); licença informada como desconhecida       & Selecionado para a classe negativa da base principal               \\ \hline
+	Our Normal Skin, versão 2 \cite{ourNormalSkin2023}                                                                                            & Só pele normal, conforme anotação da fonte                                                             & Público (Kaggle);                                           & Selecionado para a classe negativa da base principal               \\ \hline
 	Derm1M, subconjunto de hanseníase \cite{yan2025derm1m}                                                                                        & Só hanseníase: 371 imagens com diagnóstico confirmado pela legenda, das quais 343 fotografias clínicas & Aberto (Hugging Face, CC BY-NC 4.0)                         & Selecionado, apenas para o treino                                  \\ \hline
 	AI4Leprosy \cite{barbieri2022}                                                                                                                & Sim: pessoas com suspeita de hanseníase e outras dermatoses                                            & Mediante registro e validação, não concedidos até o momento & Não utilizada; candidata a teste externo                           \\ \hline
 	CO2Wounds-V2 \cite{co2woundsDados2024}                                                                                                        & Não: só feridas crônicas de pessoas com hanseníase                                                     & Aberto (Mendeley Data)                                      & Descartada: sem classe negativa                                    \\ \hline
@@ -661,8 +661,8 @@ Algoritmo~\ref{alg:procedimento-experimental} resume essa sequência.
 		\Require \var{base\_principal}: 31 CSD e Our Normal Skin preparados, com grupos de fotos relacionadas
 		\Statex \hspace{\algorithmicindent}\var{derm1m}: fotografias elegíveis do Derm1M (somente hanseníase)
 		\Statex \hspace{\algorithmicindent}\var{modelos}: DINOv3 ViT-S, DINOv3 ViT-B, DINOv3 ConvNeXt-B e PanDerm-Base
-		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou todos) e taxa de aprendizado
-		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }(0,00001, 0,00003 ou 0,0001), em 9 combinações
+		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou últimos 6) e taxa de aprendizado
+		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }($10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$  ), em 9 combinações
 		\Statex \hspace{\algorithmicindent}\var{sementes}: três sementes fixas
 		\Ensure métricas e intervalos de 95\% de cada abordagem no teste reservado
 		\Statex \textit{Partições (Subseção~\ref{subsec:particoes})}
