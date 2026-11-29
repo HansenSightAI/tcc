@@ -210,7 +210,7 @@
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle"><tspan x="1543" y="190">limiar</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle"><tspan x="1609" y="190">teste</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1298" y="232">base principal:</tspan><tspan x="1298" y="252">31 CSD + Our Normal Skin</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#b4532a" text-anchor="start"><tspan x="1298" y="288">Derm1M só no treino de cada dobra</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#b4532a" text-anchor="start"><tspan x="1298" y="288">Derm1M só no treino</tspan><tspan x="1298" y="304">(dobras e retreino final)</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="start"><tspan x="1298" y="322">listas de grupos por partição e por</tspan><tspan x="1298" y="341">dobra, versionadas com o código</tspan></text>
 </g>
 <g id="fonte-pesos">
@@ -261,7 +261,7 @@
 <rect x="940" y="560" width="220" height="260" rx="18" fill="#e8f5ee" stroke="#1a904d" stroke-width="3"/>
 <circle cx="944" cy="564" r="17" fill="#0e6b38" stroke="#ffffff" stroke-width="2.5"/>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="944" y="571">4</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#14532d" text-anchor="middle"><tspan x="1050.0" y="596">Calibração</tspan><tspan x="1050.0" y="621">de limiares</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#14532d" text-anchor="middle"><tspan x="1050.0" y="596">Seleção</tspan><tspan x="1050.0" y="621">de limiares</tspan></text>
 <g id="icone-limiar" transform="translate(960 640) scale(1.0000)" fill="none" stroke="#1a904d" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round">
 <path d="M7 34a17 17 0 0 1 34 0"/>
 <path d="M24 34l9-12"/>
@@ -314,6 +314,7 @@
 <g id="pacote-de-replicacao">
 <rect x="1490" y="815" width="170" height="52" rx="8" fill="#eef3fa" stroke="#0b3f7b" stroke-width="3"/>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#0b3f7b" text-anchor="middle"><tspan x="1575" y="836">Pacote de replicação</tspan><tspan x="1575" y="854">repositório público</tspan></text>
+</g>
 </g>
 <g id="plataforma-versionamento">
 <rect x="40" y="945" width="260" height="130" rx="10" fill="#ffffff" stroke="#7f93a8" stroke-width="2"/>
