@@ -24,6 +24,43 @@ proporções do capítulo se referem aos estudos recuperados pela busca
 assistida e incluídos, e não estimam a literatura sobre o tema
 (Seção~\ref{sec:limitacoes-revisao}).
 
+A Figura~\ref{fig:percurso-metodologico} apresenta o percurso da revisão
+estruturada realizada neste trabalho, da formulação do problema de pesquisa
+à síntese das evidências.
+
+\begin{figure}[H]
+	\centering
+	\caption{Fluxo de atividades da revisão estruturada da literatura}
+	\label{fig:percurso-metodologico}
+	\small
+	\begin{tikzpicture}[
+		node distance=0.7cm and 0.6cm,
+		etapa/.style={draw=black, thick, rounded corners=4pt, fill=white,
+				text width=2.3cm, minimum height=1.25cm, align=center, font=\footnotesize, inner sep=3pt},
+		inicio/.style={circle, fill=black, minimum size=0.45cm, inner sep=0pt},
+		seta/.style={-{Stealth[length=2.2mm]}, thick}
+		]
+		\node[inicio] (ini) {};
+		\node[etapa, right=0.55cm of ini] (a1) {Problema e questão de pesquisa (GQM)};
+		\node[etapa, right=of a1] (a2) {Protocolo da revisão};
+		\node[etapa, right=of a2] (a3) {Busca};
+		\node[etapa, right=of a3] (a4) {Triagem};
+		\node[etapa, below=of a4] (b5) {Leitura integral};
+		\node[etapa, left=of b5] (b6) {Extração};
+		\node[etapa, left=of b6] (b7) {Síntese};
+		\node[circle, draw=black, thick, minimum size=0.6cm, inner sep=0pt, left=0.55cm of b7] (fim) {};
+		\fill (fim.center) circle (0.2cm);
+		\draw[seta] (ini) -- (a1);
+		\draw[seta] (a1) -- (a2);
+		\draw[seta] (a2) -- (a3);
+		\draw[seta] (a3) -- (a4);
+		\draw[seta] (a4) -- (b5);
+		\draw[seta] (b5) -- (b6);
+		\draw[seta] (b6) -- (b7);
+		\draw[seta] (b7) -- (fim);
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
 
 \section{Planejamento e protocolo}
 \label{sec:planejamento-protocolo}
