@@ -1,7 +1,110 @@
 % Frequências conferidas em analises/issue-29-matriz-modelos.md.
-\chapter{Frequência dos modelos e componentes identificados}
+\chapter{Tabelas por estudo das RQ1 a RQ6}
 \label{apend:inventario-modelos}
-A tabela reúne modelos e componentes empregados nos 17 estudos com avaliação direta, incluindo comparadores testados, classificadores, segmentadores e extratores de atributos. Cada estudo contribui uma vez por item e pode aparecer em várias linhas. As versões não especificadas aparecem em linhas próprias. A matriz de conferência dos autores registra a função e a fonte de cada item.
+
+Este apêndice reúne as tabelas por estudo que sustentam as subseções
+de resultados do Capítulo~\ref{cap:revisao-literatura}: os grupos de técnicas de visão
+computacional (RQ1), os procedimentos de avaliação (RQ3), as métricas e os
+resultados (RQ4), as tarefas e etapas dos sistemas e a frequência dos modelos
+e componentes (RQ6). Os identificadores remetem à
+Tabela~\ref{tab:estudos-incluidos}.
+
+\section{Técnicas de visão computacional por estudo}
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{6.9cm}|c|>{\raggedright\arraybackslash}p{3.6cm}|}
+\caption[Técnicas de visão computacional por estudo]{Grupos de técnicas de visão computacional e estudos com uso direto}\label{tab:tecnicas-visao-estudos}\\ \hline
+\textbf{Grupo de técnicas} & \textbf{Variantes e finalidade} & \textbf{n/16} & \textbf{Artigos}\\ \hline
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:tecnicas-visao-estudos} (continuação)}}\\ \hline
+\textbf{Grupo de técnicas} & \textbf{Variantes e finalidade} & \textbf{n/16} & \textbf{Artigos}\\ \hline
+\endhead
+
+\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}\\ 
+\endfoot
+
+\endlastfoot
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Preparação das imagens}}\\*
+\hline
+Recorte e centralização & Recorte da ROI, centralização da lesão e ajuste de proporção. E04 usa recorte para desidentificação. & 4/16 & \estudo{E04,E15,E21,E25} \\ \hline
+Redimensionamento & Padronização da resolução de entrada, incluindo preenchimento de bordas em E23. & 8/16 & \estudo{E05,E06,E15,E18,E19,E23,E24,E25} \\ \hline
+Normalização de intensidades & Reescala de pixels, escore-z ou padronização RGB pelos parâmetros do ImageNet, conforme o estudo. & 6/16 & \estudo{E05,E06,E15,E18,E23,E24} \\ \hline
+Conversão para cinza & Conversão RGB para representação em níveis de cinza. & 4/16 & \estudo{E06,E07,E18,E25} \\ \hline
+Realce de contraste e iluminação & Equalização de histograma e ajuste adaptativo de contraste em E06/E18, expansão de gama em E07 e CLAHE em E22. & 4/16 & \estudo{E06,E07,E18,E22} \\ \hline
+Redução de ruído & Filtro mediano bidimensional em E18 e filtro bilateral adaptativo em E22. & 2/16 & \estudo{E18,E22} \\ \hline
+Remoção de pelos & Máscara por limiarização e operações morfológicas descritas no pré-processamento. & 1/16 & \estudo{E23} \\ \hline
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Aumento e balanceamento}}\\*
+\hline
+Transformações geométricas & Rotação, espelhamento, translação, escala, zoom ou recorte aleatório. E06 relata variações de orientação e campo de visão. & 6/16 & \estudo{E06,E14,E19,E23,E24,E25} \\ \hline
+Transformações fotométricas & Variações de brilho, saturação, cor, contraste ou exposição. & 2/16 & \estudo{E19,E23} \\ \hline
+Desfoque e ruído artificial & Desfoque em E14 e adição de ruído gaussiano em E23. & 2/16 & \estudo{E14,E23} \\ \hline
+Aumento sem operações especificadas & E05 menciona aumento de dados. E22 relata Albumentations sem discriminar as transformações. & 2/16 & \estudo{E05,E22} \\ \hline
+SMOTE & Geração de amostras sintéticas no espaço de atributos da Inception V3, no conjunto de treino e validação. & 1/16 & \estudo{E26} \\ \hline
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Segmentação e detecção}}\\*
+\hline
+Limiarização e morfologia de lesões & Otsu, dilatação e erosão para delimitar a ROI antes da classificação. & 1/16 & \estudo{E07} \\ \hline
+Agrupamento Fuzzy C-Means & FCM com centros otimizados pelo algoritmo do vaga-lume (Firefly), para delimitar a ROI. & 1/16 & \estudo{E18} \\ \hline
+Segmentação por redes profundas & U-Net em E06, U-Net/FPN/DeepLabV3 e V3+ em E21, U-Net modificada com atenção a bordas em E22. & 3/16 & \estudo{E06,E21,E22} \\ \hline
+Detecção por caixas & YOLOv8n e comparadores YOLOv9t, YOLOv10n, ViT, Faster R-CNN e RetinaNet. & 1/16 & \estudo{E23} \\ \hline
+Supressão de caixas redundantes & Supressão não máxima (NMS) durante a inferência do detector. & 1/16 & \estudo{E23} \\ \hline
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Extração e combinação de atributos}}\\*
+\hline
+Descritores de textura & GLCM em E06/E18, estatísticas de textura em E07, LBP/HOG em E22 e LBP/WLD e variantes em E25. & 5/16 & \estudo{E06,E07,E18,E22,E25} \\ \hline
+Bordas, forma e dimensão fractal & Canny, Sobel, Gabor e Roberts no fluxo de extração, contornos, zonas homogêneas e dimensão fractal. & 1/16 & \estudo{E07} \\ \hline
+Atributos aprendidos por redes profundas & Representações aprendidas por CNNs ou Transformers em classificação, detecção e segmentação, incluindo codificadores e extratores. & 15/16 & \estudo{E04,E05,E06,E13,E14,E15,E17,E18,E19,E21,E22,E23,E24,E25,E26} \\ \hline
+Fusão de atributos manuais e profundos & Concatenação de GLCM e CNN em E06/E18, fusão de LBP/HOG e CNN ponderada por atenção no HSTFC de E22. & 3/16 & \estudo{E06,E18,E22} \\ \hline
+Fusão de imagens com dados clínicos & Combinações testadas com probabilidades do ramo visual, características clínicas e dados do paciente. & 1/16 & \estudo{E13} \\ \hline
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Classificação e aprendizado}}\\*
+\hline
+Classificação por CNN & Redes convolucionais com saída de classe, incluindo comparadores e a rede siamesa. E04 avalia uma rede existente. & 9/16 & \estudo{E04,E05,E13,E14,E15,E17,E19,E24,E25} \\ \hline
+Classificadores tradicionais & SVM/Multi-SVM, BHO-SVM, Random Forest, k-NN/1-NN, árvore, Naive Bayes, ANN convencional, regressão logística ou XGBoost. & 8/16 & \estudo{E06,E07,E13,E17,E18,E22,E25,E26} \\ \hline
+Transferência de aprendizado & Ajuste de redes pré-treinadas, congelamento de camadas ou reutilização de representações como extratoras. & 7/16 & \estudo{E05,E13,E17,E19,E21,E24,E26} \\ \hline
+Classificação em cascata & Triagem inicial seguida de classificação entre 12 DTNs cutâneas. E15 documenta o uso dos dois estágios. & 1/16 & \estudo{E15} \\ \hline
+Similaridade com poucos exemplos & Rede siamesa, pares de imagens, distância L2 e perda contrastiva em tarefas n-way k-shot. & 1/16 & \estudo{E17} \\ \hline
+\multicolumn{4}{|l|}{\rule[-0.8ex]{0pt}{3.0ex}\textbf{Explicabilidade visual}}\\*
+\hline
+Visualização de ativações & Visualização das ativações das camadas convolucionais da LeprosyNet e dos comparadores. & 1/16 & \estudo{E14} \\ \hline
+Sensibilidade à oclusão & Mapas do efeito de ocultar regiões da imagem sobre a predição. & 1/16 & \estudo{E14} \\ \hline
+Grad-CAM & Mapas de ativação de classe ponderados por gradientes. & 1/16 & \estudo{E14} \\ \hline
+Saliência por gradientes da entrada & Gradientes de classificação e localização em relação aos pixels da entrada do YOLOv8n. & 1/16 & \estudo{E23} \\ \hline
+\end{longtable}
+\fonte{Autores.}
+\endgroup
+
+\section{Tarefas e etapas dos sistemas por estudo}
+
+\begingroup
+\begin{longtable}{|>{\small\raggedright\arraybackslash}p{7.4cm}|>{\small\raggedright\arraybackslash}p{6.3cm}|}
+	\caption{Tarefas e etapas dos sistemas por estudo}\label{tab:tarefas-ia} \\
+	\hline
+	\textbf{Tarefa ou etapa}                                                 & \textbf{Estudos}                                         \\ \hline
+	\endfirsthead
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:tarefas-ia} (continuação)}} \\
+	\hline
+	\textbf{Tarefa ou etapa}                                                 & \textbf{Estudos}                                         \\ \hline
+	\endhead
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	Classificação de doenças em imagens cutâneas                             & \estudo{E04,E05,E06,E07,E13,E14,E15,E17,E18,E19,E24,E25,E26} \\ \hline
+		Classificação em microfotografias histopatológicas                       & \estudo{E08}                                             \\ \hline
+		Detecção por caixas delimitadoras e classificação das lesões localizadas & \estudo{E23}                                             \\ \hline
+		Segmentação binária de ferida e fundo                                    & \estudo{E21,E22}                                         \\ \hline
+		Delimitação da região de interesse como etapa da classificação           & \estudo{E06,E07,E18}                                     \\ \hline
+		Classificação após a segmentação como etapa do sistema                   & \estudo{E22}                                             \\ \hline
+		Classificação de gravidade para eczema e sarampo                         & \estudo{E24}                                             \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+\section{Frequência dos modelos e componentes}
+
+A tabela reúne modelos e componentes empregados nos 16 estudos com avaliação direta, incluindo comparadores testados, classificadores, segmentadores e extratores de atributos. Cada estudo contribui uma vez por item e pode aparecer em várias linhas. As versões não especificadas aparecem em linhas próprias. A matriz de conferência dos autores registra a função e a fonte de cada item.
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
@@ -17,9 +120,9 @@ A tabela reúne modelos e componentes empregados nos 17 estudos com avaliação 
 \endfoot
 
 \endlastfoot
-Random Forest & 5 & \estudo{E06,E08,E13,E18,E26} \\ \hline
-SVM / Multi-SVM & 4 & \estudo{E06,E07,E08,E25} \\ \hline
-ANN (não especificada) & 3 & \estudo{E06,E07,E08} \\ \hline
+Random Forest & 4 & \estudo{E06,E13,E18,E26} \\ \hline
+SVM / Multi-SVM & 3 & \estudo{E06,E07,E25} \\ \hline
+ANN (não especificada) & 2 & \estudo{E06,E07} \\ \hline
 Inception V3 & 3 & \estudo{E17,E24,E26} \\ \hline
 ResNet-101 & 3 & \estudo{E06,E21,E25} \\ \hline
 U-Net (inclui adaptação) & 3 & \estudo{E06,E21,E22} \\ \hline
@@ -27,9 +130,9 @@ VGG-16 & 3 & \estudo{E05,E19,E24} \\ \hline
 AlexNet & 2 & \estudo{E14,E18} \\ \hline
 DenseNet-121 & 2 & \estudo{E15,E25} \\ \hline
 k-NN & 2 & \estudo{E06,E07} \\ \hline
-Regressão logística (inclui elastic-net) & 2 & \estudo{E08,E13} \\ \hline
+Regressão logística (inclui elastic-net) & 1 & \estudo{E13} \\ \hline
 ResNet-50 & 2 & \estudo{E05,E13} \\ \hline
-Árvore de decisão & 2 & \estudo{E06,E08} \\ \hline
+Árvore de decisão & 1 & \estudo{E06} \\ \hline
 XGBoost & 2 & \estudo{E13,E22} \\ \hline
 CNN do aplicativo da OMS (segundo estágio) & 1 & \estudo{E04} \\ \hline
 CNN extratora do HSTFC (arquitetura não especificada) & 1 & \estudo{E22} \\ \hline
@@ -64,3 +167,92 @@ YOLOv9t & 1 & \estudo{E23} \\ \hline
 \end{longtable}
 \fonte{Autores.}
 \endgroup
+
+\section{Procedimentos de avaliação por estudo}
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{7.4cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
+	\caption{Procedimento de avaliação e separação por paciente nos 16 estudos que desenvolvem e avaliam um modelo}
+	\label{tab:procedimentos-avaliacao}                                                                                                                                                                                                                                                                                                                                             \\ \hline
+	\textbf{Estudo} & \textbf{Unidade da divisão} & \textbf{Procedimento}                                                                                                                                                                            & \textbf{Separação por paciente}                                                                                              \\ \hline
+	\endfirsthead
+	\caption[]{Procedimento de avaliação e separação por paciente (continuação)}                                                                                                                                                                                                                                                                                                    \\ \hline
+	\textbf{Estudo} & \textbf{Unidade da divisão} & \textbf{Procedimento}                                                                                                                                                                            & \textbf{Separação por paciente}                                                                                              \\ \hline
+	\endhead
+
+	\endlastfoot
+	\estudo{E05}    & Paciente                    & \textit{Hold-out} aleatório treino/teste, com $k$ de 30 a 70\%; sem $k$-fold; sem teste externo descrito                                                                                         & Adotada (sem sobreposição de pacientes)                                                                                      \\ \hline
+	\estudo{E13}    & Paciente (teste)            & \textit{Hold-out} de 182/40 pacientes e 5-\textit{fold} nos 182; o modelo de interpretação usa 10-\textit{fold} repetido no conjunto completo (222), incluindo os 40 de teste; sem teste externo & Adotada no \textit{hold-out} de teste (40 pacientes); unidade das dobras do 5-\textit{fold} não detalhada no texto principal \\ \hline
+	\estudo{E06}    & Não informada               & 70\% treino e 30\% \textit{out-of-bag}, com validação cruzada sem $k$ declarado; ordem entre ampliação e partição não informada                                                                  & Não informada                                                                                                                \\ \hline
+	\estudo{E18}    & Não informada               & 80\% treino e 20\% validação cruzada interna (sem $k$ declarado); provável sobreposição da base de 220/450 imagens com \estudo{E06}                                                              & Não informada                                                                                                                \\ \hline
+	\estudo{E07}    & Não informada               & Divisão não descrita                                                                                                                                                                             & Não informada                                                                                                                \\ \hline
+	\estudo{E08}    & Microfotografia             & \textit{Hold-out} 80/20; sem $k$-fold; sem teste externo                                                                                                                                         & Não informada                                                                                                                \\ \hline
+	\estudo{E19}    & Imagem                      & Treino, validação e teste declarados como 1476/62/62 (soma 1.600, divergente do total informado de 1.476); sem teste externo                                                                     & Não informada                                                                                                                \\ \hline
+	\estudo{E14}    & Imagem (sorteio aleatório)  & \textit{Hold-out} 80:20; sem $k$-fold; ordem entre ampliação e divisão não especificada                                                                                                          & Não informada                                                                                                                \\ \hline
+	\estudo{E15}    & Imagem (inferida)           & \textit{Hold-out} estratificado 75/15/10; remoção de duplicatas por similaridade visual antes da divisão; sem teste externo                                                                      & Não informada                                                                                                                \\ \hline
+	\estudo{E17}    & Classe                      & Classes disjuntas (9 de treino e 7 de teste) e 320 tarefas episódicas; sem $k$-fold; sem teste externo                                                                                           & Não informada (divisão por classe)                                                                                           \\ \hline
+	\estudo{E25}    & Imagem (inferida)           & \textit{Hold-out} 4:1; partição utilizada no \textit{grid search} de $C$ e $\gamma$ não detalhada                                                                                                & Não informada                                                                                                                \\ \hline
+	\estudo{E21}    & Não informada               & \textit{Hold-out} 485/122/157 (teste sem rótulos no repositório público); partição avaliada na Tabela 1 não explicitada                                                                          & Não informada                                                                                                                \\ \hline
+	\estudo{E22}    & Não informada               & Mesmo \textit{hold-out} 485/122/157; sem $k$-fold; métricas de teste reportadas embora o subconjunto de teste seja citado como não anotado                                                       & Não informada                                                                                                                \\ \hline
+	\estudo{E23}    & Imagem aumentada            & \textit{Hold-out} 85/10/5 sobre o conjunto já ampliado; teste também em outra base                                                                                                               & Não informada                                                                                                                \\ \hline
+	\estudo{E24}    & Imagem                      & \textit{Hold-out} 80/20 (1.220/304 imagens); aplicação de aumento de dados no teste não informada                                                                                                & Não informada                                                                                                                \\ \hline
+	\estudo{E26}    & Não informada               & \textit{Hold-out} 80/20 (20\% para o teste final); SMOTE aplicado ao conjunto de treino e validação (80\%) antes da validação cruzada de 10 dobras repetida 30 vezes, o que pode inflar o desempenho da validação cruzada; teste de 20\% reservado; sem teste externo & Não informada \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+\section{Métricas e resultados por estudo}
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{3.8cm}|}
+	\caption{Métricas e resultados reportados nos estudos de classificação (valores literais dos artigos; não comparáveis entre linhas)}
+	\label{tab:resultados-classificacao}                                                                                                                                                                                                                                                                       \\ \hline
+	\textbf{Estudo} & \textbf{Métricas utilizadas} & \textbf{Resultado reportado} & \textbf{Escopo e valores ausentes} \\ \hline
+	\endfirsthead
+	\caption[]{Métricas e resultados reportados nos estudos de classificação (continuação)} \\ \hline
+	\textbf{Estudo} & \textbf{Métricas utilizadas} & \textbf{Resultado reportado} & \textbf{Escopo e valores ausentes} \\ \hline
+	\endhead
+
+	\endlastfoot
+	\estudo{E05} & Acurácia Top-1 e MCC & Tarefa 1: Top-1 de 76,61 a 84,63\% (Tabela 2, $k$ de 30 a 70\%). Tarefa 2: acurácia global de 77\% (2a) e 80\% (2b); acerto da classe hanseníase de 12,0\% e 13,0\% (Fig. 1) & Global e hanseníase (19 casos no teste da Tarefa 2); sem sensibilidade, especificidade, $F_1$ nem Grad-CAM \\ \hline
+	\estudo{E13} & Acurácia, AUC, sensibilidade e especificidade & Só imagem (ResNet-50, \textit{close-up}, validação cruzada): acurácia 0,6660 e AUC 0,7456. Teste em 40 pacientes, \textit{elastic-net} com saídas do Modelo 2 e informações do paciente (sem saídas de imagem): acurácia 90\%, AUC 96,46\%, sensibilidade 89 e especificidade 91; floresta aleatória só com informações do paciente: AUC 98,74\% & Binário, nível de paciente; erros-padrão no teste: $\pm 0,047$ (acurácia), $\pm 0,074$ (sensibilidade) e $\pm 0,061$ (especificidade) \\ \hline
+	\estudo{E06} & Acurácia, precisão, \textit{recall} e $F_1$ & RF com atributo híbrido: acurácia 97,24\% (resumo: 97,20\% e 97,80\%), precisão 99,69, \textit{recall} 95,82 e $F_1$ 0,98. O valor 95,45\% é o da árvore de decisão com o atributo híbrido & Binário; número de imagens normais não informado \\ \hline
+	\estudo{E18} & Acurácia, precisão, \textit{recall} e $F_1$ (sensibilidade e especificidade só na introdução) & Híbrido GLCM+AlexNet: acurácia 96,6\%, precisão 99,7, \textit{recall} 95,8 e $F_1$ 0,9771. Possível sobreposição de base com \estudo{E06} & Binário; número de imagens normais não informado \\ \hline
+	\estudo{E07} & Acurácia, especificidade, $F_1$, \textit{recall}, ``precisão/sensibilidade'' e tempo & BHO-SVM: acurácia 96, especificidade 94, $F_1$ 89, \textit{recall} 90 e precisão/sensibilidade 92 (Tabela 2) & Global, 3 doenças; nenhum valor isolado para hanseníase; pacientes não informados \\ \hline
+	\estudo{E08} & Acurácia, sensibilidade, especificidade, matriz de confusão e ROC & ANN: acurácia 70\%, sensibilidade 74\%, especificidade 65\%; DT 67/59/78; LR 65/55/78; SVM 61/47/80 (Tabela 3); AUC da ANN 0,71. RF: o texto traz 63/63/71 e a Tabela 3, 0,66/0,63/0,71 & Binário (histopatologia); inconsistência interna do artigo no RF \\ \hline
+	\estudo{E19} & Precisão, \textit{recall} e $F_1$; acurácia de treino e de validação & EfficientNet B0: precisão 0,9138, \textit{recall} 0,9298 e $F_1$ 0,9217 (Tabela I); acurácia de treino 0,95 e de validação 0,90. O resumo chama 0,9138 de ``acurácia'' & Binário; sem acurácia de teste \\ \hline
+	\estudo{E14} & Matriz de confusão, precisão, \textit{recall}, $F_1$, acurácia e ROC/AUC & LeprosyNet: acurácia 0,98, precisão 0,975, \textit{recall} 0,98 e $F_1$ 0,975. Classe hanseníase (Fig. 8): precisão 0,99, \textit{recall} 0,97 e $F_1$ 0,98 & Global e hanseníase; AUC sem valor numérico; imagens e pacientes não informados \\ \hline
+	\estudo{E15} & Sensibilidade, especificidade, acurácia, precisão, $F_1$ e \textit{top-k} & Global, top-1/top-5: sensibilidade 80,4/99,8, especificidade 98,7/62,4, acurácia 97,7/66,6. Hanseníase ($n=41$), top-1/top-5: sensibilidade 87,8/97,6, especificidade 95,7/35,6, precisão 61,10/10,34 & Média macro entre 12 DTNs; hanseníase com $n=41$ (Tabela 2) \\ \hline
+	\estudo{E17} & Acurácia episódica; sensibilidade e especificidade (um contra todos) & 2-\textit{way} 1-\textit{shot}: acurácia 73,13\% (resumo: 73,12\%; texto: 73,0\%); sensibilidade/especificidade 72,39/73,66 (2-\textit{way}) e 69,33/77,65 (3-\textit{way}) & Hanseníase $\times$ demais; proporção treino/teste não informada \\ \hline
+	\estudo{E25} & Apenas acurácia & Acurácia 91,3793\% (cogriWeberLBP e Multi-SVM); melhor CNN: 89 (ResNet101) & Global, 4 classes; sem sensibilidade e especificidade \\ \hline
+	\estudo{E24} & Acurácia, precisão, \textit{recall}, $F_1$ e perda; tamanho do modelo (cerca de 14 MB) & SkinLesion Net: acurácia de teste 94,32\% (4 classes). Os 91\% são da SeverityNet, que não inclui hanseníase & Global; sem especificidade; latência e uso de memória não medidos \\ \hline
+	\estudo{E26} & Acurácia, especificidade, sensibilidade, AUC e kappa (média e desvio padrão em 30 repetições de 10 dobras); tempos; matriz de confusão & Inception v3 e Random Forest, sete classes (quatro tipos de hanseníase e três de câncer de pele), validação cruzada: com 100 árvores, acurácia 0,9533, sensibilidade 0,9818, especificidade 0,9936, AUC 0,9991 e kappa 0,9455; com 500 árvores, acurácia 0,9668 & Global; teste final apresentado só em matriz de confusão \\ \hline
+	\estudo{E04} (validação externa) & Sensibilidade Top-1 a Top-5 & Sensibilidade Top-5 84,9\% (359/423); 87,2\% nas lesões clássicas e 69,6\% nas reacionais ou atípicas. Top-1: 46,9\% (clássicas) e 30,4\% (reacionais ou atípicas), por subconjunto; sem Top-1 global & Só hanseníase; especificidade, VPP, VPN e acurácia não calculáveis (só casos confirmados) \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+\begingroup
+\begin{longtable}{|>{\small\raggedright\arraybackslash}p{1.4cm}|>{\small\raggedright\arraybackslash}p{2.3cm}|>{\small\raggedright\arraybackslash}p{6.4cm}|>{\small\raggedright\arraybackslash}p{4.0cm}|}
+	\caption{Resultados reportados nos estudos de detecção e de segmentação (valores literais dos artigos)}\label{tab:resultados-deteccao-segmentacao} \\
+	\hline
+	\textbf{Estudo} & \textbf{Tarefa}                             & \textbf{Resultado reportado}                                                                     & \textbf{Observação}                                                                                                       \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:resultados-deteccao-segmentacao} (continuação)}} \\
+	\hline
+	\textbf{Estudo} & \textbf{Tarefa}                             & \textbf{Resultado reportado}                                                                     & \textbf{Observação}                                                                                                       \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	\estudo{E23}    & Detecção (YOLOv8n), 6 classes               & Teste: P 90,4, R 85,6, $F_1$ 87,9 e mAP@50 91,2. Em outra base: P 74,1, R 78,2, $F_1$ 76,0 e mAP@50 82,4 & Também mAP@50-95; sem acurácia, AUC, ECE nem Brier. O texto cita mAP@0,5 = 0,858 e a tabela, 91,2\%; as classes da segunda base não são listadas \\ \hline
+		\estudo{E21}    & Segmentação binária (ferida $\times$ fundo) & Melhor mIoU 70,13 (U-Net/SegFormer; $F_1$ 79,26). DeepLabV3+/ResNet-101: mIoU 66,88 e $F_1$ 76,55      & Também acurácia de pixel, precisão e \textit{recall}; partição avaliada não discriminada (teste público não anotado)                                              \\ \hline
+		\estudo{E22}    & Segmentação binária                         & Teste: IoU 86,50 e $F_1$ 92,50. Validação: IoU 87,09 e $F_1$ 93,10                                     & Também precisão, \textit{recall} e acurácia; métricas de teste reportadas apesar de o teste ser citado como não anotado                                 \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}

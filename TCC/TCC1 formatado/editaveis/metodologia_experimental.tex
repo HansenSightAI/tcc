@@ -6,11 +6,18 @@
 \raggedbottom
 
 Este capítulo planeja um estudo observacional que utiliza ciência de
-dados para avaliar dois classificadores binários de fotografias clínicas
-de pele, implementados com ResNet-50 e MobileNetV2. O estudo empregará
-dados secundários de uma coleção pública, obtidos por pesquisa em arquivo,
-com partições separadas por grupos de fotografias, e os dois
-classificadores serão avaliados nas mesmas fotografias do teste reservado.
+dados para comparar modelos de fundação na distinção entre fotografias de
+hanseníase e de outras condições de pele, incluindo pele normal. Serão avaliados o
+DINOv3, nas versões ViT-S, ViT-B e ConvNeXt-B \cite{simeoni2025dinov3}, e o
+PanDerm-Base, versão menor de um modelo de fundação dermatológico
+\cite{yan2025panderm}, ao lado
+de duas linhas de base: um classificador trivial e a reimplementação
+adaptada da abordagem de \citeonline{lima2023dissertacao}. O estudo empregará dados
+secundários de três fontes públicas: o 31 CSD, o Our Normal Skin e um
+subconjunto de fotografias de hanseníase do Derm1M, obtidos por pesquisa em arquivo, com
+partições separadas por grupos de fotografias. Todas as abordagens serão
+avaliadas nas mesmas fotografias do teste reservado, formado apenas por
+fotografias da base principal (31 CSD e Our Normal Skin).
 O capítulo segue a estrutura do padrão \textit{Data Science} da ACM
 SIGSOFT \cite{acmSigsoftDataScience}: cada atributo essencial do padrão é
 tratado em uma seção ou subseção própria. A definição do objetivo e a
@@ -23,127 +30,103 @@ análise das ameaças à validade se apoiam nos capítulos 8 e 9 de
 \subsection{Por que é oportuno investigar o problema}
 \label{subsec:oportunidade}
 
-O planejamento responde às lacunas identificadas no
+O planejamento responde a parte das lacunas identificadas no
 Capítulo~\ref{cap:revisao-literatura}: apenas 2 dos 16 estudos que
-desenvolvem modelos declaram separar os dados por paciente, só um testa o
-modelo em outra base, nenhum dos 17 estudos com dados reporta desempenho
-por tom de pele, e os estudos que isolam a hanseníase relatam
-sensibilidade bem inferior aos indicadores globais. A disponibilidade de
-coleções públicas com imagens de hanseníase e de outras dermatoses e de
-redes pré-treinadas torna viável examinar essas questões com um protocolo
-reprodutível.
+desenvolvem modelos declaram separar os dados por paciente, nenhum relata
+acurácia balanceada nem calibração, e, em um dos estudos que relatam
+resultado por classe, o acerto da hanseníase foi muito inferior ao global, de
+modo que indicadores globais podem esconder o desempenho na doença. Além disso, nos estudos revisados
+também não foram encontrados modelos de fundação aplicados à hanseníase,
+embora esses modelos já tenham sido avaliados em outras doenças de pele
+\cite{yan2025panderm}. A disponibilidade de coleções públicas com imagens de
+hanseníase e de outras dermatoses e de modelos de fundação com pesos
+públicos torna viável examinar essas questões com um protocolo
+reprodutível. O apoio à triagem no SUS motiva o estudo, mas não é avaliado
+por ele (Seção~\ref{sec:objetivo-avaliacao-empirica}).
 
 \subsection{Aplicabilidade do padrão e suplementos}
 \label{subsec:aplicabilidade}
 
 O padrão \textit{Data Science} se aplica a estudos que analisam fenômenos
-existentes por meio de modelagem preditiva, preventiva ou corretiva
-\cite{acmSigsoftDataScience}. Este estudo se enquadra nesse escopo: os
-dados já existem, não há intervenção sobre participantes nem manipulação
-controlada de tratamentos, e a análise consiste em ajustar modelos
-preditivos a fotografias de uma coleção pública e medir seu desempenho em
-fotografias não usadas no ajuste. Por isso, ele não é tratado como
-experimento nem como estudo de caso, mas como estudo observacional que
-utiliza ciência de dados.
+existentes por meio de modelagem preditiva \cite{acmSigsoftDataScience}. Os
+dados deste estudo já existem e não há intervenção sobre participantes; por
+isso, ele é observacional, e não um experimento. Aplicam-se o suplemento de
+Amostragem, pelo uso de subconjuntos das coleções
+(Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}), e o
+de Visualização de Informação, pelas curvas ROC, diagramas de confiabilidade
+e matrizes de confusão.
 
-O padrão também indica outros padrões e suplementos conforme as
-características do estudo. Dois se aplicam aqui. O suplemento de
-Amostragem se aplica porque o estudo analisa um subconjunto dos dados
-disponíveis: uma coleção entre as identificadas na revisão e, dentro dela,
-apenas as fotografias clínicas elegíveis, divididas em partições
-(Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}).
-O suplemento de Visualização de Informação se aplica porque o estudo
-apresentará imagens de exemplo, curvas ROC, diagramas de confiabilidade,
-matrizes de confusão e gráficos por faixa de ITA, cuja legibilidade deve
-ser cuidada. Os demais encaminhamentos do padrão não se aplicam: o foco
-não é a ferramenta em si (padrão de Artefatos), não se trata de um único
-contexto analisado em profundidade (Estudo de Caso), não há análise da
-dimensão temporal (Estudos Longitudinais) e os dados não são mensagens
-trocadas entre pessoas (Análise de Discurso).
+% A Tabela~\ref{tab:atributos-data-science} relaciona cada atributo
+% essencial às partes do trabalho: a coluna central indica onde os
+% capítulos anteriores e os apêndices fundamentam ou motivam o atributo, e a
+% coluna da direita, a seção ou subseção deste capítulo que o atende.
 
-O padrão organiza seus critérios em atributos essenciais, que todo estudo
-do tipo deve atender, desejáveis, que o fortalecem sem ser obrigatórios, e
-extraordinários. Entre os desejáveis, o planejamento adota o pacote de
-replicação, o uso de mais de um tipo de modelo, a repetição do
-processamento com dobras e sementes diferentes, com a comparação expressa
-por tamanho de efeito, a seleção criteriosa de hiperparâmetros e a
-inspeção manual de parte dos dados. Entre os extraordinários, a
-triangulação com outras fontes de dados será possível se o acesso ao
-AI4Leprosy for concedido, pois a mesma avaliação poderá ser repetida nessa
-coleção sem alterar o protocolo; a análise longitudinal, a triangulação
-com análise qualitativa e o retorno aos criadores dos artefatos não estão
-previstos.
-
-A Tabela~\ref{tab:atributos-data-science} relaciona cada atributo
-essencial às partes do trabalho: a coluna central indica onde os
-capítulos anteriores e os apêndices fundamentam ou motivam o atributo, e a
-coluna da direita, a seção ou subseção deste capítulo que o atende.
-
-\begingroup
-\footnotesize
-\SingleSpacing
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
-	\caption{Atributos essenciais do padrão \textit{Data Science} e sua relação com as partes do trabalho}\label{tab:atributos-data-science} \\
-	\hline
-	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices} & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:atributos-data-science} (continuação)}} \\
-	\hline
-	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices} & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
-	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\endlastfoot
-	Por que é oportuno investigar o problema com o método proposto
-	& Seções~\ref{contexto} e~\ref{problema}: relevância da hanseníase e problema de pesquisa. Subseções~\ref{subsec:rq3-metodos}, \ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}: lacunas de separação por paciente, de resultados por tom de pele e de teste em outras bases
-	& Subseção~\ref{subsec:oportunidade}: lacunas que motivam o estudo e disponibilidade de coleções públicas e de redes pré-treinadas. Subseção~\ref{subsec:aplicabilidade}: aplicabilidade do padrão e suplementos \\ \hline
-	Como e por que os dados foram selecionados
-	& Subseção~\ref{subsec:rq2-datasets} e Apêndice~\ref{apend:inventario-datasets}: conjuntos usados na literatura, origem e condições de acesso
-	& Subseção~\ref{subsec:justificativa-colecao}: escolha do 32 CSD v2 e descarte do CO2Wounds-V2 e do AI4Leprosy \\ \hline
-	Configuração experimental, por exemplo com diagrama de fluxo de dados
-	& Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}: GQM. Subseção~\ref{subsec:ciencia-de-dados}: papéis da validação e do teste reservado
-	& Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo}) \\ \hline
-	Engenharia de atributos e transformações aplicadas
-	& Seção~\ref{sec:ia-visao-computacional}: representações aprendidas por redes convolucionais. Subseção~\ref{subsec:rq1-tecnicas}: preparo das imagens, aumento de dados e atributos usados nos estudos
-	& Subseção~\ref{subsec:preprocessamento-arquiteturas}: redimensionamento, normalização, atributos das camadas convolucionais e decisão sobre o aumento de dados \\ \hline
-	Pré-processamento, filtragem e categorização dos dados
-	& Subseção~\ref{subsec:ciencia-de-dados}: unidade de agrupamento e vazamento entre treino e teste. Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq3-metodos}: unidades de amostra e divisão por imagem na literatura
-	& Subseção~\ref{subsec:curadoria-procedencia}: seleção, harmonização dos rótulos e agrupamento de duplicatas. Subseção~\ref{subsec:particoes}: divisão por grupos \\ \hline
-	Linhas de base do estado da arte, ou justificativa de sua ausência ou da impraticabilidade da comparação direta
-	& Subseção~\ref{subsec:ciencia-de-dados}: exigência do padrão. Subseções~\ref{subsec:rq4-metricas} e~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: modelos e resultados relatados nos estudos
-	& Subseção~\ref{subsec:linhas-base}: discussão das três alternativas do padrão, classificador trivial e regressão com metadados \\ \hline
-	Definição da abordagem de modelagem, em geral com pseudocódigo
-	& Seção~\ref{sec:ia-visao-computacional}: aprendizado profundo e tarefas de análise de imagens. Subseção~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: uso da ResNet-50 e da MobileNetV2 nos estudos
-	& Subseções~\ref{subsec:abordagem-modelagem}, \ref{subsec:procedimento-validacao} e~\ref{subsec:hiperparametros} e Algoritmo~\ref{alg:procedimento-experimental} \\ \hline
-	Infraestrutura de hardware e software
-	& Subseção~\ref{subsec:ciencia-de-dados}: disponibilização de materiais para replicação
-	& Subseção~\ref{subsec:infraestrutura}: equipamento e ferramentas de software \\ \hline
-	Justificativa das estatísticas e das heurísticas
-	& Subseção~\ref{subsec:ciencia-de-dados}: incerteza das estimativas. Seção~\ref{sec:avaliacao-generalizacao}: interpretação conforme o desenho do estudo
-	& Subseção~\ref{subsec:justificativa-estatisticas}: \textit{bootstrap} de grupos, tamanho do teste, validação cruzada, limiares, parada antecipada e limiares de similaridade \\ \hline
-	Descrição e justificativa das métricas
-	& Subseção~\ref{subsec:metricas-avaliacao}: definição das métricas \metrica{M1} a \metrica{M12}. Subseção~\ref{subsec:rq4-metricas}: métricas relatadas nos estudos
-	& Tabela~\ref{tab:gqm-questoes-metricas} e Subseção~\ref{subsec:descricao-metricas}: acurácia balanceada como medida principal e medidas complementares \\ \hline
-	Resultados além de valores únicos (variação e incerteza)
-	& Subseção~\ref{subsec:ciencia-de-dados}: relato da variabilidade. Subseção~\ref{subsec:rq4-metricas}: forma como os estudos relatam os resultados
-	& Subseção~\ref{subsec:justificativa-estatisticas}: intervalos de 95\%, tamanho do efeito pareado e variação entre dobras e sementes \\ \hline
-	Pressupostos técnicos e ameaças à validade específicos de ciência de dados
-	& Subseção~\ref{subsec:ciencia-de-dados} e Seção~\ref{sec:avaliacao-generalizacao}: vazamento, avaliação interna e externa. Subseções~\ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}: limites das evidências por tom de pele e em outras bases
-	& Subseção~\ref{sec:validade-avaliacao-empirica}: pressupostos técnicos e validade de construto, interna, de conclusão e externa \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+% \begingroup
+% \footnotesize
+% \SingleSpacing
+% \setlength{\tabcolsep}{4pt}
+% \begin{longtable}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{6.0cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
+% 	\caption{Atributos essenciais do padrão \textit{Data Science} e sua relação com as partes do trabalho}\label{tab:atributos-data-science}                                                                                                                                                                                                                                                           \\
+% 	\hline
+% 	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
+% 	\endfirsthead
+% 	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:atributos-data-science} (continuação)}}                                                                                                                                                                                                                                                                                                    \\
+% 	\hline
+% 	\textbf{Atributo essencial} & \textbf{Fundamentação nos Capítulos~\ref{cap:introducao} a~\ref{cap:revisao-literatura} e nos apêndices}                                                                                                                                                                                       & \textbf{Atendimento no Capítulo~\ref{cap:metodologia-experimental}} \\ \hline
+% 	\endhead
+% 	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                               \\
+% 	\endfoot
+% 	\endlastfoot
+% 	Por que é oportuno investigar o problema com o método proposto
+% 	                            & Seções~\ref{contexto} e~\ref{problema}: relevância da hanseníase e problema de pesquisa. Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq7-generalizacao}: lacunas de separação por paciente e de teste em outras bases
+% 	                            & Subseção~\ref{subsec:oportunidade}: lacunas que motivam o estudo e disponibilidade de coleções públicas e de modelos de fundação. Subseção~\ref{subsec:aplicabilidade}: aplicabilidade do padrão e suplementos                                                                                                                                                       \\ \hline
+% 	Como e por que os dados foram selecionados
+% 	                            & Subseção~\ref{subsec:rq2-datasets} e Apêndice~\ref{apend:inventario-datasets}: conjuntos usados na literatura, origem e condições de acesso
+% 	                            & Subseção~\ref{subsec:justificativa-colecao}: escolha do 31 CSD, do Our Normal Skin e do subconjunto de hanseníase do Derm1M e descarte do CO2Wounds-V2 e do AI4Leprosy                                                                                                                                                                                               \\ \hline
+% 	Configuração experimental, por exemplo com diagrama de fluxo de dados
+% 	                            & Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}: GQM. Subseção~\ref{subsec:ciencia-de-dados}: papéis da validação e do teste reservado
+% 	                            & Seção~\ref{sec:objetivo-avaliacao-empirica} e Subseção~\ref{subsec:configuracao-estudo}, com o diagrama de fluxo de dados na forma de arquitetura do \textit{pipeline} (Figura~\ref{fig:dfd-estudo}) e o diagrama de atividades (Figura~\ref{fig:atividades-estudo})                                                                                                 \\ \hline
+% 	Engenharia de atributos e transformações aplicadas
+% 	                            & Seção~\ref{sec:ia-visao-computacional}: representações aprendidas por redes convolucionais. Subseção~\ref{subsec:rq1-tecnicas}: preparo das imagens, aumento de dados e atributos usados nos estudos
+% 	                            & Subseção~\ref{subsec:preprocessamento-arquiteturas}: máscara da marca d'água, redimensionamento, normalização, atributos dos modelos pré-treinados e aumento de dados apenas no treino                                                                                                                                                                               \\ \hline
+% 	Pré-processamento, filtragem e categorização dos dados
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: unidade de agrupamento e vazamento entre treino e teste. Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq3-metodos}: unidades de amostra e divisão por imagem na literatura
+% 	                            & Subseção~\ref{subsec:curadoria-procedencia}: seleção, harmonização dos rótulos, agrupamento de duplicatas e máscara da marca d'água. Subseção~\ref{subsec:particoes}: divisão por grupos                                                                                                                                                                             \\ \hline
+% 	Linhas de base do estado da arte, ou justificativa de sua ausência ou da impraticabilidade da comparação direta
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: exigência do padrão. Subseções~\ref{subsec:rq4-metricas} e~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: modelos e resultados relatados nos estudos
+% 	                            & Subseção~\ref{subsec:linhas-base}: reprodução da abordagem de Lima et al., classificador trivial e impraticabilidade da comparação direta com os demais estudos                                                                                                                                                                                                      \\ \hline
+% 	Definição da abordagem de modelagem, em geral com pseudocódigo
+% 	                            & Seção~\ref{sec:ia-visao-computacional}: aprendizado profundo e tarefas de análise de imagens. Subseção~\ref{subsec:rq6-modelos} e Apêndice~\ref{apend:inventario-modelos}: abordagem de \citeonline{lima2024skin} (Inception V3 e Random Forest) e ausência de modelos de fundação nos estudos
+% 	                            & Subseções~\ref{subsec:abordagem-modelagem}, \ref{subsec:procedimento-validacao} e~\ref{subsec:hiperparametros} e Algoritmo~\ref{alg:procedimento-experimental}                                                                                                                                                                                                       \\ \hline
+% 	Infraestrutura de hardware e software
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: disponibilização de materiais para replicação
+% 	                            & Subseção~\ref{subsec:infraestrutura}: equipamento e ferramentas de software                                                                                                                                                                                                                                                                                          \\ \hline
+% 	Justificativa das estatísticas e das heurísticas
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: incerteza das estimativas. Seção~\ref{sec:avaliacao-generalizacao}: interpretação conforme o desenho do estudo
+% 	                            & Subseção~\ref{subsec:justificativa-estatisticas}: \textit{bootstrap} de grupos, tamanho do teste, validação cruzada, limiares, parada antecipada e limiares de similaridade                                                                                                                                                                                          \\ \hline
+% 	Descrição e justificativa das métricas
+% 	                            & Subseção~\ref{subsec:metricas-avaliacao}: definição das métricas \metrica{M1} a \metrica{M12}. Subseção~\ref{subsec:rq4-metricas}: métricas relatadas nos estudos
+% 	                            & Tabela~\ref{tab:gqm-questoes-metricas} e Subseção~\ref{subsec:descricao-metricas}: acurácia balanceada como medida principal e medidas complementares                                                                                                                                                                                                                \\ \hline
+% 	Resultados além de valores únicos (variação e incerteza)
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados}: relato da variabilidade. Subseção~\ref{subsec:rq4-metricas}: forma como os estudos relatam os resultados
+% 	                            & Subseção~\ref{subsec:justificativa-estatisticas}: intervalos de 95\% e variação entre dobras e sementes                                                                                                                                                                                                                                                              \\ \hline
+% 	Pressupostos técnicos e ameaças à validade específicos de ciência de dados
+% 	                            & Subseção~\ref{subsec:ciencia-de-dados} e Seção~\ref{sec:avaliacao-generalizacao}: vazamento, avaliação interna e externa. Subseção~\ref{subsec:rq7-generalizacao}: limites das evidências em outras bases
+% 	                            & Subseção~\ref{sec:validade-avaliacao-empirica}: pressupostos técnicos e validade de construto, interna, de conclusão e externa                                                                                                                                                                                                                                       \\ \hline
+% \end{longtable}
+% \endgroup
+% \fonte{Autores.}
 
 \section{Objetivo e questões do estudo}
 \label{sec:objetivo-avaliacao-empirica}
 
-\begin{quote}
-	Qual é o desempenho dos classificadores baseados em ResNet-50 e MobileNetV2
-	para distinguir fotografias anotadas como hanseníase de fotografias anotadas
-	como outras condições de pele, quando avaliados no mesmo conjunto de teste
-	reservado?
-\end{quote}
+\begin{samepage}
+	\begin{quote}
+		Qual o desempenho de modelos de fundação na distinção entre fotografias
+		de hanseníase e de outras
+		condições de pele, incluindo pele normal, em coleções públicas?
+	\end{quote}
+\end{samepage}
 
 O objetivo segue os cinco campos do GQM apresentado na
 Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}, em consonância com a
@@ -154,67 +137,71 @@ para o desempenho.
 
 \begingroup
 \begin{longtable}{|p{0.19\linewidth}|p{0.75\linewidth}|}
-	\caption{Objetivo do estudo segundo o GQM}\label{tab:gqm-avaliacao-empirica} \\
+	\caption{Objetivo do estudo segundo o GQM}\label{tab:gqm-avaliacao-empirica}                                                                                                                              \\
 	\hline
-	\textbf{Campo} & \textbf{Descrição} \\ \hline
+	\textbf{Campo} & \textbf{Descrição}                                                                                                                                                                       \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-avaliacao-empirica} (continuação)}} \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-avaliacao-empirica} (continuação)}}                                                                                                           \\
 	\hline
-	\textbf{Campo} & \textbf{Descrição} \\ \hline
+	\textbf{Campo} & \textbf{Descrição}                                                                                                                                                                       \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                      \\
 	\endfoot
 	\endlastfoot
-	Objeto      & Classificadores binários baseados em ResNet-50 e MobileNetV2, aplicados a fotografias clínicas de pele.                 \\ \hline
-	Propósito   & Estimar e comparar o desempenho dos dois classificadores no mesmo teste reservado.                                      \\ \hline
-	Foco        & Distinção entre fotografias anotadas como hanseníase e fotografias anotadas como outras condições de pele.              \\ \hline
-	Perspectiva & Pesquisadores de engenharia de software e da área da saúde interessados na avaliação de modelos de visão computacional. \\ \hline
-	Contexto    & Estudo computacional retrospectivo com dados públicos. O apoio à triagem no SUS motiva o estudo.                        \\ \hline
+	Objeto         & Modelos de fundação (DINOv3 ViT-S, ViT-B e ConvNeXt-B; PanDerm-Base) e duas linhas de base (classificador trivial e reimplementação adaptada da abordagem de Lima et al.), aplicados a fotografias clínicas de pele. \\ \hline
+	Propósito      & Estimar o desempenho de cada abordagem no mesmo teste reservado.                                                                                                                         \\ \hline
+	Foco           & Distinção entre fotografias anotadas como hanseníase (formas tuberculoide, dimorfa e virchowiana; sem a forma indeterminada) e fotografias anotadas como outras condições de pele, incluindo pele normal. \\ \hline
+	Perspectiva    & Pesquisadores de engenharia de software e da área da saúde interessados na avaliação de modelos de visão computacional.                                                                  \\ \hline
+	Contexto       & Estudo computacional retrospectivo com dados públicos. O apoio à triagem no SUS motiva o estudo, mas não é avaliado por ele.                                                              \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
+\textbf{Uso pretendido.} Em uma ferramenta hipotética, o modelo apoiaria a
+suspeição de hanseníase por profissionais da atenção primária, que
+encaminhariam à unidade de referência as pessoas com fotografia classificada
+como suspeita; a classificação não substituiria a avaliação clínica. Esse uso
+justifica a ênfase na sensibilidade e o limiar de sensibilidade de pelo menos
+0,90 (Subseção~\ref{subsec:hiperparametros}). O estudo é retrospectivo, usa
+fotografias de atlas e de publicações e não valida esse uso.
 
 Seguindo o GQM, o objetivo se desdobra em questões, e cada questão é
 respondida por métricas definidas na Subseção~\ref{subsec:metricas-avaliacao}.
 Ao longo deste capítulo, cada métrica é citada pelo nome, e seu código é
 uma hiperligação para essa definição.
 A Tabela~\ref{tab:gqm-questoes-metricas} conecta essas métricas ao seu uso
-na literatura revisada (Tabela~\ref{tab:metricas-codigos}). A variação de desempenho entre bases
-(\metrica{M7}), a sobreposição espacial (\metrica{M8}) e a precisão média
-na detecção (\metrica{M9}) não se aplicam, porque o estudo usa uma única
-coleção e a tarefa é de classificação.
+na literatura revisada (Tabela~\ref{tab:metricas-codigos}). A variação de
+desempenho entre bases de dados (\metrica{M7}) será estimada apenas se o
+acesso ao AI4Leprosy for concedido, pois a avaliação principal não usa base
+independente. A sobreposição espacial (\metrica{M8}) e a precisão média na
+detecção (\metrica{M9}) não se aplicam à tarefa de classificação. As
+análises complementares de cada questão estão na
+Subseção~\ref{subsec:analises-complementares}.
 
 \begingroup
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{4.6cm}|>{\footnotesize\raggedright\arraybackslash}p{5.8cm}|>{\footnotesize\raggedright\arraybackslash}p{4.0cm}|}
-	\caption{Questões e métricas do GQM do estudo e seu uso na literatura revisada}\label{tab:gqm-questoes-metricas} \\
+	\caption{Questões e métricas do GQM do estudo e seu uso na literatura revisada}\label{tab:gqm-questoes-metricas}                                                                                                                                                   \\
 	\hline
-	\textbf{Questão} & \textbf{Métricas} & \textbf{Uso na literatura (n/17)} \\ \hline
+	\textbf{Questão} & \textbf{Métricas}                                                                                                                                                                                           & \textbf{Uso na literatura (n/17)} \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-questoes-metricas} (continuação)}} \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-questoes-metricas} (continuação)}}                                                                                                                                                                     \\
 	\hline
-	\textbf{Questão} & \textbf{Métricas} & \textbf{Uso na literatura (n/17)} \\ \hline
+	\textbf{Questão} & \textbf{Métricas}                                                                                                                                                                                           & \textbf{Uso na literatura (n/17)} \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                               \\
 	\endfoot
 	\endlastfoot
-	Q1. Qual é a capacidade de cada classificador de distinguir fotografias de hanseníase das demais?
-	& Acurácia balanceada (\metrica{M11}, principal), sensibilidade (\metrica{M1}), especificidade (\metrica{M2}) e área sob a curva ROC (\metrica{M10}), com intervalos de 95\%
-	& Acurácia balanceada: 0; sensibilidade: 15; especificidade: 6; área sob a curva ROC: 4 \\ \hline
-	Q2. O desempenho difere entre ResNet-50 e MobileNetV2?
-	& Diferença pareada da acurácia balanceada (\metrica{M11}), da sensibilidade (\metrica{M1}) e da especificidade (\metrica{M2}), com intervalo de 95\%
-	& Não há comparação pareada no mesmo teste \\ \hline
+	\hypertarget{questao-q1}{Q1}. Qual é a capacidade de cada abordagem de distinguir fotografias de hanseníase das demais?
+	                 & Acurácia balanceada (\metrica{M11}, principal), sensibilidade (\metrica{M1}), especificidade (\metrica{M2}) e área sob a curva ROC (\metrica{M10}), com intervalos de 95\%
+	                 & Acurácia balanceada: 0; sensibilidade: 15; especificidade: 6; área sob a curva ROC: 4                                                                                                                                                           \\ \hline
+	\hypertarget{questao-q2}{Q2}. Como o desempenho se distribui entre os modelos de fundação e as linhas de base?
+	                 & Acurácia balanceada (\metrica{M11}), sensibilidade (\metrica{M1}), especificidade (\metrica{M2}) e área sob a curva ROC (\metrica{M10}) de cada abordagem, com intervalos de 95\%, lado a lado; diferenças ($\Delta$) de acurácia balanceada e de AUC de cada modelo de fundação contra Lima e do PanDerm-Base contra o melhor DINOv3, com intervalos de 95\% por \textit{bootstrap} pareado de grupos (descritivo, sem teste de hipótese)
+	                 & Modelos de fundação não avaliados em hanseníase nos estudos revisados                                                                                                                                                                           \\ \hline
 	\hypertarget{questao-q3}{Q3}. Os resultados podem ser situados em relação aos relatados na literatura?
-	& Acurácia (\metrica{M5}), precisão (\metrica{M3}) e $F_1$ (\metrica{M4}), relatadas para discussão qualitativa
-	& Acurácia: 15; precisão: 10; $F_1$: 10 \\ \hline
-	Q4. Os escores dos classificadores estão calibrados?
-	& Escore de Brier e erro esperado de calibração (\metrica{M12}), com diagrama de confiabilidade
-	& Brier ou erro esperado de calibração: 0 \\ \hline
-	Q5. O desempenho varia entre faixas de tom de pele?
-	& Diferença de desempenho entre grupos (\metrica{M6}) na sensibilidade, na especificidade e na acurácia balanceada, entre faixas de ITA, de forma exploratória
-	& Diferença entre grupos de tom de pele: 0 \\ \hline
-	\hypertarget{questao-q6}{Q6}. Atributos da fonte bastam para prever a classe?
-	& Acurácia balanceada (\metrica{M11}) da linha de base com metadados, comparada à dos classificadores
-	& Não avaliado nos estudos \\ \hline
+	                 & Acurácia (\metrica{M5}), precisão (\metrica{M3}) e $F_1$ (\metrica{M4}), relatadas para discussão qualitativa
+	                 & Acurácia: 15; precisão: 10; $F_1$: 10                                                                                                                                                                                                           \\ \hline
+	\hypertarget{questao-q4}{Q4}. Os escores das abordagens estão calibrados?
+	                 & Escore de Brier e erro esperado de calibração (\metrica{M12}, 10 faixas de largura igual), com diagrama de confiabilidade; calibração avaliada sem recalibração dos escores
+	                 & Brier ou erro esperado de calibração: 0                                                                                                                                                                                                         \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -225,134 +212,260 @@ coleção e a tarefa é de classificação.
 \subsection{Como e por que os dados foram selecionados}
 \label{subsec:justificativa-colecao}
 
-A coleção foi escolhida entre os conjuntos identificados na revisão
-(Apêndice~\ref{apend:inventario-datasets}) e em busca complementar, por
-cinco critérios: fotografias clínicas, hanseníase e outras condições de pele
-na mesma coleção, acesso aberto, versão e licença identificáveis e origem
-documentada. A Tabela~\ref{tab:selecao-colecao} compara as coleções
-consideradas.
+O estudo usará três fontes de imagens. A base principal será composta pelo
+\textit{31 Classes of Skin Disease} (31 CSD) e pelo \textit{Our Normal Skin},
+usados no desenvolvimento e no teste. O subconjunto de hanseníase do
+Derm1M complementará apenas o treino, aumentando o número de exemplos
+positivos.
+
+A seleção considerou os conjuntos identificados na revisão
+(Apêndice~\ref{apend:inventario-datasets}) e em busca complementar. O 31 CSD
+reúne hanseníase e outras condições dermatológicas, e o Our Normal Skin
+acrescenta fotografias anotadas como pele normal. O acesso direto a essas
+fontes permite documentar separadamente sua procedência e aproveitar a
+divisão publicada do 31 CSD como ponto de partida, sujeita à auditoria de
+fotografias relacionadas. A disponibilidade pública não dispensa o registro
+das versões e condições de uso. A Tabela~\ref{tab:selecao-colecao} resume as
+decisões de uso.
 
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
-	\caption{Coleções consideradas e critérios de seleção}\label{tab:selecao-colecao} \\
+	\caption{Coleções consideradas e critérios de seleção}\label{tab:selecao-colecao}                                                                                                                                                                                                                                                                                                         \\
 	\hline
-	\textbf{Coleção} & \textbf{Hanseníase e outras condições} & \textbf{Acesso} & \textbf{Decisão} \\ \hline
+	\textbf{Coleção}                                                                                                                              & \textbf{Hanseníase e outras condições}                                                                 & \textbf{Acesso}                                             & \textbf{Decisão}                                                   \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:selecao-colecao} (continuação)}} \\
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:selecao-colecao} (continuação)}}                                                                                                                                                                                                                                                                                                  \\
 	\hline
-	\textbf{Coleção} & \textbf{Hanseníase e outras condições} & \textbf{Acesso} & \textbf{Decisão} \\ \hline
+	\textbf{Coleção}                                                                                                                              & \textbf{Hanseníase e outras condições}                                                                 & \textbf{Acesso}                                             & \textbf{Decisão}                                                   \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                      \\
 	\endfoot
 	\endlastfoot
-	32 CSD, versão 2 \cite{cahyantoDados2026} & Sim: 3 categorias de hanseníase, 28 de outras dermatoses e pele normal & Aberto (Mendeley Data, CC BY 4.0) & Selecionada \\ \hline
-	AI4Leprosy \cite{barbieri2022} & Sim: pessoas com suspeita de hanseníase e outras dermatoses & Mediante registro e validação, não concedidos até o momento & Não utilizada; candidata a teste externo \\ \hline
-	CO2Wounds-V2 \cite{co2woundsDados2024} & Não: só feridas crônicas de pessoas com hanseníase & Aberto (Mendeley Data) & Descartada: sem classe negativa \\ \hline
-	\textit{Fredrick Skin Disease Dataset} \cite{fredrickSkinDisease2025} & Sim: 6 classes, preparadas para detecção por caixas & Aberto (Roboflow) & Descartada: 1.101 imagens e sobreposição com o Atlas Dermatológico \\ \hline
-	Atlas Dermatológico \cite{atlasHanseniaseDimorfa} & Sim, em galerias por doença & Página pública, sem pacote versionado para download & Não utilizado diretamente; já incorporado ao 32 CSD \\ \hline
-	Coleções de \citeonline{deps2026}, \citeonline{yotsu2023}, \citeonline{jitendra2024deep}, \citeonline{banerjee2023} e \citeonline{nyatte2022} & Variável & Mediante solicitação aos responsáveis & Não utilizadas \\ \hline
+	31 CSD, versão 1 \cite{kelixo31CSD2025}                                                                                                       & Sim: 3 categorias de hanseníase e 28 de outras condições dermatológicas, 7 delas dermatoscópicas (ISIC)  & Público (Kaggle, CC BY-SA 4.0)                              & Selecionado para a base principal                                  \\ \hline
+	Our Normal Skin, versão 2 \cite{ourNormalSkin2023}                                                                                            & Só pele normal, conforme anotação da fonte                                                             & Público (Kaggle);                                           & Selecionado para a classe negativa da base principal               \\ \hline
+	Derm1M, subconjunto de hanseníase \cite{yan2025derm1m}                                                                                        & Só hanseníase: 371 imagens com rótulo extraído da legenda, sem marcadores de incerteza (livros e artigos), das quais 343 fotografias clínicas & Aberto (Hugging Face, CC BY-NC 4.0)                         & Selecionado, apenas para o treino                                  \\ \hline
+	AI4Leprosy \cite{barbieri2022}                                                                                                                & Sim: pessoas com suspeita de hanseníase e outras dermatoses                                            & Mediante registro e validação, não concedidos até o momento & Não utilizada; candidata a teste externo                           \\ \hline
+	CO2Wounds-V2 \cite{co2woundsDados2024}                                                                                                        & Não: só feridas crônicas de pessoas com hanseníase                                                     & Aberto (Mendeley Data)                                      & Descartada: sem classe negativa                                    \\ \hline
+	\textit{Fredrick Skin Disease Dataset} \cite{fredrickSkinDisease2025}                                                                         & Sim: 6 classes, preparadas para detecção por caixas                                                    & Aberto (Roboflow)                                           & Descartada: 1.101 imagens e sobreposição com o Atlas Dermatológico \\ \hline
+	Coleções de \citeonline{deps2026}, \citeonline{yotsu2023}, \citeonline{jitendra2024deep}, \citeonline{banerjee2023} e \citeonline{nyatte2022} & Variável                                                                                               & Mediante solicitação aos responsáveis                       & Não utilizadas                                                     \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-O 32 CSD, versão 2 \cite{cahyantoDados2026}, é distribuído em um único
-arquivo compactado, com uma pasta por categoria, cujo identificador SHA-256
-será registrado no inventário. Suas 5.034 imagens incluem 672 de hanseníase
-(\textit{borderline}, 145; lepromatosa, 293; tuberculoide, 234) e 124 de
-pele normal, de modo que a classe negativa reúne pele sem lesão e doenças
-que fazem diagnóstico diferencial com a hanseníase. As imagens vêm do
-\textit{31 Classes of Skin Disease}, que incorpora o Atlas Dermatológico e o
-ISIC 2019, e do \textit{Our Normal Skin}
-\cite{cahyantoDados2026,atlasHanseniaseDimorfa,isicChallenge2019}. Como o
-Atlas também alimenta o conjunto usado por \citeonline{eita2025}, no qual
-uma verificação por correspondência geométrica encontrou um recorte da
-mesma fotografia de hanseníase dimorfa \cite{fredrickSkinDisease2025}, e
-foi usado por \citeonline{lima2024skin}, os resultados não serão
-comparados numericamente com os da literatura.
+O 31 CSD, versão 1, foi republicado no Kaggle por \textit{kelixo25} em
+2025, a partir da coleção associada ao trabalho de Rafay e Hussain,
+\textit{EfficientSkinDis}. A descrição informa que as imagens vêm do Atlas
+Dermatológico e do ISIC e que os nomes das classes foram padronizados.
+A página declara 4.910 imagens em 31 categorias, com 3.916 no treino e 994 no
+teste. As três categorias de hanseníase são
+\textit{Leprosy Borderline} (dimorfa), \textit{Leprosy Lepromatous}
+(virchowiana) e \textit{Leprosy Tuberculoid} (tuberculoide); a forma
+indeterminada não consta. Esses números descrevem a coleção publicada, antes
+da seleção de fotografias clínicas e da deduplicação; não indicam quantidades
+de pacientes ou grupos independentes \cite{kelixo31CSD2025}. A
+Tabela~\ref{tab:classes-31csd} mostra a origem e a contagem por classe.
 
-Nos termos do suplemento de Amostragem, a seleção é intencional e não há
-sorteio de fotografias: a unidade amostral é a fotografia, entram todas as
-que atendem aos critérios de elegibilidade da curadoria, as exclusões são
-relatadas por motivo, e a aleatoriedade fica restrita à divisão entre
-partições.
+\begin{table}[H]
+	\centering
+	\caption{Classes do 31 CSD, origem e número de arquivos}
+	\label{tab:classes-31csd}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{8.5cm}|r|>{\raggedright\arraybackslash}p{2.3cm}|}
+		\hline
+		\textbf{Origem (classes)} & \textbf{Classes e arquivos}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              & \textbf{Total} & \textbf{Sem dermatoscopia} \\ \hline
+		Atlas, hanseníase (3)     & \textit{Leprosy Tuberculoid} 234; \textit{Leprosy Borderline} 145; \textit{Leprosy Lepromatous} 293                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      & 672            & Permanece                  \\ \hline
+		Atlas, outras (21)        & Basal Cell Carcinoma 418; Darier's Disease 96; Epidermolysis Bullosa Pruriginosa 96; Hailey-Hailey Disease 145; Herpes Simplex 88; Impetigo 109; Larva Migrans 140; Lichen Planus 132; Lupus Erythematosus Chronicus Discoides 115; Melanoma 126; Molluscum Contagiosum 134; Mycosis Fungoides 116; Neurofibromatosis$^{\dagger}$ 86; Papilomatosis Confluentes And Reticulate 90; Pediculosis Capitis 82; Pityriasis Rosea 129; Porokeratosis Actinic 127; Psoriasis$^{\dagger}$ 132; Tinea Corporis$^{\dagger}$ 114; Tinea Nigra 118; Tungiasis 133 & 2.726          & Permanece                  \\ \hline
+		ISIC (7)                  & Actinic Keratosis 130; Dermatofibroma 111; Nevus 373; Pigmented Benign Keratosis 478; Seborrheic Keratosis 80; Squamous Cell Carcinoma 197; Vascular Lesion 142                                                                                                                                                                                                                                                                                                                                                                                                                                                            & 1.511          & Sai                        \\ \hline
+		Total (31)                &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          & 4.909          & 3.398 em 24 classes        \\ \hline
+	\end{tabular}
+	\par\smallskip
+	\begin{minipage}{\textwidth}
+		\end{minipage}
+	\endgroup
+	\fonte{Autores, com base no 31 CSD \cite{kelixo31CSD2025}.}
+\end{table}
+
+Das dermatoses listadas como diagnóstico diferencial na
+Tabela~\ref{tab:formas-hanseniase}, três permanecem no 31 CSD: dermatofitose
+(\textit{Tinea Corporis}), psoríase e neurofibromatose. Faltam pitiríase
+alba, dermatite seborreica, nevo acrômico, nevo anêmico, vitiligo, granuloma
+anular, sarcoidose, tuberculose verrucosa cutânea, esclerodermia linear,
+parapsoríase em placas, xantoma tuberoso e condrodermatite nodular crônica
+da hélice, além de eczema, pitiríase versicolor e leishmaniose cutânea. A
+classe negativa cobre, portanto, só parte do diagnóstico diferencial, e os
+resultados valem para as classes presentes
+(Seção~\ref{sec:validade-avaliacao-empirica}).
+
+O Our Normal Skin, versão 2, foi publicado no Kaggle por
+\textit{ahdasdwdasd} em 2023. A listagem pública contém 124 arquivos de imagem, sem pastas
+de treino e teste. A página não apresenta descrição da coleta e informa
+licença desconhecida. A origem e os rótulos serão registrados como
+fornecidos pela fonte, sem pressupor confirmação clínica ou independência
+por paciente. As quantidades iniciais e restantes após a seleção serão
+registradas no inventário. Sua divisão será feita neste estudo
+(Subseção~\ref{subsec:particoes}) \cite{ourNormalSkin2023}.
+
+Como o Atlas também alimenta o
+conjunto usado por \citeonline{eita2025}, no qual uma verificação por
+correspondência geométrica encontrou um recorte da mesma fotografia de
+hanseníase dimorfa \cite{fredrickSkinDisease2025,atlasHanseniaseDimorfa}, e
+foi usado por \citeonline{lima2023dissertacao}, os resultados publicados não serão
+comparados numericamente com os deste estudo. A comparação com a literatura
+se fará pela reimplementação adaptada da abordagem de Lima nos mesmos dados
+(Subseção~\ref{subsec:linhas-base}). Não haverá coleta direta no Atlas.
+
+O Derm1M \cite{yan2025derm1m} reúne pares de imagem e texto de livros,
+artigos, vídeos e fóruns de dermatologia. Das 1.324 imagens candidatas a
+hanseníase, foram selecionadas as de rótulo único de hanseníase, sem
+marcadores de incerteza, negação ou diagnóstico diferencial no rótulo nem na
+legenda, e apenas de livros e artigos, cujas legendas são escritas pelos
+autores; imagens do YouTube e de fóruns foram excluídas por regra. O rótulo é
+o extraído da legenda, sem revisão por especialista, e não uma confirmação
+clínica. Das 371 imagens assim selecionadas, 343 são fotografias clínicas; as
+demais, de dermatoscopia, histopatologia ou ilustração, ficam fora. Como esse
+subconjunto contém apenas casos positivos, ele será usado somente no treino e
+nunca no teste, e a triagem das candidatas será versionada no repositório. O
+efeito de incluí-lo será examinado apenas na validação cruzada
+(Subseção~\ref{subsec:analises-complementares}). Sua licença (CC BY-NC 4.0)
+restringe o uso a fins não comerciais.
 
 \subsection{Pré-processamento, filtragem e categorização dos dados}
 \label{subsec:curadoria-procedencia}
 
-O inventário registrará a versão, o nome do arquivo, o identificador
-SHA-256, a modalidade, a categoria original, o rótulo binário, a
-procedência conhecida, o grupo de fotografias relacionadas, a faixa de tom
-de pele, quando medida, e o motivo de exclusão, quando houver. A curadoria
-ocorrerá nas seguintes etapas.
+O preparo dos dados terá quatro etapas, aplicadas às três fontes:
 
 \begin{enumerate}
-	\item \textbf{Selecionar fotografias e harmonizar rótulos.} Serão
-	      consideradas fotografias clínicas RGB. As três categorias de
-	      hanseníase formarão a classe positiva, e as demais condições de pele
-	      elegíveis, incluindo a pele normal, a classe negativa; a categoria
-	      original de cada fotografia é mantida no inventário. As imagens de
-	      dermatoscopia, provenientes do ISIC 2019 e identificáveis pelo
-	      prefixo \texttt{ISIC\_} no nome do arquivo e por inspeção, e os
-	      arquivos corrompidos ficarão fora da análise principal; como essas
-	      exclusões podem retirar categorias inteiras, a composição final da
-	      classe negativa será relatada. Dois revisores inspecionarão uma
-	      amostra por categoria e fonte conhecida, registrarão divergências e
-	      documentarão casos excluídos por modalidade ou rótulo inconclusivo.
-	\item \textbf{Agrupar fotografias relacionadas.} Hashes criptográficos
-	      localizarão cópias exatas, e a similaridade perceptual levantará
-	      candidatos a duplicatas transformadas. Os limiares de similaridade
-	      serão calibrados por inspeção visual de uma amostra de pares e
-	      registrados no inventário. Candidatos a recortes ou outras versões
-	      serão verificados por correspondência local, consistência geométrica
-	      e inspeção visual. Cópias exatas com rótulos compatíveis serão
-	      reduzidas a um representante, e conflitos binários sem resolução
-	      serão excluídos. Fotos derivadas e registros da mesma lesão ou
-	      pessoa, quando identificáveis, serão mantidos no mesmo grupo
-	      \cite{kapoor2023}. O grupo, e não a fotografia isolada, é a unidade
-	      usada na divisão entre partições.
-	\item \textbf{Investigar a associação entre fonte e classe.} Será
-	      examinado o cruzamento entre procedência documentada e rótulo, bem
-	      como diferenças de formato, resolução, bordas e marcas visuais. Na
-	      amostra inspecionada, boa parte das fotografias de doenças traz a
-	      marca do Atlas Dermatológico, enquanto as de pele normal, vindas de
-	      outra coleção, não a trazem; a pele normal é, portanto, o caso em que
-	      a fonte pode denunciar a classe. Por isso, além da análise
-	      principal, haverá uma análise secundária sem a pele normal. Se
-	      houver concentração de rótulos por fonte, será verificada a
-	      disponibilidade de fotografias de ambas as classes nas mesmas
-	      fontes. O controle com atributos do arquivo, descrito na
-	      Subseção~\ref{subsec:linhas-base}, indicará se esses atributos
-	      bastam para prever a classe.
-	\item \textbf{Categorizar o tom de pele.} A coleção não informa tom de
-	      pele nem fototipo. Para a questão Q5, os autores medirão o ângulo de
-	      tipologia individual (ITA) \cite{chardon1991ita} em uma região de
-	      pele íntegra marcada manualmente em cada fotografia elegível, de
-	      ambas as classes, e atribuirão a faixa correspondente, de muito
-	      clara a escura. Fotografias sem região verificável de pele íntegra
-	      ficarão sem faixa, o que será registrado. Como a medida depende da
-	      iluminação e da câmera, ela será tratada como colorimetria nas
-	      condições de captura, e não como fototipo
-	      (Subseção~\ref{subsec:analises-complementares}).
+	\item \textbf{Selecionar as fotografias.} Serão mantidas fotografias
+	      clínicas RGB. Arquivos corrompidos, imagens de dermatoscopia,
+	      histopatologia e ilustrações serão excluídos. As imagens do ISIC
+	      2019 serão identificadas pelo prefixo \texttt{ISIC\_} e por
+	      inspeção (Tabela~\ref{tab:classes-31csd}). Dois revisores
+	      examinarão, de forma independente, 30 fotografias por categoria e
+	      fonte conhecida (ou todas, se houver menos), registrando exclusões
+	      por modalidade ou rótulo inconclusivo. A concordância será medida
+	      pelo kappa de Cohen; os conflitos serão resolvidos por consenso e,
+	      sem consenso, a fotografia será excluída.
+	\item \textbf{Organizar os rótulos.} As três categorias de hanseníase do
+	      31 CSD e as fotografias selecionadas do Derm1M formarão a classe
+	      positiva. As demais condições elegíveis do 31 CSD e as fotografias
+	      elegíveis do Our Normal Skin formarão a classe negativa, e sua
+	      composição final será registrada.
+	\item \textbf{Identificar fotografias relacionadas.} Serão reunidas em
+	      um mesmo grupo as versões de uma imagem e as fotografias da mesma
+	      lesão ou pessoa, quando identificáveis. A busca abrangerá as três
+	      fontes e usará hashes, correspondência de recortes e a numeração
+	      sequencial do Atlas: no 31 CSD, fotografias do mesmo
+	      caso tendem a ter numeração consecutiva dentro da categoria (como os
+	      arquivos 3318 e 3319 de \textit{Leprosy Borderline}), e a regra
+	      agrupará arquivos cuja diferença de numeração não passe de uma
+	      janela, calibrada numa amostra de pares inspecionados. O número de
+	      grupos será registrado antes e depois de cada regra. Cópias exatas
+	      com rótulos compatíveis serão reduzidas a um representante, dando
+	      preferência ao arquivo da base principal; entre fontes da base
+	      principal, será mantido o primeiro na ordenação por fonte e nome
+	      do arquivo, com a origem das cópias registrada. Conflitos entre os rótulos
+	      positivo e negativo sem resolução serão excluídos.
+	\item \textbf{Aplicar a máscara da marca d'água.} Dois retângulos
+	      pretos, em coordenadas relativas, cobrirão os cantos inferiores de
+	      todas as fotografias, mesmo as que não têm marca: o esquerdo, onde o
+	      Atlas Dermatológico traz a sigla ``SFS'', e o direito, onde traz o
+	      endereço do site (ou, se a inspeção indicar, uma faixa inferior). A
+	      máscara será aplicada antes do redimensionamento e evita que a marca
+	      do Atlas, observada em parte das imagens de doenças, seja uma pista
+	      ausente nas imagens de pele normal. Uma auditoria de formato,
+	      resolução e bordas por classe e fonte será feita porque, no Atlas, as
+	      imagens de hanseníase têm o maior lado igual ou superior a 1.000
+	      pixels com mais frequência, pista que a máscara não remove
+	      (Seção~\ref{sec:validade-avaliacao-empirica}).
 \end{enumerate}
+
+Para localizar cópias, serão usados hashes criptográficos, que identificam
+arquivos iguais, e hashes perceptuais, que indicam semelhança visual. Os
+candidatos a recorte serão gerados pelos vizinhos mais próximos por
+\textit{embedding} de um modelo pré-treinado, dentro da categoria e entre
+fontes, e verificados por correspondência local, consistência geométrica e
+inspeção visual. Os limites de similaridade serão definidos pela inspeção de
+uma amostra de pares e registrados.
+
+O inventário terá um registro por arquivo: versão da fonte, nome do arquivo,
+modalidade, categoria original, rótulo binário, procedência conhecida,
+grupo, partição publicada quando houver, partição adotada e motivo de exclusão. Ele permitirá
+acompanhar quais imagens foram mantidas e usadas em cada etapa.
 
 \subsection{Partições e unidade de agrupamento}
 \label{subsec:particoes}
 
-A divisão usará o grupo de fotografias relacionadas como unidade, para
-evitar vazamento entre partições \cite{kapoor2023,roberts2017}, e será
-estratificada pela categoria original, o que preserva a proporção das
-classes \cite{raschka2018}. O teste reservado receberá cerca de 20\% a 25\%
-dos grupos, com a meta de 100 grupos positivos: com sensibilidade próxima de
-0,80, a semiamplitude do intervalo de 95\%, $1{,}96\sqrt{p(1-p)/n}$, fica em
-cerca de 8 pontos percentuais \cite{hajiantilaki2014}. O desenvolvimento será
-dividido da mesma forma em validação cruzada (cerca de 80\%) e partição de
-limiar (cerca de 20\%), pois escolher modelos e limiares nos dados de
-avaliação torna a estimativa otimista \cite{varoquaux2023}. As listas serão
-geradas com semente fixa e salvas antes do treino; a divisão de 80\%, 10\% e
-10\% por imagem sugerida pelo 32 CSD \cite{cahyantoDados2026} não será
-adotada, por ignorar os grupos.
+A divisão publicada do 31 CSD será refeita por grupos, com semente fixa. Uma
+verificação preliminar do 31 CSD encontrou fotografias do mesmo caso nos dois lados
+dessa divisão (por exemplo, os arquivos 3318, na pasta \texttt{train}, e
+3319, na pasta \texttt{test}, de \textit{Leprosy Borderline}), o que causaria
+vazamento. As pastas \texttt{train} e \texttt{test} serão registradas como
+partição publicada. A nova divisão preservará as proporções das categorias e
+a proporção de cerca de 80\% para desenvolvimento e 20\% para teste, com todas
+as fotografias de um grupo juntas. Serão registrados os grupos antes e depois
+de cada regra de agrupamento (Subseção~\ref{subsec:curadoria-procedencia}) e
+os que cruzavam a divisão publicada \cite{kapoor2023,roberts2017,raschka2018}.
+
+Os grupos do Our Normal Skin, formados pelas regras de hash e de
+similaridade (a numeração sequencial vale só para o Atlas), serão
+distribuídos na mesma proporção desenvolvimento/teste, com semente fixa.
+Fotografias relacionadas a imagens do 31 CSD acompanharão a partição do
+grupo correspondente. Esse agrupamento reduz o risco de vazamento, mas não
+garante a identificação de todas as fotografias de uma mesma pessoa.
+
+Após essa separação, o desenvolvimento da base principal será dividido em
+uma parte para validação cruzada (cerca de 80\%) e outra para escolher os
+limiares de decisão (cerca de 20\%), também mantendo os grupos juntos e
+buscando preservar as proporções das categorias. As listas serão salvas
+antes do treino. A Tabela~\ref{tab:particoes-estudo} mostra a função de cada
+parte. Separar essas escolhas da avaliação final evita estimativas otimistas
+de desempenho \cite{varoquaux2023}.
+
+\begin{table}[H]
+	\centering
+	\caption{Partes dos dados e suas funções no estudo}
+	\label{tab:particoes-estudo}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\raggedright\arraybackslash}p{4.9cm}|}
+		\hline
+		\textbf{Parte}          & \textbf{Finalidade}                                                                & \textbf{Fontes permitidas}                          \\ \hline
+		Treino de cada dobra    & Ajustar o modelo usando as dobras restantes                                        & Base principal + Derm1M elegível para aquele treino \\ \hline
+		Validação de cada dobra & Avaliar a configuração na dobra deixada de fora do treino                          & Somente base principal (31 CSD + Our Normal Skin)   \\ \hline
+		Retreino final          & Ajustar a configuração escolhida usando toda a parte destinada à validação cruzada & Base principal + Derm1M elegível para esse retreino \\ \hline
+		Partição de limiar      & Escolher os pontos de decisão após o retreino                                      & Somente base principal (31 CSD + Our Normal Skin)   \\ \hline
+		Teste reservado         & Estimar o desempenho depois de fixar modelos e limiares                            & Somente base principal (31 CSD + Our Normal Skin)   \\ \hline
+	\end{tabular}
+	\endgroup
+	\fonte{Autores.}
+\end{table}
+
+A precisão do teste depende do número de grupos positivos. Pela aproximação
+normal \cite{hajiantilaki2014}, para sensibilidade de 0,80, o intervalo de
+95\% tem semiamplitude de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e
+100 grupos positivos, respectivamente. As 672 fotografias de hanseníase do 31
+CSD dão, antes do agrupamento e com 20\% para o teste, no máximo cerca de 134
+fotografias positivas no teste e cerca de 107 na partição de limiar; o número
+de grupos será menor. O teste não será aumentado nem selecionado para atingir
+uma quantidade, e serão informadas as contagens efetivas e a limitação de
+precisão. Se a partição de limiar tiver menos de 30 grupos positivos, os
+limiares serão escolhidos nas predições \textit{out-of-fold} da validação
+cruzada.
+
+Para o Derm1M, em cada rodada, serão excluídas as
+imagens relacionadas à validação, à partição de limiar ou ao teste. No
+retreino final, a exclusão considerará a partição de limiar e o teste. Por
+exemplo, um recorte do Derm1M relacionado a uma foto de validação ficará
+fora do treino daquela rodada. Imagens sem correspondência na base
+principal poderão participar de todos os treinos. As quantidades e
+exclusões serão registradas por execução.
 
 \section{Configuração do estudo e modelagem}
 \label{sec:configuracao-avaliacao-empirica}
@@ -360,328 +473,506 @@ adotada, por ignorar os grupos.
 \subsection{Configuração do estudo}
 \label{subsec:configuracao-estudo}
 
-A configuração do estudo é
-apresentada em duas vistas. O diagrama de
-fluxo de dados da Figura~\ref{fig:dfd-estudo} mostra que dados entram em
-cada processo, que dados ele produz e onde ficam armazenados, como sugere o
-padrão \textit{Data Science} para descrever a configuração
-\cite{acmSigsoftDataScience}. O diagrama de atividades da
-Figura~\ref{fig:atividades-estudo} mostra a ordem das etapas, os pontos de
-decisão e as atividades executadas em paralelo para as duas redes. O
-Algoritmo~\ref{alg:procedimento-experimental} detalha o procedimento em
-pseudocódigo.
+A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline}
+de aprendizado de máquina do estudo, que serve como diagrama de fluxo de
+dados do padrão \textit{Data Science} \cite{acmSigsoftDataScience}: as etapas
+de dados e de treinamento e avaliação, os artefatos produzidos em cada etapa
+e os serviços de plataforma que apoiam a reprodutibilidade. A Figura~\ref{fig:atividades-estudo} mostra a
+ordem das atividades, e o Algoritmo~\ref{alg:procedimento-experimental}
+resume o treinamento, a seleção e o teste.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
-	\caption{Diagrama de fluxo de dados do estudo}
+	\caption{Arquitetura do \textit{pipeline} de aprendizado de máquina do estudo}
 	\label{fig:dfd-estudo}
-	% Fonte editável: dados/Arquiteturas/dfd-estudo.svg (exportado para PDF com o Inkscape).
-	\includegraphics[width=\textwidth]{figuras/dfd-estudo.pdf}
-	\fonte{Autores, com fotografias do 32 CSD v2 \cite{cahyantoDados2026}, licença CC BY 4.0.}
+	% Fonte editável: dados/Arquiteturas/dfd-estudo-tcc2.svg (importável no Figma);
+	% o PDF foi exportado do SVG com: inkscape dfd-estudo-tcc2.svg --export-type=pdf
+	\includegraphics[width=\textwidth]{figuras/dfd-estudo-tcc2.pdf}
+	\fonte{Autores, com fotografias do 31 CSD \cite{kelixo31CSD2025}, licença CC BY-SA 4.0, e do Derm1M \cite{yan2025derm1m}, licença CC BY-NC 4.0.}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
 	\caption{Diagrama de atividades do estudo}
 	\label{fig:atividades-estudo}
+	\begingroup
+	\definecolor{fluxCard}{HTML}{DAE8FC}
+	\definecolor{fluxBorda}{HTML}{6C8EBF}
+	\definecolor{fluxDecisao}{HTML}{BAC8D3}
+	\definecolor{fluxDecBorda}{HTML}{23445D}
 	\begin{tikzpicture}[
 		font=\scriptsize,
-		node distance=3.0mm,
-		acao/.style={draw, rounded corners=7pt, align=center, execute at begin node={\hyphenpenalty=10000}, minimum height=7mm, text width=5.4cm, inner sep=3pt},
-		acaop/.style={draw, rounded corners=7pt, align=center, execute at begin node={\hyphenpenalty=10000}, minimum height=7mm, text width=4.0cm, inner sep=3pt},
-		decisao/.style={draw, diamond, aspect=2.4, inner sep=1pt, align=center, font=\tiny},
-		juncao/.style={draw, diamond, minimum size=4mm, inner sep=0pt},
-		barra/.style={fill=black, minimum width=9.4cm, minimum height=1.2mm, inner sep=0pt},
-		inicio/.style={circle, fill=black, minimum size=3.2mm, inner sep=0pt},
-		fim/.style={circle, draw, double, double distance=1pt, fill=black, minimum size=3mm, inner sep=0pt},
-		fluxo/.style={-{Latex[length=1.8mm]}},
-		rot/.style={font=\tiny, inner sep=1pt}
+		node distance=3.2mm,
+		card/.style={rectangle, rounded corners=3pt, draw=fluxBorda, fill=fluxCard, semithick,
+				align=center, text width=4.8cm, minimum height=7.5mm, inner sep=2.5pt, font=\scriptsize,
+				execute at begin node={\hyphenpenalty=10000}},
+		cardlado/.style={card, text width=3.0cm},
+		decisao/.style={diamond, draw=fluxDecBorda, fill=fluxDecisao, semithick, aspect=2.3,
+				align=center, inner sep=0.5pt, font=\tiny},
+		terminal/.style={ellipse, fill=black, text=white, font=\tiny\bfseries,
+				minimum width=12mm, minimum height=5.5mm, inner sep=1pt},
+		fluxo/.style={-{Latex[length=1.8mm]}, semithick},
+		rot/.style={font=\tiny\bfseries, inner sep=1pt, fill=white},
 		]
-		\node[inicio] (ini) {};
-		\node[acao, below=of ini] (a1) {Baixar o 32 CSD v2};
-		\node[acao, below=of a1] (a2) {Inventariar as fotos (SHA-256)};
-		\node[acao, below=of a2] (a3) {Manter as fotos clínicas e rotular\\(hanseníase ou não-hanseníase)};
-		\node[acao, below=of a3] (a4) {Agrupar cópias, recortes\\e fotos da mesma lesão};
-		\node[decisao, below=of a4] (d1) {As fotos de uma classe\\vêm quase todas\\da mesma origem?};
-		\node[acaop, right=7mm of d1] (a4b) {Registrar e medir o atalho\\com a linha de base\\de metadados};
-		\node[juncao, below=5mm of d1] (j1) {};
-		\node[acao, below=of j1] (a5) {Dividir os grupos em validação\\cruzada, limiar e teste};
-		\node[barra, below=of a5] (fork) {};
-		\node[acaop, below=5mm of fork, xshift=-2.4cm] (r1) {ResNet-50: escolher a\\configuração (5 dobras)};
-		\node[acaop, below=5mm of fork, xshift=2.4cm] (m1) {MobileNetV2: escolher a\\configuração (5 dobras)};
-		\node[acaop, below=of r1] (r2) {Retreinar\\(3 sementes)};
-		\node[acaop, below=of m1] (m2) {Retreinar\\(3 sementes)};
-		\node[barra, below=5mm of r2, xshift=2.4cm] (join) {};
-		\node[acao, below=of join] (a6) {Definir os limiares\\e treinar as linhas de base};
-		\node[acao, below=of a6] (a7) {Fixar modelos e limiares};
-		\node[acao, below=of a7] (a8) {Avaliar uma única vez\\no teste reservado};
-		\node[acao, below=of a8] (a9) {Análises exploratórias:\\predição seletiva e tom de pele};
-		\node[fim, below=of a9] (fimn) {};
+		\node[terminal] (ini) {INÍCIO};
+		\node[card, below=of ini] (a1) {Reunir 31 CSD, Our Normal Skin\\e Derm1M-Leprosy};
+		\node[card, below=of a1] (a2) {Manter as fotografias clínicas e rotular\\(hanseníase ou não hanseníase)};
+		\node[card, below=of a2] (a3) {Agrupar cópias, recortes\\e fotos da mesma lesão};
+		\node[card, below=of a3] (a4) {Aplicar a máscara da marca d'água\\em todas as fotografias};
+		\node[card, below=of a4] (a5) {Dividir os grupos da base principal\\em dobras, limiar e teste};
+
+		% ramo de desenvolvimento
+		\node[card, below=11mm of a5] (b1) {Treinar e validar nas dobras\\(Derm1M e aumento apenas no treino)};
+		\node[decisao, below=4mm of b1] (d1) {Foram testadas todas\\as configurações?};
+		\node[cardlado, left=9mm of d1] (nc) {Definir nova\\configuração};
+		\node[card, below=4mm of d1] (b2) {Retreinar a configuração escolhida\\(3 sementes; Derm1M no treino)};
+		\node[card, below=of b2] (b3) {Definir os limiares\\na partição de limiar};
+		\node[decisao, below=4mm of b3] (d2) {Foram ajustados todos\\os modelos de fundação?};
+		\node[cardlado, right=9mm of d2, text width=3.3cm] (na) {Definir novo modelo\\(DINOv3 ViT-S, ViT-B\\e ConvNeXt-B; PanDerm-Base)};
+
+		% linhas de base: Lima fora do laço de configurações
+		\node[card, below=5mm of d2] (lima) {Lima: registrar a AUC nas mesmas dobras,\\retreinar (configuração fixa, sem aumento)\\e definir os limiares};
+		\node[card, below=of lima] (triv) {Preparar o classificador trivial};
+		\node[card, below=of triv] (c1) {Fixar modelos e limiares e avaliar\\uma única vez no teste reservado};
+		\node[card, below=of c1] (c2) {Analisar os resultados e as\\análises complementares};
+		\node[terminal, below=of c2] (fim) {FIM};
+
+		% fluxo principal
 		\draw[fluxo] (ini) -- (a1);
 		\draw[fluxo] (a1) -- (a2);
 		\draw[fluxo] (a2) -- (a3);
 		\draw[fluxo] (a3) -- (a4);
-		\draw[fluxo] (a4) -- (d1);
-		\draw[fluxo] (d1) -- node[rot, above] {[sim]} (a4b);
-		\draw[fluxo] (a4b) |- (j1.east);
-		\draw[fluxo] (d1) -- node[rot, right] {[não]} (j1);
-		\draw[fluxo] (j1) -- (a5);
-		\draw[fluxo] (a5) -- (fork);
-		\draw[fluxo] (fork.south -| r1.north) -- (r1);
-		\draw[fluxo] (fork.south -| m1.north) -- (m1);
-		\draw[fluxo] (r1) -- (r2);
-		\draw[fluxo] (m1) -- (m2);
-		\draw[fluxo] (r2) -- (r2.south |- join.north);
-		\draw[fluxo] (m2) -- (m2.south |- join.north);
-		\draw[fluxo] (join) -- (a6);
-		\draw[fluxo] (a6) -- (a7);
-		\draw[fluxo] (a7) -- (a8);
-		\draw[fluxo] (a8) -- (a9);
-		\draw[fluxo] (a9) -- (fimn);
+		\draw[fluxo] (a4) -- (a5);
+		\draw[fluxo] (a5) -- node[rot, left=1pt] {DESENVOLVIMENTO} (b1);
+		\draw[fluxo] (b1) -- (d1);
+		\draw[fluxo] (d1) -- node[rot, right=1pt] {SIM} (b2);
+		\draw[fluxo] (d1) -- node[rot, above] {NÃO} (nc);
+		\draw[fluxo] (nc) |- (b1.west);
+		\draw[fluxo] (b2) -- (b3);
+		\draw[fluxo] (b3) -- (d2);
+		\draw[fluxo] (d2) -- node[rot, right=1pt] {SIM} (lima);
+		\draw[fluxo] (lima) -- (triv);
+		\draw[fluxo] (triv) -- (c1);
+		\draw[fluxo] (d2) -- node[rot, above] {NÃO} (na);
+		\draw[fluxo] (na) |- (b1.east);
+		\draw[fluxo] (c1) -- (c2);
+		\draw[fluxo] (c2) -- (fim);
+
+		% ramo do teste reservado, por fora
+		\coordinate (xt) at ($(na.east)+(6mm,0)$);
+		\draw[fluxo] (a5.east) -| node[rot, pos=0.2, above] {TESTE RESERVADO} (xt |- c1.east) -- (c1.east);
 	\end{tikzpicture}
-	\par\vspace{4pt}
-	\begin{tikzpicture}[
-		font=\scriptsize,
-		simb/.style={minimum height=4mm},
-		leg/.style={anchor=west, inner sep=1pt}
-		]
-		\node[circle, fill=black, minimum size=3.2mm, inner sep=0pt] (l1) at (0,0) {};
-		\node[leg] at (0.3,0) {Início};
-		\node[circle, draw, double, double distance=1pt, fill=black, minimum size=3mm, inner sep=0pt] at (1.7,0) {};
-		\node[leg] at (2.0,0) {Fim};
-		\node[draw, rounded corners=4pt, minimum width=8mm, minimum height=4mm] at (3.4,0) {};
-		\node[leg] at (3.9,0) {Atividade};
-		\draw (5.85,0) -- (6.25,0.22) -- (6.65,0) -- (6.25,-0.22) -- cycle;
-		\node[leg] at (6.75,0) {Decisão};
-		\node[draw, diamond, minimum size=4mm, inner sep=0pt] at (8.4,0) {};
-		\node[leg] at (8.7,0) {Junção};
-		\fill[black] (9.9,-0.06) rectangle (10.6,0.06);
-		\node[leg] at (10.7,0) {Paralelo};
-		\draw[-{Latex[length=1.8mm]}] (12.2,0) -- (12.9,0);
-		\node[leg] at (13.0,0) {Fluxo};
-	\end{tikzpicture}
+	\endgroup
 	\fonte{Autores.}
 \end{figure}
 
 \subsection{Abordagem de modelagem}
 \label{subsec:abordagem-modelagem}
 
-A ResNet-50 emprega blocos residuais \cite{he2016resnet} e foi usada no
-ramo visual do AI4Leprosy por \citeonline{barbieri2022}. A MobileNetV2 usa
-blocos com resíduos invertidos e gargalos lineares
-\cite{sandler2018mobilenetv2} e foi empregada na SkinLesionNet para
-classificar quatro categorias \cite{jaikishore2021}. A escolha reúne uma
-rede de referência na literatura revisada e uma rede leve, adequada a
-dispositivos com poucos recursos, como os da atenção primária. Usar duas
-arquiteturas de famílias diferentes, ao lado de uma regressão logística
-como linha de base, atende ao atributo desejável de processar os dados com
-mais de um tipo de modelo, já que a conclusão sobre um classificador pode
-mudar com a técnica e com os dados \cite{ghotra2015}.
+A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da
+literatura e os quatro modelos de fundação previstos para a classificação
+binária supervisionada com transferência de aprendizado.
 
-A abordagem é a classificação binária supervisionada com transferência de
-aprendizado. Em cada rede, a saída original será substituída por uma
-camada linear com uma unidade, que produzirá um \textit{logit}. O
-treinamento minimizará a entropia cruzada binária, ponderada pela
-frequência das classes na parcela de treino. Na inferência, a função
-sigmoide produzirá um escore entre zero e um, convertido em classe pela
-aplicação de um limiar. O treinamento, a seleção e a avaliação estão
-descritos na Subseção~\ref{subsec:procedimento-validacao} e no
+\begin{table}[H]
+	\centering
+	\caption{Modelos previstos e suas abordagens de adaptação}
+	\label{tab:modelos-avaliados}
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+		\hline
+		\textbf{Modelo} & \textbf{Arquitetura}                                                                                                                            & \textbf{Pré-treinamento} & \textbf{Adaptação e classificação} \\ \hline
+		Lima et al.: Inception V3 e Random Forest
+		                & Rede convolucional; 23 milhões de parâmetros
+		                & ImageNet
+		                & Inception V3 congelada, com entrada de 256 px, extrai 2.048 atributos; sem aumento de dados; SMOTE ($k = 3$) apenas no treino; Random Forest com 100 árvores e 12 atributos sorteados por nó (\texttt{max\_features} = 12).                                                                 \\ \hline
+		DINOv3 ViT-S
+		                & ViT-S/16; 21 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                                             \\ \hline
+		DINOv3 ViT-B
+		                & ViT-B/16; 86 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                                             \\ \hline
+		DINOv3 ConvNeXt-B
+		                & Rede convolucional; 89 milhões de parâmetros
+		                & Destilação do DINOv3, pré-treinado em imagens gerais
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                                             \\ \hline
+		PanDerm-Base
+		                & ViT-B/16; cerca de 86 milhões de parâmetros
+		                & Imagens dermatológicas; composição não detalhada para a variante Base (nota)
+		                & Ajuste parcial dos últimos blocos e camada linear de classificação.                                                                                                                                             \\ \hline
+	\end{tabular}
+	\par\smallskip
+	\begin{minipage}{\textwidth}
+		\footnotesize
+		\textit{Nota:} o pré-treinamento descrito no artigo (2,1 milhões de imagens) refere-se ao PanDerm original (ViT-L/16); o da variante Base não é detalhado nas fontes consultadas.
+	\end{minipage}
+	\fonte{Autores, com base nas referências indicadas.}
+\end{table}
+
+O DINOv3 original possui 7 bilhões de parâmetros e foi pré-treinado de
+forma autossupervisionada em cerca de 1,7 bilhão de imagens gerais
+\cite{simeoni2025dinov3}. A versão maior do PanDerm (ViT-L/16) foi
+pré-treinada em cerca de 2,1 milhões de imagens dermatológicas
+\cite{yan2025panderm}; os fundamentos desses modelos estão na Subseção~\ref{subsec:fundamentos-modelos}. A escolha forma quatro contrastes: escala (ViT-S
+$\times$ ViT-B, com o mesmo pré-treino), arquitetura (ViT-B $\times$
+ConvNeXt-B), domínio (DINOv3 ViT-B $\times$ PanDerm-Base, ambos ViT-B/16) e
+paradigma (Lima, com extração congelada, $\times$ modelos de fundação
+adaptados). O PanDerm-L não foi incluído porque o contraste de domínio
+pede escala comparável à do ViT-B e porque sua adaptação teria custo maior.
+
+Em cada modelo de fundação, uma camada linear com uma unidade produzirá um
+\textit{logit}, e a função sigmoide produzirá, na inferência, um escore
+entre zero e um, convertido em classe pela aplicação de um limiar. O
+treinamento minimizará a entropia cruzada binária calculada sobre o
+\textit{logit} (\textit{BCEWithLogits}), com peso da classe positiva igual à
+razão entre negativos e positivos do treino, recalculado em cada execução e
+incluindo as imagens do Derm1M, que elevam a proporção de positivos no treino
+em relação à do teste. Essa ponderação, como o SMOTE da linha de base de
+Lima, desloca os escores para a classe positiva e pode afastá-los das
+frequências observadas; por isso, a calibração (questão
+\hyperlink{questao-q4}{Q4}) será avaliada nos escores como produzidos, sem
+recalibração. O treinamento, a seleção e a avaliação estão descritos na
+Subseção~\ref{subsec:procedimento-validacao} e no
 Algoritmo~\ref{alg:procedimento-experimental}.
 
 \subsection{Engenharia de atributos e transformações}
 \label{subsec:preprocessamento-arquiteturas}
 
-As duas redes serão inicializadas com os pesos \texttt{IMAGENET1K\_V1} do
-TorchVision e receberão o mesmo preparo das imagens. Cada fotografia será
-redimensionada preservando a proporção, com preenchimento das bordas até
-uma resolução quadrada fixa, e normalizada com os valores documentados
-para esses pesos. A resolução de partida será de $224 \times 224$ pixels,
-a mesma do pré-treinamento; uma resolução maior só será adotada se um
-piloto no desenvolvimento mostrar ganho na validação cruzada e for viável
-no equipamento, e valerá para as duas redes. A resolução fixa também evita
-que o tamanho original do arquivo, associado à fonte, seja visto pela rede
-como pista para a classe. O preparo será determinístico na validação e no
-teste.
+Cada modelo usará os pesos pré-treinados de sua origem: os do DINOv3,
+treinados no LVD-1689M, os do PanDerm-Base e, na linha de base, os da
+Inception V3 no ImageNet. Antes do preparo, todas as fotografias recebem a
+máscara da marca d'água, aplicada antes do redimensionamento
+(Subseção~\ref{subsec:curadoria-procedencia}). Cada
+fotografia será então redimensionada preservando a proporção, com
+preenchimento das bordas até uma resolução quadrada fixa, e normalizada com
+os valores documentados para os pesos de cada modelo. A resolução será de
+$224 \times 224$ pixels nos modelos de fundação e de $256 \times 256$ pixels
+na linha de base, como no trabalho original, e não os $299 \times 299$ nativos
+da Inception V3.
+A resolução fixa também evita que o tamanho original do arquivo, associado
+à fonte, seja visto pelo modelo como pista para a classe. O preparo será
+determinístico na validação, na partição de limiar e no teste.
 
-A extração de características é feita pelas camadas convolucionais
-pré-treinadas, sem atributos manuais: a agregação por média global
-converterá os mapas de características em um vetor de comprimento fixo
-por fotografia. A regressão logística usada como linha de base
-(Subseção~\ref{subsec:linhas-base}) recebe apenas atributos do arquivo,
-como dimensões, proporção e tamanho.
+Será aplicado aumento de dados (\textit{data augmentation}) exclusivamente
+às fotografias de treino dos modelos de fundação, após a definição dos
+grupos e das partições, com três operações, cada uma com probabilidade 0,5:
+espelhamento horizontal, rotação aleatória de até $15^{\circ}$ para cada lado
+e variação de brilho e de contraste de até 10\%. A política será comum às
+fontes e às classes de treino, incluindo o Derm1M elegível, e mantida no
+retreino final. A linha de base de Lima não usa aumento, como no original;
+usa apenas o SMOTE. As versões geradas permanecerão vinculadas à fotografia e
+ao grupo de origem; não serão contadas como novos grupos independentes.
 
-A configuração principal não usará aumento de dados. Transformações
-sintéticas geram versões quase idênticas de uma mesma fotografia e podem
-reforçar características de captura de uma fonte, risco ilustrado pela
-verificação preliminar do \textit{Fredrick Skin Disease Dataset}, que
-contém um recorte de fotografia também presente no 32 CSD e no Atlas
-Dermatológico (Subseção~\ref{subsec:justificativa-colecao}). A decisão será
-confirmada com a coorientação antes do treinamento. Se o aumento de dados
-for adotado, ele será aplicado apenas na parcela de treino de cada dobra,
-nunca na validação, na partição de limiar ou no teste, e valerá igualmente
-para as duas redes. A ponderação de classes e quaisquer parâmetros
-estimados a partir das imagens seguem a mesma regra. O padrão classifica
-como antipadrão o pré-processamento que altera também os dados de teste,
-como o rebalanceamento de classes aplicado a eles
-\cite{acmSigsoftDataScience}.
+A extração de características é feita pelas camadas pré-treinadas, sem
+atributos manuais. Na linha de base, o vetor de atributos obtido pela
+agregação por média global da Inception V3 alimenta a Random Forest;
+nos modelos de fundação, o vetor de saída (token CLS nos ViT; média global
+no ConvNeXt-B) alimenta a camada de classificação, e a adaptação ajusta
+também as representações.
 
 \subsection{Procedimento do estudo e validação cruzada}
 \label{subsec:procedimento-validacao}
 
-O procedimento separa a escolha dos modelos da estimativa de desempenho,
-como recomenda a literatura de avaliação de modelos
-\cite{raschka2018,varoquaux2023}, e segue as etapas abaixo, detalhadas no
-Algoritmo~\ref{alg:procedimento-experimental}:
+O treinamento seguirá a separação entre desenvolvimento e teste descrita
+na Subseção~\ref{subsec:particoes}. A validação cruzada será usada para
+escolher a configuração de cada modelo \cite{raschka2018,varoquaux2023}.
 
+A explicação das dobras segue a sequência apresentada por
+\citeonline{lima2023dissertacao}, adaptada à divisão por grupos deste estudo:
 \begin{enumerate}
-	\item divisão da validação cruzada em 5 dobras estratificadas por grupos,
-	      ou 3, se faltarem grupos positivos \cite{roberts2017,raschka2018};
-	\item ajuste fino de cada rede a partir dos pesos do ImageNet
-	      \cite{raghu2019}, com parada antecipada e seleção da configuração
-	      pela área sob a curva ROC (\metrica{M10}) média nas dobras
-	      \cite{raschka2018};
-	\item retreino da configuração escolhida com três sementes e média dos
-	      escores, para expor e reduzir a variação entre execuções
-	      \cite{bouthillier2021};
-	\item definição dos limiares na partição própria, pelo índice de Youden
-	      e pelo ponto com sensibilidade de pelo menos 0,90 \cite{unal2017};
-	\item avaliação única no teste reservado, depois de fixados modelos,
-	      limiares e linhas de base \cite{kapoor2023,varoquaux2023}.
+	\item Dividir a parte de validação cruzada do desenvolvimento em cinco
+	      dobras, mantendo os grupos juntos e buscando preservar as
+	      proporções das categorias.
+	\item Treinar o modelo em quatro dobras e validar na que ficou de fora.
+	      Somente o treino receberá as imagens elegíveis do Derm1M e, nos
+	      modelos de fundação, o aumento de dados.
+	\item Repetir as rodadas, alternando a dobra de validação até que todas
+	      tenham sido usadas uma vez.
+	\item Escolher a configuração de cada modelo de fundação pela AUC média
+	      das dobras. Lima passa pelas mesmas dobras só para registrar a AUC,
+	      pois sua configuração é fixa.
 \end{enumerate}
 
-\begin{algorithm}[H]
+Se alguma dobra tiver menos de 20 grupos positivos, serão usadas três
+para todas as abordagens; nesse caso, cada rodada treinará em duas e
+validará na terceira. A validação cruzada permite observar a variação
+entre divisões, ao contrário de uma única divisão de validação, usada em
+14 dos 16 estudos que desenvolvem modelos na revisão
+(Subseção~\ref{subsec:rq3-metodos}).
+
+Após a seleção, cada modelo será retreinado com a configuração escolhida.
+Os critérios de duração, repetição e escolha de limiares estão na
+Subseção~\ref{subsec:hiperparametros}, e o ajuste das linhas de base, na
+Subseção~\ref{subsec:linhas-base}. O
+Algoritmo~\ref{alg:procedimento-experimental} resume essa sequência.
+
+\begin{algorithm}[!t]
 	\caption{Treinamento, seleção e avaliação dos classificadores}
 	\label{alg:procedimento-experimental}
 	\registrarcodigo{Algoritmo~\protect\ref*{alg:procedimento-experimental} -- Treinamento, seleção e avaliação dos classificadores}
 	\footnotesize
-	\algrenewcommand{\algorithmicif}{\textbf{se}}
-	\algrenewcommand{\algorithmicthen}{\textbf{então}}
+	\renewcommand{\algorithmicif}{\textbf{se}}
+	\renewcommand{\algorithmicthen}{\textbf{então}}
+	\renewcommand{\algorithmicreturn}{\textbf{retorne}}
+	\providecommand{\var}[1]{\textit{#1}}
 	\begin{algorithmic}[1]
-		\Require coleção curada $C$ com rótulos e grupos, grade $\mathcal{H}$ e três sementes $S$
-		\Ensure predições, métricas e intervalos de 95\% no teste reservado $T$
-		\State $(D,T) \gets$ \Call{DivisãoPorGrupos}{$C$, teste de 20\% a 25\%} \Comment{estratificada}
-		\State $(D_{\mathrm{cv}}, D_{\mathrm{lim}}) \gets$ \Call{DivisãoPorGrupos}{$D$, 20\% para limiar}
-		\State $k \gets 5$ e $(F_1,\ldots,F_k) \gets$ \Call{DobrasPorGrupos}{$D_{\mathrm{cv}}, k$}
-		\If{alguma dobra tiver menos de 20 grupos positivos}
-			\State $k \gets 3$ e $(F_1,\ldots,F_k) \gets$ \Call{DobrasPorGrupos}{$D_{\mathrm{cv}}, k$}
+		\Require \var{base\_principal}: 31 CSD e Our Normal Skin preparados, com grupos de fotos relacionadas
+		\Statex \hspace{\algorithmicindent}\var{derm1m}: fotografias elegíveis do Derm1M (somente hanseníase)
+		\Statex \hspace{\algorithmicindent}\var{modelos}: DINOv3 ViT-S, DINOv3 ViT-B, DINOv3 ConvNeXt-B e PanDerm-Base
+		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou últimos 6) e taxa de aprendizado
+		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }($10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$), em 9 combinações
+		\Statex \hspace{\algorithmicindent}\var{sementes}: três sementes fixas
+		\Ensure métricas, diferenças pareadas e intervalos de 95\% de cada abordagem no teste reservado
+		\Statex \textit{Partições (Subseção~\ref{subsec:particoes}): a divisão publicada do 31 CSD é refeita por grupos}
+		\State \var{desenvolvimento}, \var{teste} $\gets$ \Call{DividirPorGrupos}{\var{base\_principal}} \Comment{cerca de 80\% e 20\%}
+		\State \var{validacao\_cruzada}, \var{particao\_limiar} $\gets$ \Call{DividirPorGrupos}{\var{desenvolvimento}}
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{validacao\_cruzada}, 5}
+		\If{alguma dobra tiver menos de 20 grupos de hanseníase}
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{validacao\_cruzada}, 3} \Comment{vale para todas as abordagens}
 		\EndIf
-		\ForAll{rede $a \in \{\mbox{ResNet-50}, \mbox{MobileNetV2}\}$}
-			\ForAll{configuração $h \in \mathcal{H}$ e dobra de validação $F_i$}
-				\State Treinar $a$ com $h$ em $D_{\mathrm{cv}} \setminus F_i$, a partir dos pesos pré-treinados
-				\State Medir a AUC em $F_i$ após cada época e parar após 5 sem melhora ou 30 no total
-				\State Registrar a melhor AUC $u_{h,i}$ e a primeira época $e_{h,i}$ que a atingiu
-			\EndFor
-			\State $h_a^* \gets \arg\max_{h \in \mathcal{H}} \frac{1}{k}\sum_{i=1}^{k} u_{h,i}$
-			\State $e_a^* \gets \mathrm{mediana}_{i}(e_{h_a^*,i})$
-			\ForAll{semente $s \in S$}
-				\State Retreinar $a$ com $h_a^*$ em $D_{\mathrm{cv}}$ por $e_a^*$ épocas e obter o modelo $M_{a,s}$
-			\EndFor
-			\State Definir $\bar{p}_a(x) = \frac{1}{|S|}\sum_{s \in S} p_{a,s}(x)$, com $p_{a,s}$ dado pela sigmoide de $M_{a,s}$
-			\State Em $D_{\mathrm{lim}}$, escolher $\tau_a$ pela maior acurácia balanceada
-			\State Em $D_{\mathrm{lim}}$, escolher $\tau'_a$ pela maior especificidade com sensibilidade $\geq 0{,}90$
+		\State \var{treino\_final} $\gets$ \var{validacao\_cruzada} + \Call{SemRelacionadas}{\var{derm1m}, \var{particao\_limiar}, \var{teste}}
+		\Statex \textit{Seleção da configuração de cada modelo de fundação}
+		\ForAll{\var{modelo} em \var{modelos}}
+		\ForAll{\var{configuracao} em \var{grade}}
+		\ForAll{\var{dobra} em \var{dobras}} \Comment{a \var{dobra} valida; Derm1M só no treino}
+		\State \var{treino} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{particao\_limiar}, \var{teste}}
+		\State \var{rede} $\gets$ \Call{Carregar}{\var{modelo}} \Comment{pesos pré-treinados}
+		\State \Call{Descongelar}{\var{rede}, blocos da \var{configuracao}}
+		\State \var{auc}, \var{melhor\_epoca} $\gets$ \Call{Treinar}{\var{rede}, \var{treino} com aumento, \var{dobra}}
+		\State \Call{Registrar}{\var{modelo}, \var{configuracao}, \var{dobra}, \var{auc}, \var{melhor\_epoca}}
 		\EndFor
-		\State Ajustar as linhas de base em $D$ e registrar os modelos e limiares fixados
-		\State Avaliar os modelos e as linhas de base no mesmo teste $T$
-		\State Calcular as métricas e os intervalos por \textit{bootstrap} de grupos ($B = 2.000$)
-		\State Usar os mesmos grupos em cada reamostragem para comparar as redes de forma pareada
+		\EndFor
+		\State \var{escolhida} $\gets$ configuração com maior AUC média nas dobras
+		\State \var{epocas} $\gets$ mediana das melhores épocas da \var{escolhida}
+		\Statex \hspace{\algorithmicindent}\textit{Retreino final}
+		\ForAll{\var{semente} em \var{sementes}}
+		\State treinar \var{modelo} com \var{escolhida}, por \var{epocas} épocas, em \var{treino\_final} com aumento
+		\EndFor
+		\State \var{escore}[\var{modelo}] $\gets$ média dos escores das três execuções
+		\State \var{limiares}[\var{modelo}] $\gets$ \Call{EscolherLimiares}{\var{escore}[\var{modelo}], \var{particao\_limiar}}
+		\EndFor
+		\Statex \textit{Linhas de base (Subseção~\ref{subsec:linhas-base})}
+		\ForAll{\var{dobra} em \var{dobras}} \Comment{Lima: configuração fixa, só registro da AUC}
+		\State \var{treino} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{particao\_limiar}, \var{teste}}
+		\State \Call{Registrar}{Lima, \var{dobra}, AUC do ajuste de Lima em \var{treino}}
+		\EndFor
+		\State \var{escore}[Lima] $\gets$ \Call{Lima}{\var{treino\_final}, \var{sementes}} \Comment{SMOTE só no treino; sem aumento}
+		\State \var{limiares}[Lima] $\gets$ \Call{EscolherLimiares}{\var{escore}[Lima], \var{particao\_limiar}}
+		\State \var{escore}[trivial] $\gets$ prevalência de hanseníase em \var{treino\_final} \Comment{classe majoritária}
+		\State \Call{Registrar}{modelos, escores e limiares} \Comment{antes de abrir o teste}
+		\Statex \textit{Avaliação única no teste reservado}
+		\ForAll{\var{abordagem} entre os modelos de fundação, Lima e o trivial}
+		\State \var{previsoes} $\gets$ \Call{Classificar}{\var{escore}[\var{abordagem}], \var{limiares}[\var{abordagem}], \var{teste}} \Comment{escore $\geq$ limiar}
+		\State \var{resultados}[\var{abordagem}] $\gets$ \Call{Metricas}{\var{escore}[\var{abordagem}], \var{previsoes}, \var{teste}} \Comment{IC 95\%, \textit{bootstrap} de grupos}
+		\EndFor
+		\State \var{diferencas} $\gets$ \Call{DiferencasPareadas}{\var{escore}, \var{teste}} \Comment{\textit{bootstrap} pareado}
+		\State \Return \var{resultados}, \var{diferencas}
 	\end{algorithmic}
-	\medskip
-	\noindent\textbf{Legenda das variáveis.}
-	$C$: coleção curada; $D$: conjunto de desenvolvimento;
-	$D_{\mathrm{cv}}$: partição de validação cruzada;
-	$D_{\mathrm{lim}}$: partição de ajuste dos limiares; $T$: teste reservado.
-	$k$: número de dobras; $i$: índice da dobra; $F_i$: dobra de validação $i$.
-	$a$: arquitetura da rede; $\mathcal{H}$: grade de hiperparâmetros;
-	$h$: configuração candidata; $h_a^*$: configuração selecionada.
-	$u_{h,i}$: melhor área sob a curva ROC (AUC) para $h$ na dobra $i$;
-	$e_{h,i}$: primeira época que atingiu esse valor;
-	$e_a^*$: número de épocas do retreino.
-	$S$: conjunto de sementes; $s$: semente;
-	$M_{a,s}$: modelo retreinado com $s$; $x$: fotografia;
-	$p_{a,s}(x)$: escore de $M_{a,s}$ para $x$;
-	$\bar{p}_a(x)$: média dos escores em $S$.
-	$\tau_a$ e $\tau'_a$: limiares principal e secundário, respectivamente;
-	$B$: número de reamostragens no \textit{bootstrap}.
 	\fonte{Autores.}
 \end{algorithm}
 
-A validação cruzada foi preferida a uma única divisão de validação porque
-a revisão mostrou que 14 dos 16 estudos que desenvolvem modelos avaliam o
-desempenho em uma única divisão (Subseção~\ref{subsec:rq3-metodos}), o que
-não informa a variação entre partições. O padrão também lista como
-desejável repetir o processamento com diferentes exemplos de treino e
-teste, por exemplo por validação cruzada \cite{acmSigsoftDataScience}. A
-validação cruzada aninhada, que repetiria a seleção dentro de cada dobra
-externa, não será adotada pelo custo computacional; o teste reservado, que
-não participa de nenhuma escolha, cumpre o papel de estimativa
-independente da seleção.
+A validação cruzada aninhada, que repetiria a seleção em dobras externas,
+não será adotada pelo custo computacional. O teste reservado, sem
+participação nas escolhas, fornecerá a estimativa independente da seleção.
 
 \subsection{Seleção de hiperparâmetros}
 \label{subsec:hiperparametros}
 
-O padrão \textit{Data Science} lista entre os atributos desejáveis a
-seleção criteriosa dos hiperparâmetros dos modelos, seja a partir de
-trabalhos relacionados, seja por um otimizador automático, como a busca em
-grade \cite{acmSigsoftDataScience}. A seleção é pertinente neste estudo
-por dois motivos. Primeiro, no ajuste fino, a taxa de aprendizado e a
-quantidade de camadas liberadas alteram o quanto a rede se afasta dos pesos
-pré-treinados, e valores inadequados podem subajustar ou memorizar uma
-coleção pequena. Segundo, comparar as duas redes com valores escolhidos
-para apenas uma delas favoreceria essa rede; dar a ambas o mesmo espaço de
-busca e o mesmo orçamento reduz esse viés.
+Os hiperparâmetros serão escolhidos por busca em grade, uma das formas de
+seleção previstas pelo padrão \textit{Data Science}
+\cite{acmSigsoftDataScience}. A taxa de aprendizado e a capacidade dos
+parâmetros treináveis controlam quanto o modelo se afasta dos pesos
+pré-treinados; valores inadequados podem subajustar ou memorizar uma base
+pequena. A faixa de $10^{-4}$ a $10^{-3}$ foi definida pelos autores para o
+ajuste parcial de poucos blocos e da camada de classificação, e o piloto
+(Subseção~\ref{subsec:infraestrutura}) verificará se ela leva à divergência
+do treino. A mesma grade valerá para os quatro modelos de fundação, o que
+limita igualmente a quantidade de tentativas.
 
-Para conter o custo, apenas três hiperparâmetros serão buscados, em grade:
-a taxa de aprendizado ($10^{-4}$, $3 \times 10^{-4}$ e $10^{-3}$), o
-decaimento de pesos ($10^{-4}$ e $10^{-2}$) e as camadas liberadas (apenas
-a camada de saída, o último bloco convolucional ou toda a rede), em 18
-configurações por rede. Os demais serão fixados com base nas
-recomendações dos pesos do TorchVision e nos estudos revisados: otimizador
-AdamW, lotes de 32 fotografias e resolução de $224 \times 224$ pixels.
-A busca usará somente as dobras da validação cruzada; a partição de limiar
-e o teste não participam. A grade, a configuração escolhida e a área sob a
-curva ROC de cada configuração em cada dobra serão relatadas.
+Para conter o custo, cada modelo de fundação terá nove configurações,
+formadas por dois hiperparâmetros com três valores cada; os demais ficam
+fixos, e a linha de base mantém a configuração do trabalho original
+(Tabela~\ref{tab:grade-hiperparametros}). A busca usará somente as dobras
+da validação cruzada, sem a partição de limiar nem o teste, e a área sob a
+curva ROC de cada configuração em cada dobra será relatada.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Hiperparâmetros buscados e fixados por modelo}
+	\label{tab:grade-hiperparametros}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.1}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{1.6cm}|}
+		\hline
+		\textbf{Modelos}             & \textbf{Hiperparâmetro}                                               & \textbf{Valores}                                                  & \textbf{Situação} \\ \hline
+		DINOv3 ViT-S/16, DINOv3 ViT-B/16 e PanDerm-Base (12 blocos cada)
+		                             & Blocos Transformer descongelados
+		                             & 2: blocos 11--12;\newline 4: blocos 9--12;\newline 6: blocos 7--12.
+		                             & Buscado                                                                                                                                                       \\ \hline
+		DINOv3 ConvNeXt-B (36 blocos residuais)
+		                             & Blocos residuais descongelados
+		                             & 2: blocos 35--36;\newline 4: blocos 33--36;\newline 6: blocos 31--36.
+		                             & Buscado                                                                                                                                                       \\ \hline
+		\multirow{6}{=}{Todos os modelos de fundação}
+		                             & Taxa de aprendizado                                                   & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                          & Buscado           \\ \cline{2-4}
+		                             & Camada de classificação                                               & Linear, sempre treinada                                           & Fixo              \\ \cline{2-4}
+		                             & Demais pesos pré-treinados                                            & Congelados                                                        & Fixo              \\ \cline{2-4}
+		                             & Otimizador e decaimento de pesos                                      & AdamW; 0,05                                                       & Fixo              \\ \cline{2-4}
+		                             & Agenda da taxa                                                        & Aquecimento linear e cosseno                                      & Fixo              \\ \cline{2-4}
+		                             & Lote e resolução de entrada                                           & 32 fotografias; Subseção~\ref{subsec:preprocessamento-arquiteturas} & Fixo              \\ \hline
+		Linha de base de Lima et al. & Todos                                                                 & Configuração original (Subseção~\ref{subsec:abordagem-modelagem}) & Fixo              \\ \hline
+	\end{tabular}
+	\par\smallskip
+	\begin{minipage}{\textwidth}
+		\textit{Nota:} os blocos são numerados a partir de 1, da entrada para a
+		saída. Na ConvNeXt-B, os estágios 1, 2, 3 e 4 contêm, respectivamente,
+		os blocos 1--3, 4--6, 7--33 e 34--36. Assim, as opções de quatro e
+		seis blocos incluem o final do estágio 3 e todo o estágio 4.
+		São treinadas as camadas internas aos blocos selecionados, incluindo
+		suas normalizações, e a cabeça linear; os demais pesos, inclusive os
+		das camadas de transição entre estágios, permanecem congelados.
+		As opções de 2, 4 e 6 blocos correspondem a cerca de 17\%, 33\% e 50\% dos
+		parâmetros do ViT-B (valores próximos no ViT-S e no PanDerm-Base) e de
+		19\%, 31\% e 36\% dos da ConvNeXt-B, pois um bloco do estágio 4 tem cerca
+		de 8,4 milhões de parâmetros e um do estágio 3, cerca de 2,1 milhões; as
+		opções não se equivalem exatamente entre arquiteturas.
+	\end{minipage}
+	\endgroup
+	\fonte{Autores.}
+\end{table}
+
+Durante a busca, a AUC será medida na validação após cada época. O treino
+parará após cinco épocas sem melhora ou ao atingir 30 épocas. Será
+registrada a primeira época que alcançar a melhor AUC em cada dobra. Para
+retreinar a configuração escolhida, será usada a mediana dessas épocas,
+partindo novamente dos pesos pré-treinados. Desempates e demais
+especificações operacionais estão na Tabela~\ref{tab:especificacoes}.
+
+O retreino usará toda a parte destinada à validação cruzada, acrescida do
+Derm1M elegível. Serão feitas três execuções, com sementes diferentes para
+mostrar e reduzir a variação do treinamento \cite{bouthillier2021}. O escore
+final de cada fotografia será a média dos escores dessas execuções; o
+resultado principal de cada modelo é, assim, o de um comitê de três modelos, e
+a variação é relatada como média $\pm$ desvio padrão das métricas das três
+execuções individuais, cada uma com limiares escolhidos pelas mesmas regras.
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{11.0cm}|}
+	\caption{Especificações operacionais fixadas antes da busca}\label{tab:especificacoes}                                                                                                                                                         \\
+	\hline
+	\textbf{Item}                & \textbf{Especificação}                                                                                                                                                                                         \\ \hline
+	\endfirsthead
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:especificacoes} (continuação)}}                                                                                                                                                          \\
+	\hline
+	\textbf{Item}                & \textbf{Especificação}                                                                                                                                                                                         \\ \hline
+	\endhead
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                             \\
+	\endfoot
+	\endlastfoot
+	Pesos                        & DINOv3 ViT-S/16, ViT-B/16 e ConvNeXt-B: identificador do \textit{timm} ou do Hugging Face registrado no arquivo de configuração, com a revisão baixada; PanDerm-Base: arquivo de pesos dos autores do modelo, com hash \\ \hline
+	Saída para a classificação   & Token CLS nos ViT; média global do último mapa de atributos na ConvNeXt-B                                                                                                                                      \\ \hline
+	Agenda da taxa               & Aquecimento linear na primeira época e decaimento cosseno, com horizonte igual ao número de épocas da execução (máximo de 30 na busca; mediana das melhores épocas no retreino)                                  \\ \hline
+	Precisão numérica            & Precisão mista, igual para todos os modelos de fundação                                                                                                                                                         \\ \hline
+	Sementes                     & Busca: uma semente (180 execuções); retreino: três sementes; valores registrados no arquivo de configuração                                                                                                     \\ \hline
+	Desempate na seleção         & AUC média igual até a terceira casa decimal: menor taxa de aprendizado e, persistindo, menos blocos descongelados                                                                                              \\ \hline
+	Decisão no limiar            & Hanseníase se o escore for maior ou igual ao limiar ($\geq$); empate entre pontos de mesma sensibilidade: maior especificidade                                                                                  \\ \hline
+	Erro esperado de calibração  & 10 faixas de largura igual no intervalo de zero a um                                                                                                                                                           \\ \hline
+	Incerteza da predição seletiva & Distância do escore ao limiar principal, $|\mathrm{escore} - \mathrm{limiar}|$; abstenção quando for menor que $\delta$                                                                                              \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+Em seguida, a partição de limiar será usada para definir dois pontos de
+decisão: o principal terá a maior acurácia balanceada, equivalente ao maior
+índice de Youden; o secundário terá a maior especificidade entre os pontos
+com sensibilidade de pelo menos 0,90 \cite{unal2017}. O valor de 0,90 é uma
+convenção de triagem, que privilegia a detecção dos casos (menos falsos
+negativos) ao custo de mais falsos positivos
+(Subseção~\ref{subsec:metricas-avaliacao}), adotada sem fonte específica. O
+limiar secundário corresponde ao uso pretendido
+(Seção~\ref{sec:objetivo-avaliacao-empirica}); a sensibilidade observada no
+teste nesse limiar será relatada com intervalo de 95\% e pode ficar abaixo de
+0,90, pois o limiar é escolhido em outra partição. Se nenhum ponto da partição
+de limiar atingir 0,90, o secundário será o de maior sensibilidade, com o
+registro de que a meta não foi alcançada. O teste permanecerá fechado durante
+todas essas escolhas.
 
 \subsection{Linhas de base e comparação com o estado da arte}
 \label{subsec:linhas-base}
 
-Entre os estudos incluídos na revisão, não foi identificado um resultado
-diretamente comparável à classificação binária no 32 CSD com partições
-por grupos de fotografias relacionadas
-(Apêndice~\ref{apend:inventario-datasets}). O AI4Leprosy
-\cite{barbieri2022} usa ResNet-50 no ramo visual e combina fotografias
-com dados clínicos indisponíveis no 32 CSD. O classificador da OMS
-\cite{pons2026} conta com validação externa \cite{deps2026}, mas não está
-disponível para execução local. A SkinLesionNet \cite{jaikishore2021}
-usa MobileNetV2 para classificar quatro categorias, com partições por
-imagem.
+Conforme o padrão (Subseção~\ref{subsec:ciencia-de-dados}), este estudo
+discute as linhas de base do estado da arte, em vez de justificar sua
+ausência \cite{acmSigsoftDataScience}. A linha de base principal é uma
+reimplementação adaptada da abordagem de Lima et al., descrita na
+Subseção~\ref{subsec:abordagem-modelagem}. Sua configuração vem da
+dissertação \cite{lima2023dissertacao}, versão estendida do capítulo de livro
+incluído na revisão \cite{lima2024skin}. Ela trata o diagnóstico diferencial
+da hanseníase com uma configuração descrita em detalhe, e o autor indica,
+como trabalho futuro, avaliar outras arquiteturas de redes profundas. Suas
+limitações são a separação por paciente não informada, o uso de uma única
+coleção e a presença de várias fotografias da mesma lesão, o que pode inflar
+os resultados publicados. O cenário binário original opunha hanseníase a
+câncer de pele (Figura~11a da dissertação); aqui, a classe negativa reúne
+outras dermatoses e pele normal. Por isso, a abordagem será reimplementada
+em \textit{scikit-learn} e \textit{imbalanced-learn} (o original usou o Weka)
+e avaliada nas mesmas partições, sementes e teste reservado dos modelos de
+fundação. Como a configuração de Lima é fixa, as dobras servirão para
+registrar a variação da AUC, sem busca de hiperparâmetros. O ajuste final
+usará toda a parte destinada à validação cruzada e o Derm1M elegível. O SMOTE
+será aplicado apenas aos atributos de treino em cada execução, e não haverá
+aumento de dados, como no original.
 
-As diferenças entre coleções, classes e partições tornam impraticável
-a comparação direta com os resultados publicados
-\cite{acmSigsoftDataScience}. A origem comum entre imagens do 32 CSD e
-dos estudos de \citeonline{eita2025} e \citeonline{lima2024skin} indica
-risco de sobreposição. Os resultados publicados servirão para
-contextualizar os achados do estudo (questão \hyperlink{questao-q3}{Q3}).
+Serão ajustadas três Random Forests, com as mesmas sementes dos modelos de
+fundação. O escore final será a média dos escores das florestas, e os dois
+limiares serão escolhidos na partição própria pelas regras da
+Subseção~\ref{subsec:hiperparametros}. Essa partição não será usada para
+ajustar a Random Forest ou o SMOTE. A tarefa binária e a configuração de
+atributos e classificador (Inception V3 com entrada de 256 px, SMOTE com
+$k = 3$, 100 árvores e \texttt{max\_features} igual a 12, e não os 45 que
+seriam o padrão do \textit{scikit-learn}) seguem o cenário de duas classes do
+trabalho original. A classe negativa ampliada, a separação por grupos, a
+inclusão do Derm1M elegível, a máscara da marca d'água, as cinco dobras, a
+média entre sementes e o ajuste de limiares são adaptações ao protocolo deste
+estudo.
 
-Duas linhas de base internas serão avaliadas no mesmo teste que as
-redes. A primeira atribuirá a todas as fotografias a classe mais
-frequente no conjunto de desenvolvimento. Com as duas classes presentes
-no teste, essa regra terá acurácia balanceada (\metrica{M11}) de 0,50,
-referência de desempenho sem discriminação entre as classes. A segunda é
-uma regressão logística que usa apenas atributos do arquivo, como
-dimensões, proporção e tamanho, sem olhar o conteúdo da imagem. Se essa
-regressão superar o acaso, os atributos de origem carregam informação
-sobre a classe, e o ganho das redes deve ser interpretado em relação a ela
-(questão \hyperlink{questao-q6}{Q6}).
+A segunda linha de base atribuirá a todas as fotografias a classe mais
+frequente nos dados do retreino final, incluindo o Derm1M elegível. Essa
+regra não terá ajuste de limiar nem usará a partição reservada para isso. Seu
+escore será a prevalência de hanseníase no treino final, constante, e entrará
+nos cálculos de AUC, escore de Brier e erro esperado de calibração. Com as
+duas classes presentes no teste, essa regra terá acurácia balanceada
+(\metrica{M11}) de 0,50 e AUC de 0,50, referência de desempenho sem
+discriminação entre as classes.
+
+Para os demais estudos, a comparação direta é impraticável. O AI4Leprosy
+\cite{barbieri2022} usa ResNet-50 no ramo visual e combina fotografias com
+dados clínicos indisponíveis nas coleções deste estudo; o classificador da
+OMS \cite{pons2026} conta com validação externa \cite{deps2026}, mas não
+está disponível para execução local; e a LeprosyNet \cite{baweja2023} não
+descreve a arquitetura por completo. As diferenças entre coleções, classes
+e partições impedem comparar numericamente esses resultados com os deste
+estudo, e a origem comum com o Atlas Dermatológico, tratada na
+Subseção~\ref{subsec:justificativa-colecao}, agrava essa limitação. Os resultados publicados servirão para contextualizar os
+achados (questão \hyperlink{questao-q3}{Q3}).
 
 \section{Instrumentação}
 \label{sec:instrumentacao}
 
 Seguindo \citeonline{wohlin2024}, a instrumentação reúne os objetos do
-estudo, que são a versão 2 do 32 CSD e os pesos \texttt{IMAGENET1K\_V1} da
-ResNet-50 e da MobileNetV2 distribuídos pelo TorchVision, e os instrumentos
+estudo, que são o 31 CSD, o Our Normal Skin, o subconjunto de hanseníase do Derm1M e os pesos pré-treinados do DINOv3, do PanDerm-Base e da Inception
+V3, e os instrumentos
 de medição. Como o estudo é computacional, ela inclui também a
 infraestrutura de hardware e software exigida pelo padrão \textit{Data
-Science} \cite{acmSigsoftDataScience}.
+	Science} \cite{acmSigsoftDataScience}.
 
 \subsection{Instrumentos de medição e registro}
 \label{subsec:instrumentos-medicao}
@@ -690,20 +981,16 @@ Science} \cite{acmSigsoftDataScience}.
 	\item[Inventário.] Tabela com um registro por arquivo, com os campos
 	      descritos na Subseção~\ref{subsec:curadoria-procedencia}.
 	\item[\textit{Scripts} de curadoria.] Calculam os hashes criptográficos e
-	      perceptuais, propõem os pares candidatos a duplicata e verificam os
-	      candidatos a recorte por correspondência local.
+	      perceptuais, propõem os pares candidatos a duplicata, verificam os
+	      candidatos a recorte por correspondência local e aplicam a máscara
+	      da marca d'água.
 	\item[\textit{Scripts} de particionamento.] Geram, com semente fixa, as
 	      listas de grupos por partição e por dobra.
 	\item[\textit{Scripts} de treinamento e inferência.] Registram
 	      configuração, semente, épocas e escores por fotografia.
-	\item[\textit{Scripts} de avaliação.] Calculam a sensibilidade
-	      (\metrica{M1}), a especificidade (\metrica{M2}), a precisão
-	      (\metrica{M3}), o $F_1$ (\metrica{M4}), a acurácia (\metrica{M5}), a
-	      diferença entre grupos (\metrica{M6}), a área sob a curva ROC
-	      (\metrica{M10}), a acurácia balanceada (\metrica{M11}), o escore de
-	      Brier e o erro esperado de calibração (\metrica{M12}), a matriz de
-	      confusão e os intervalos por \textit{bootstrap} de grupos, além de
-	      medir o ITA nas regiões de pele íntegra. Esses \textit{scripts}
+	\item[\textit{Scripts} de avaliação.] Calculam as métricas da
+	      Subseção~\ref{subsec:descricao-metricas}, a matriz de
+	      confusão e os intervalos por \textit{bootstrap} de grupos. Esses \textit{scripts}
 	      serão verificados com casos de teste de resultado conhecido antes
 	      do uso.
 	\item[Registro das execuções.] Cada execução gravará um arquivo de
@@ -711,13 +998,27 @@ Science} \cite{acmSigsoftDataScience}.
 	      hiperparâmetros, a semente, as versões das bibliotecas e o
 	      identificador do \textit{commit} no controle de versão, de modo que
 	      cada resultado possa ser associado à execução que o produziu.
+	\item[Manifesto de artefatos.] Para cada fonte de dados e cada peso
+	      pré-treinado (31 CSD, Our Normal Skin, Derm1M, os três DINOv3,
+	      PanDerm-Base e Inception V3), o arquivo de configuração registrará o
+	      identificador e a versão (data do download e, no Hugging Face, a
+	      revisão), o hash SHA-256 e a licença.
 \end{description}
+
+Antes do primeiro acesso ao teste, será criada uma \textit{tag} no Git com o
+manifesto de hashes das listas de partição, dos \textit{checkpoints}, dos
+limiares, dos arquivos de configuração e do \textit{script} de avaliação. Um
+único \textit{script} lê o teste, e uma verificação no código confirmará que
+nenhum identificador do teste entra no treino. O código crítico ficará em
+arquivos \texttt{.py} versionados, e não só em cadernos, e o Google Drive
+guardará apenas artefatos.
 
 \subsection{Infraestrutura de hardware e software}
 \label{subsec:infraestrutura}
 
-O equipamento ainda não está definido: a previsão é uma máquina com placa
-gráfica NVIDIA de ao menos 8 GB, obtida com a coorientação. As ferramentas
+O treinamento e a inferência serão executados no Google Colab Pro, com
+placa gráfica NVIDIA A100 e 51 GB de memória RAM; o modelo exato da placa e
+a memória disponível em cada sessão serão registrados. As ferramentas
 previstas estão na Tabela~\ref{tab:ferramentas-software}; suas versões, o
 equipamento e o tempo de treino e de inferência por fotografia serão
 relatados com os resultados.
@@ -725,46 +1026,57 @@ relatados com os resultados.
 \begingroup
 \footnotesize
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.4cm}|}
-	\caption{Ferramentas de software previstas e seu uso no estudo}\label{tab:ferramentas-software} \\
+	\caption{Ferramentas de software previstas e seu uso no estudo}\label{tab:ferramentas-software}                                                                                     \\
 	\hline
-	\textbf{Ferramenta} & \textbf{Uso no estudo} \\ \hline
+	\textbf{Ferramenta}                  & \textbf{Uso no estudo}                                                                                                                       \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ferramentas-software} (continuação)}} \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ferramentas-software} (continuação)}}                                                                                       \\
 	\hline
-	\textbf{Ferramenta} & \textbf{Uso no estudo} \\ \hline
+	\textbf{Ferramenta}                  & \textbf{Uso no estudo}                                                                                                                       \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                \\
 	\endfoot
 	\endlastfoot
-	Python 3 & Linguagem de todos os \textit{scripts} e cadernos \\ \hline
-	Ambiente virtual (conda ou venv) & Isolamento do ambiente, com arquivo de dependências e versões fixadas \\ \hline
-	PyTorch e TorchVision & Definição das redes, pesos \texttt{IMAGENET1K\_V1}, preparo das imagens, treinamento e inferência \\ \hline
-	CUDA e cuDNN & Execução do treinamento e da inferência na placa gráfica \\ \hline
-	scikit-learn & Validação cruzada estratificada por grupos, regressão logística, classificador trivial, área sob a curva ROC, matriz de confusão e escore de Brier \\ \hline
-	NumPy e pandas & Inventário, listas de partição, tabelas de resultados e reamostragem \textit{bootstrap} \\ \hline
-	Pillow e hashlib & Leitura das imagens, atributos do arquivo (dimensões, proporção e tamanho) e cálculo do SHA-256 \\ \hline
-	ImageHash & Hashes perceptuais para levantar candidatos a duplicatas transformadas \\ \hline
-	OpenCV & Correspondência local e verificação de consistência geométrica de candidatos a recortes \\ \hline
-	scikit-image & Conversão de cor para o espaço CIELAB e cálculo do ITA \\ \hline
-	Matplotlib & Curvas ROC, diagramas de confiabilidade, matrizes de confusão e demais figuras \\ \hline
-	Jupyter Notebook & Inspeção visual das amostras, análise exploratória e geração de tabelas e figuras \\ \hline
-	Git e GitHub & Controle de versão, revisão do código entre os autores e publicação do pacote de replicação \\ \hline
+	Python 3, ambiente virtual           & Linguagem dos \textit{scripts} e cadernos; dependências e versões fixadas em arquivo                                                        \\ \hline
+	PyTorch e timm (1.0.20 ou posterior) & Carregamento dos modelos e dos pesos pré-treinados, preparo das imagens, treinamento e inferência com CUDA e cuDNN                          \\ \hline
+	scikit-learn                         & Validação cruzada estratificada por grupos, Random Forest, classificador trivial, área sob a curva ROC, matriz de confusão e escore de Brier \\ \hline
+	imbalanced-learn                     & SMOTE aplicado apenas ao treino de cada dobra na linha de base                                                                               \\ \hline
+	NumPy, pandas, Pillow e hashlib      & Inventário, listas de partição, tabelas de resultados, reamostragem \textit{bootstrap}, leitura das imagens e máscara da marca d'água       \\ \hline
+	ImageHash e OpenCV                   & Hashes perceptuais para candidatos a duplicatas e correspondência local de candidatos a recortes                                             \\ \hline
+	Matplotlib e Jupyter Notebook        & Inspeção visual, análise exploratória, curvas ROC, diagramas de confiabilidade, matrizes de confusão e demais figuras                       \\ \hline
+	Google Colab Pro e Google Drive      & Execução dos treinos na A100 e armazenamento de \textit{checkpoints} e registros; dados no disco local durante a execução                    \\ \hline
+	Git e GitHub                         & Controle de versão, revisão do código entre os autores e publicação do pacote de replicação                                                  \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
 As sementes serão fixadas, e as opções determinísticas do PyTorch serão
-ativadas quando disponíveis.
+ativadas quando disponíveis; operações CUDA podem, ainda assim, não ser
+totalmente determinísticas, e a variação entre execuções será relatada.
+
+O volume previsto é de 180 execuções de validação cruzada (4 modelos, 9
+configurações e 5 dobras), 12 retreinos (4 modelos e 3 sementes) e a linha de
+base de Lima, o que se estima em 10 a 30 horas de A100, com os dados copiados
+para o disco local. Um piloto (uma configuração em uma dobra) confirmará a
+estimativa antes da grade completa, e o consumo de unidades do Colab será
+acompanhado. Se for preciso trocar de placa, a alternativa será registrada e
+usada em todos os modelos.
 
 \subsection{Pacote de replicação}
 \label{subsec:pacote-replicacao}
 
-Serão disponibilizados, em repositório público, o inventário, as listas de
-fotografias por partição e por dobra, as regras de seleção, o guia de
+Serão disponibilizados, em repositório público, o inventário, com a lista
+das fotografias usadas de cada fonte, as listas de fotografias por partição e
+por dobra, os escores por fotografia e por execução (validação cruzada,
+limiar e teste), as regras de seleção, o guia de
 inspeção, os arquivos de configuração, o arquivo de dependências e os
 \textit{scripts} de curadoria, de treinamento e de avaliação, o que permite
-reexecutar o estudo a partir da versão pública da coleção
-\cite{acmSigsoftDataScience,wohlin2024}.
+reexecutar o estudo a partir das versões e dos registros de coleta das fontes
+\cite{acmSigsoftDataScience,wohlin2024}. Serão incluídas as partições
+publicadas e adotadas, as alterações decorrentes do agrupamento e as
+condições de uso de cada fonte. O pacote fornecerá identificadores e
+instruções de acesso; a redistribuição de imagens respeitará as condições
+específicas de cada coleção.
 
 \section{Medidas de desempenho e análise dos resultados}
 \label{sec:medidas-avaliacao-empirica}
@@ -775,16 +1087,18 @@ reexecutar o estudo a partir da versão pública da coleção
 A medida principal será a acurácia balanceada (\metrica{M11}), média entre
 a sensibilidade para hanseníase (\metrica{M1}) e a especificidade para as
 outras condições (\metrica{M2}). Ela atribui o mesmo peso às duas classes
-e não é inflada pelo desequilíbrio da coleção, em que a hanseníase
-corresponde a cerca de 13\% das imagens. Serão relatadas também a
+e não é inflada pelo desequilíbrio entre elas. A proporção final de
+hanseníase na base principal será calculada após a curadoria. Serão relatadas também a
 sensibilidade, com destaque pela finalidade de triagem, a especificidade,
 a área sob a curva ROC (\metrica{M10}), a matriz de confusão e as
-contagens, para os dois classificadores e as duas linhas de base. A
+contagens, para os quatro modelos de fundação e as duas linhas de base. A
 acurácia (\metrica{M5}), a precisão (\metrica{M3}) e o $F_1$ (\metrica{M4})
 também serão relatados, para situar os resultados em relação à literatura,
-com a ressalva de que dependem da prevalência das classes no teste. A
-calibração dos escores (questão Q4) será examinada pelo escore de Brier, pelo
-erro esperado de calibração (\metrica{M12}) e pelo diagrama de
+com a ressalva de que dependem da prevalência das classes no teste. O
+resultado principal de cada modelo é o do comitê das três sementes. A
+calibração dos escores (questão \hyperlink{questao-q4}{Q4}) será examinada,
+sem recalibração, pelo escore de Brier, pelo erro esperado de calibração
+(\metrica{M12}, com 10 faixas de largura igual) e pelo diagrama de
 confiabilidade \cite{guo2017calibration}.
 
 \subsection{Justificativa das estatísticas e das heurísticas}
@@ -800,30 +1114,31 @@ heurísticas previstas.
 
 \begingroup
 \footnotesize
+\SingleSpacing
 \setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.8cm}|}
-	\caption{Estatísticas e heurísticas do estudo}\label{tab:estatisticas-heuristicas} \\
+	\caption{Estatísticas e heurísticas do estudo}\label{tab:estatisticas-heuristicas}                                                                                                                                                   \\
 	\hline
-	\textbf{Estatística ou heurística} & \textbf{Uso} & \textbf{Justificativa} \\ \hline
+	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                    & \textbf{Justificativa}                                                                            \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:estatisticas-heuristicas} (continuação)}} \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:estatisticas-heuristicas} (continuação)}}                                                                                                                                    \\
 	\hline
-	\textbf{Estatística ou heurística} & \textbf{Uso} & \textbf{Justificativa} \\ \hline
+	\textbf{Estatística ou heurística}             & \textbf{Uso}                                                                    & \textbf{Justificativa}                                                                            \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                 \\
 	\endfoot
 	\endlastfoot
-	\textit{Bootstrap} de grupos & Intervalos de 95\% de todas as métricas, com 2.000 reamostragens estratificadas por classe e percentis & Não supõe distribuição para as métricas; reamostrar grupos preserva a dependência entre fotos relacionadas \\ \hline
-	Diferença pareada & Diferença de acurácia balanceada entre as redes, com os mesmos grupos em cada reamostragem & Expressa o tamanho do efeito com intervalo, sem teste de hipótese \cite{acmSigsoftDataScience} \\ \hline
-	Variação entre execuções & Média e desvio padrão da AUC nas dobras; métricas de cada semente & Mostra a variação entre execuções, em vez de um único valor \cite{bouthillier2021} \\ \hline
-	Tamanho do teste & Cerca de 100 grupos positivos & Semiamplitude de cerca de 8 pontos percentuais na sensibilidade (Subseção~\ref{subsec:particoes}) \\ \hline
-	Validação cruzada em 5 dobras & Seleção de configurações; 3 dobras se alguma tiver menos de 20 grupos positivos & Equilibra o custo de treino e o número de casos por dobra \\ \hline
-	AUC na seleção & Média nas dobras & Independe do limiar, o que evita limiares provisórios por dobra \\ \hline
-	Índice de Youden e sensibilidade $\geq 0{,}90$ & Limiar principal e secundário & Equilíbrio entre as classes; prioridade de não perder casos na triagem \cite{unal2017} \\ \hline
-	Parada antecipada e mediana das épocas & 5 épocas sem melhora, máximo de 30; retreino pela mediana das melhores épocas & Limita o sobreajuste; reduz a influência de dobras atípicas \\ \hline
-	Média dos escores das sementes & Escore final de cada rede & Reduz a variação devida à inicialização e à ordem dos lotes \\ \hline
-	Limiares de similaridade perceptual & Agrupamento de duplicatas & Sem valor universal; calibrados por inspeção visual de uma amostra de pares \\ \hline
-	Mínimo por faixa de tom de pele & Ao menos 10 grupos positivos e 10 negativos & Evita estimativas com denominadores muito pequenos \\ \hline
+	\textit{Bootstrap} de grupos                   & IC 95\% das métricas; 2.000 reamostragens estratificadas por classe e percentis & Preserva os grupos de fotos relacionadas                                                          \\ \hline
+	\textit{Bootstrap} pareado de grupos (Q2)      & IC 95\% de $\Delta$ da acurácia balanceada e da AUC de cada modelo de fundação contra Lima e do PanDerm-Base contra o melhor DINOv3 (maior AUC média na validação cruzada); mesmas reamostragens para as duas abordagens; descritivo, sem teste de hipótese & Considera que as abordagens são avaliadas nas mesmas fotografias \\ \hline
+	Variação entre execuções                       & Média e desvio padrão da AUC nas dobras; média $\pm$ desvio padrão das métricas das três sementes individuais & Mostra a variação entre execuções, em vez de um único valor \cite{bouthillier2021}                \\ \hline
+	Média dos escores das sementes                 & Escore final e resultado principal de cada modelo (comitê de três execuções)     & Reduz a variação devida à inicialização e à ordem dos lotes                                       \\ \hline
+	Precisão esperada do teste                     & Semiamplitude de cerca de 12, 10 e 8 pontos percentuais na sensibilidade (0,80) com 40, 60 e 100 grupos positivos; o teste não é alterado & Aproximação normal (Subseção~\ref{subsec:particoes}) \\ \hline
+	Validação cruzada em 5 dobras                  & Seleção de configurações; 3 dobras se alguma tiver menos de 20 grupos positivos & Equilibra o custo de treino e o número de casos por dobra                                         \\ \hline
+	AUC na seleção                                 & Média nas dobras                                                                & Independe do limiar, o que evita limiares provisórios por dobra                                   \\ \hline
+	Índice de Youden e sensibilidade $\geq 0{,}90$ & Limiar principal e secundário (o secundário corresponde ao uso pretendido)      & Equilíbrio entre as classes; convenção de triagem que prioriza não perder casos \cite{unal2017}   \\ \hline
+	Parada antecipada e mediana das épocas         & 5 épocas sem melhora, máximo de 30; retreino pela mediana das melhores épocas   & Limita o sobreajuste; reduz a influência de dobras atípicas                                       \\ \hline
+	Limiares de similaridade perceptual            & Agrupamento de duplicatas                                                       & Sem valor universal; calibrados por inspeção visual de uma amostra de pares                       \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -831,15 +1146,36 @@ heurísticas previstas.
 \subsection{Análises complementares}
 \label{subsec:analises-complementares}
 
-A análise exploratória de predição seletiva examinará a relação entre
-cobertura e acurácia balanceada com regras de abstenção definidas no
-desenvolvimento, informando a fração de fotografias classificadas por
-classe. A análise por tom de pele (questão Q5), também exploratória, usará
-as faixas de ITA medidas na curadoria
-(Subseção~\ref{subsec:curadoria-procedencia}). O ITA foi preferido à escala
-de Fitzpatrick, que classifica o fototipo pela reação da pele ao sol e não
-é observável em uma fotografia \cite{fitzpatrick1988}, e à escala Monk, de
-dez tons, cuja anotação visual varia entre anotadores \cite{schumann2023}.
+As análises da Tabela~\ref{tab:analises-complementares} são definidas antes da
+abertura do teste, e cada uma responde a uma questão. Salvo a comparação com e
+sem Derm1M, usam os modelos e limiares já fixados e o teste uma única vez. A
+análise sem pele normal e sem câncer de pele recebe o mesmo destaque da
+principal; as demais são exploratórias.
+
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{9.9cm}|}
+	\caption{Análises complementares e questões a que respondem}\label{tab:analises-complementares}                                                                                                                                                                                                                          \\
+	\hline
+	\textbf{Análise}        & \textbf{Questão}      & \textbf{Regra}                                                                                                                                                                                                                                      \\ \hline
+	\endfirsthead
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:analises-complementares} (continuação)}}                                                                                                                                                                                                                         \\
+	\hline
+	\textbf{Análise}        & \textbf{Questão}      & \textbf{Regra}                                                                                                                                                                                                                                      \\ \hline
+	\endhead
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                     \\
+	\endfoot
+	\endlastfoot
+	Especificidade por classe negativa & \hyperlink{questao-q1}{Q1} & Especificidade (\metrica{M2}) de cada classe do 31 CSD e da pele normal no teste, nos dois limiares, com as contagens de fotografias e grupos e IC 95\% por \textit{bootstrap} de grupos; classes com poucos grupos são descritas só pelas contagens \\ \hline
+	Diferenciais plausíveis (sem pele normal e sem câncer de pele) & \hyperlink{questao-q1}{Q1}, \hyperlink{questao-q2}{Q2} & Mesmos modelos e métricas, sem retreino, com o teste restrito à hanseníase e às outras condições do Atlas, exceto carcinoma basocelular e melanoma; os limiares são escolhidos de novo na partição de limiar com o mesmo subconjunto de negativos \\ \hline
+	Sensibilidade por forma clínica & \hyperlink{questao-q1}{Q1} & Sensibilidade (\metrica{M1}) para as formas tuberculoide, dimorfa e virchowiana no teste, nos dois limiares, com as contagens de fotografias e grupos e IC 95\%; a forma indeterminada não consta das coleções \\ \hline
+	Com e sem Derm1M, só na validação cruzada & \hyperlink{questao-q1}{Q1} & Para o modelo de maior AUC média na validação cruzada, na configuração escolhida, repetir a validação cruzada sem o Derm1M, com as mesmas dobras e sementes, e comparar a AUC média e o desvio padrão por dobra; sem usar o teste nem a partição de limiar, sem teste de hipótese; o resultado é exploratório e não altera o protocolo \\ \hline
+	Predição seletiva & \hyperlink{questao-q1}{Q1} & Incerteza: distância do escore ao limiar principal; o modelo se abstém quando ela é menor que $\delta$. Os valores de $\delta$ para coberturas-alvo definidas antes do teste são calibrados na partição de limiar (ou nas predições \textit{out-of-fold}, se ela tiver menos de 30 grupos positivos). No teste, relatam-se a acurácia balanceada em função da cobertura e a fração classificada por classe \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
 
 \subsection{Ameaças à validade}
 \label{sec:validade-avaliacao-empirica}
@@ -855,17 +1191,25 @@ interpretação.
 \label{subsec:pressupostos-tecnicos}
 
 O estudo supõe que grupos diferentes de fotografias são independentes; como
-a coleção não identifica pacientes, fotos da mesma pessoa não detectadas
+as fontes não identificam sistematicamente os pacientes, fotos da mesma pessoa não detectadas
 como relacionadas podem cair em grupos distintos, e o agrupamento por
 similaridade reduz, mas não elimina, essa dependência. Supõe também que os
-rótulos da coleção representam a condição fotografada, o que a inspeção
-manual de amostras verifica apenas em parte. A proporção de hanseníase,
-cerca de 13\% da coleção, decorre da composição do 32 CSD e não da
-prevalência em um serviço de saúde, de modo que precisão, $F_1$, acurácia e
-limiares não se transferem diretamente para outro contexto. Por fim, o ajuste
-fino supõe que as representações aprendidas no ImageNet são úteis para
-fotografias de pele, o que a comparação com as linhas de base permite
-verificar.
+rótulos das fontes representam a condição fotografada, o que a inspeção
+manual de amostras verifica apenas em parte; os do Derm1M são extraídos de
+legendas, sem revisão por especialista. A proporção de hanseníase
+decorre da composição do 31 CSD e do Our Normal Skin e será recalculada após a curadoria; ela não representa a prevalência em um serviço de
+saúde, de modo que precisão, $F_1$, acurácia e
+limiares não se transferem diretamente para outro contexto. Supõe-se
+também que as fotografias do Derm1M, vindas de livros e artigos e todas
+positivas, podem contribuir para o treino na base principal, o que a
+comparação com e sem Derm1M na validação cruzada examina. Como os
+dados de pré-treino do PanDerm-Base não são detalhados, não se pode
+descartar que incluam imagens do Derm1M ou de fontes comuns ao 31 CSD; o
+pré-treino do DINOv3, em imagens da web, também pode incluir imagens
+públicas do Atlas. Em ambos os casos, o desempenho no teste poderia ser
+otimista. Por fim, a adaptação supõe que as representações aprendidas no
+pré-treino, em imagens gerais ou dermatológicas, são úteis para fotografias
+de hanseníase, o que a comparação com as linhas de base permite verificar.
 
 \subsubsection*{Validade de construto}
 
@@ -873,58 +1217,88 @@ A validade de construto trata de quanto as medidas representam o que o
 estudo pretende investigar: a capacidade de distinguir fotografias de
 hanseníase de fotografias de outras condições. Uma primeira ameaça é a
 \textit{inadequate preoperational explication of constructs}: o desempenho
-expressa a concordância com os rótulos da coleção, não confirmados por exame
-clínico, baciloscopia ou biópsia, e o agrupamento das três formas de
-hanseníase em uma classe delimita o que a medida representa. Por isso, os
-resultados serão descritos como concordância com a anotação, e a
-sensibilidade será relatada também por forma clínica.
+expressa a concordância com os rótulos das fontes, não confirmados por exame
+clínico, baciloscopia ou biópsia, e o agrupamento das formas clínicas de
+hanseníase em uma classe delimita o que a medida representa. Além disso, o
+31 CSD não tem a forma indeterminada, e a classe negativa cobre só parte do
+diagnóstico diferencial (Tabela~\ref{tab:classes-31csd}): o construto medido
+é a distinção entre as formas tuberculoide, dimorfa e virchowiana e as
+condições presentes, e não a suspeição de hanseníase em geral. Atlas e livros
+tendem a mostrar casos típicos e bem fotografados, o que estreita o espectro
+de apresentações e pode superestimar o desempenho (viés de espectro). Por
+isso, os resultados serão descritos como concordância com a anotação, e a
+sensibilidade será relatada também por forma clínica presente no teste,
+com as contagens de fotografias e grupos
+(Subseção~\ref{subsec:analises-complementares}). Poucos grupos de uma forma
+limitarão a precisão dessa estimativa.
 
 Outra ameaça é o \textit{mono-operation bias}: o construto é medido em uma
-única coleção e em uma única modalidade de imagem, e o estudo não o
-generaliza para outras coleções ou modalidades. O \textit{mono-method bias}
+base composta e em uma única modalidade de imagem. O teste é interno ao
+31 CSD e ao Our Normal Skin e não constitui validação externa. O \textit{mono-method bias}
 é atenuado pelo uso de várias medidas em conjunto, com a acurácia
-balanceada como principal e a sensibilidade, a especificidade, a área sob a
-curva ROC, a calibração e a matriz de confusão como complementares.
+balanceada como principal (Subseção~\ref{subsec:descricao-metricas}).
 
 \subsubsection*{Validade interna}
 
 A validade interna trata de fatores que poderiam produzir o desempenho
-observado sem relação com a capacidade das redes. As duas ameaças centrais
+observado sem relação com a capacidade dos modelos. As duas ameaças centrais
 são próprias de ciência de dados. A primeira é o vazamento de dados
 (\textit{data leakage}): duplicatas, recortes e fotos da mesma lesão em
 partições diferentes inflariam o desempenho \cite{kapoor2023}, o que o
-agrupamento por hash, similaridade e inspeção visual e a divisão por grupos
-em todas as etapas controlam. A segunda é o aprendizado por atalho
-(\textit{shortcut learning}): bordas, marcas d'água, resolução ou estilo de
-captura associados a uma fonte podem permitir prever a classe sem olhar a
-lesão \cite{geirhos2020}; a auditoria de procedência, a resolução fixa, a
-linha de base com metadados e a análise sem a pele normal tratam esse risco.
+agrupamento por hash, similaridade e inspeção visual, a numeração sequencial do Atlas
+e a divisão por grupos em todas as etapas controlam. A segunda é o aprendizado
+por atalho (\textit{shortcut learning}): bordas, marcas d'água, formato,
+resolução ou estilo de captura associados a uma fonte podem permitir prever
+a classe sem olhar a lesão \cite{geirhos2020}. A máscara da marca d'água, a
+auditoria de procedência, formato e resolução por classe, a resolução fixa e
+a análise sem a pele normal tratam esse risco, mas a máscara não remove a
+pista de resolução observada no Atlas, em que as imagens de hanseníase têm o
+maior lado igual ou superior a 1.000 pixels com mais frequência. As fontes
+também se associam às classes (o Our Normal Skin só tem pele normal, e o
+Derm1M, só hanseníase) e, possivelmente, ao tom de pele, que não é anotado;
+essa associação entre fonte, tom e classe pode servir de atalho e não será
+medida. Como as fotografias do Derm1M são todas positivas, o estilo de figura
+de livro também poderia servir de atalho; esse risco é examinado só
+indiretamente, pela comparação com e sem Derm1M na validação cruzada.
 
 Há também a ameaça de \textit{instrumentation}: erros nos \textit{scripts}
 poderiam produzir métricas incorretas. Os \textit{scripts} de avaliação
 serão verificados com casos de resultado conhecido e revisados pelo outro
-autor antes da abertura do teste. Para evitar que uma rede seja favorecida,
-as duas terão a mesma grade de hiperparâmetros, as mesmas dobras e o mesmo
-preparo das imagens, e o teste permanecerá fechado até que modelos e
-limiares sejam fixados. Por fim, a aleatoriedade do treinamento e as
+autor antes da abertura do teste. As abordagens usarão as mesmas partições
+e regras de elegibilidade dos dados externos; os modelos de fundação e
+Lima terão as mesmas sementes. A máscara será comum, e a resolução e a
+normalização seguirão o preparo descrito para cada modelo. Os modelos de
+fundação terão a mesma estratégia de adaptação e a mesma grade, e Lima
+manterá sua configuração fixa; essa assimetria faz a comparação responder se
+modelos de fundação adaptados superam a abordagem da literatura como
+publicada, e não se o ganho vem só da busca. O teste permanecerá fechado até que modelos e limiares
+sejam fixados. Por fim, a aleatoriedade do treinamento e as
 operações não determinísticas da placa gráfica fazem o mesmo código produzir
 pesos diferentes; as sementes serão fixadas e o retreino será repetido com
-três sementes, com a variação relatada.
+três sementes, com a variação relatada. As sessões do Colab têm duração
+limitada e podem ser interrompidas, o que será tratado com
+\textit{checkpoints} salvos no Google Drive e com o registro do ambiente de
+cada execução.
 
 \subsubsection*{Validade externa}
 
 A validade externa trata da possibilidade de generalizar os resultados. Uma
 ameaça central é a \textit{interaction of selection and treatment}: o teste
-é interno a uma coleção pública que combina atlas e bases da internet, sem
-documentação de tom de pele, idade ou origem dos pacientes, e os resultados
-se aplicam a esse conjunto de fotografias. O acesso ao AI4Leprosy, que
-permitiria testar as redes em fotografias de outra origem, não foi concedido
+é interno à base composta por 31 CSD e Our Normal Skin. Ela reúne imagens
+de atlas e da internet, sem documentação sistemática de tom de pele, idade
+ou origem dos pacientes, e os resultados se aplicam a esse conjunto de
+fotografias. O estudo não avalia equidade por tom de pele: sem anotação do
+tom, nenhuma conclusão sobre desempenho por tom é possível. A ausência da
+forma indeterminada e o espectro de casos típicos de atlas e livros também
+restringem a generalização para apresentações iniciais e atípicas. O acesso ao AI4Leprosy, que
+permitiria testar os modelos em fotografias de outra origem, não foi concedido
 até o momento; esse é um risco conhecido e assumido, e, se o acesso ocorrer,
 a mesma avaliação poderá ser repetida sem alterar o protocolo.
 
 Outra ameaça é a \textit{interaction of setting and treatment}: fotos de
 atlas e de coleções curadas tendem a ter enquadramento e iluminação melhores
-que fotos de celular tiradas na atenção primária, e o uso no SUS exige
+que fotos de celular tiradas na atenção primária, diferença que as
+fotografias de livros e artigos do Derm1M reforçam, e o uso no SUS exige
 validação externa prospectiva. Por isso, os resultados não serão
 apresentados como evidência de efetividade clínica.
 
@@ -933,25 +1307,24 @@ apresentados como evidência de efetividade clínica.
 A validade de conclusão trata da correção das inferências sobre os
 resultados. A principal ameaça é o \textit{low statistical power}: com poucos
 grupos de hanseníase no teste, os intervalos ficam largos e diferenças
-pequenas entre as redes não podem ser distinguidas; a meta de cerca de 100
-grupos positivos limita a semiamplitude a cerca de 8 pontos percentuais
+pequenas entre os modelos não podem ser distinguidas; a semiamplitude
+esperada é de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos
+positivos, com teto de cerca de 134 fotografias positivas no teste
 (Subseção~\ref{subsec:particoes}), e os denominadores serão sempre
 relatados. A ameaça de \textit{fishing and the error rate}, decorrente de
-muitas métricas, faixas e pontos de operação, é tratada pela definição
-prévia da acurácia balanceada como medida principal e da diferença pareada
-como comparação principal; as demais análises são exploratórias.
+muitas métricas, pontos de operação e comparações, é tratada pela definição
+prévia da acurácia balanceada como medida principal e pela apresentação
+dos resultados de todas as abordagens, sem seleção posterior das mais
+favoráveis; as demais análises são exploratórias.
 
 Quanto aos \textit{violated assumptions of statistical tests}, o estudo não
 aplica testes de hipótese, mas o \textit{bootstrap} por percentis pode
 subestimar a incerteza com poucos grupos ou métricas próximas de zero ou de
-um, casos em que as contagens absolutas serão apresentadas. A
-\textit{reliability of measures} é limitada pelo ITA, que depende da
-iluminação e da câmera e só será analisado em faixas com ao menos 10 grupos
-de cada classe.
+um, casos em que as contagens absolutas serão apresentadas.
 
 Em resumo, o estudo está sujeito a ameaças em todas as categorias de
 validade, sobretudo às ligadas aos dados: rótulos sem confirmação clínica,
-vazamento, atalhos pela fonte e uma única coleção. O planejamento as torna
+vazamento, atalhos pela fonte, espectro restrito de casos e avaliação interna à base composta. O planejamento as torna
 explícitas e, quando possível, as reduz por meio do agrupamento, das linhas
 de base e do relato da incerteza; as ameaças restantes são reconhecidas como
 limitações e serão consideradas na interpretação dos resultados.
