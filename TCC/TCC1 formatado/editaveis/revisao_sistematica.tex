@@ -281,16 +281,24 @@ termos usados na busca.
 \fonte{Autores.}
 
 Os termos de cada componente foram unidos por \texttt{OR}, e os quatro
-componentes aplicáveis, por \texttt{AND}:
+componentes aplicáveis, por \texttt{AND}. A \textit{string} executada na
+Scopus, com os campos e filtros registrados no relatório PRISMA do
+Evidentia, foi:
 
 \begin{lstlisting}[frame=single,basicstyle=\footnotesize\ttfamily,columns=fullflexible,upquote=true,xleftmargin=0.03\linewidth,xrightmargin=0.03\linewidth]
+TITLE-ABS-KEY(
 ("Computer Vision" OR "artificial intelligence" OR "CNN" OR "convolutional neural network*" OR "deep learning" OR "machine learning" OR "neural network*")
 AND
-("Machine Learning Models" OR "Attention U-Net" OR "capsule network*" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "MedSAM" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT")
+("Machine Learning Models" OR "active learning" OR "Attention U-Net" OR "CapsNet" OR "capsule network*" OR "contrastive learning" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "ensemble learning" OR "Faster R-CNN" OR "federated learning" OR "LSTM" OR "Mask R-CNN" OR "MedSAM" OR "MobileNet*" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "RNN" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT" OR "YOLO*")
 AND
-("Performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity")
+("performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity")
 AND
-("Leprosy" OR "Hansen disease" OR "hanseniasis" OR "Hansen's disease" OR "skin lesion classification" OR "skin lesion segmentation")
+("leprosy" OR "Hansen disease" OR "hanseniasis" OR "Hansen's disease" OR "skin lesion classification" OR "skin lesion segmentation")
+)
+AND PUBYEAR > 2019 AND PUBYEAR < 2028
+AND ( LIMIT-TO ( SRCTYPE,"j" ) )
+AND ( LIMIT-TO ( SUBJAREA,"COMP" ) OR LIMIT-TO ( SUBJAREA,"ENGI" ) )
+AND ( LIMIT-TO ( LANGUAGE,"English" ) OR LIMIT-TO ( LANGUAGE,"Portuguese" ) )
 \end{lstlisting}
 
 A \textit{string} retornou 1.342 artigos na Scopus. Esse volume não decorre
