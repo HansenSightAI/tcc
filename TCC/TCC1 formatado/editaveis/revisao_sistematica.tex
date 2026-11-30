@@ -244,10 +244,8 @@ A estratégia de busca foi estruturada pelo modelo PICOC
 modelo PICO, em que as interseções dos componentes concentram os estudos
 mais relevantes; nesta revisão, \textit{patient} foi adaptado como
 população, e a busca usou população, intervenção, resultado e contexto. A
-Tabela~\ref{tab:picoc-termos} define cada componente e lista os termos
-usados: a população é formada por imagens de pele de pessoas com
-hanseníase ou com suspeita da doença, e a intervenção, por modelos de
-visão computacional.
+Tabela~\ref{tab:picoc-termos} resume o que cada componente abrange e os
+termos usados na busca.
 
 \begin{figure}[H]
 	\centering
@@ -259,51 +257,41 @@ visão computacional.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.7cm}|>{\footnotesize\raggedright\arraybackslash}p{4.4cm}|>{\footnotesize\raggedright\arraybackslash}p{8.2cm}|}
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{2.0cm}|>{\footnotesize\raggedright\arraybackslash}p{4.5cm}|>{\footnotesize\raggedright\arraybackslash}p{5.8cm}|}
 	\caption{Componentes do modelo PICOC adaptado e termos de busca}\label{tab:picoc-termos} \\
 	\hline
-	\textbf{Componente} & \textbf{Definição nesta revisão} & \textbf{Termos de busca (bloco da \textit{string} e campo no Evidentia)} \\ \hline
+	\textbf{Componente} & \textbf{Termo central} & \textbf{O que abrange} & \textbf{Sinônimos e termos relacionados} \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:picoc-termos} (continuação)}} \\
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:picoc-termos} (continuação)}} \\
 	\hline
-	\textbf{Componente} & \textbf{Definição nesta revisão} & \textbf{Termos de busca (bloco da \textit{string} e campo no Evidentia)} \\ \hline
+	\textbf{Componente} & \textbf{Termo central} & \textbf{O que abrange} & \textbf{Sinônimos e termos relacionados} \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	\textbf{População} (\textit{Population}) & Imagens de pele de pessoas com hanseníase ou com suspeita da doença & Bloco 4, campo ``Contexto'': \textit{leprosy}, \textit{Hansen disease}, \textit{Hansen's disease}, \textit{hanseniasis}, \textit{skin lesion classification}, \textit{skin lesion segmentation} \\ \hline
-	\textbf{Intervenção} (\textit{Intervention}) & Modelos de visão computacional: técnicas gerais e arquiteturas aplicadas às imagens & Bloco 1, campo ``População'': \textit{Computer Vision}, \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*}. Bloco 2, campo ``Intervenção'': \textit{ResNet*}, \textit{DenseNet*}, \textit{EfficientNet*}, \textit{U-Net}, \textit{Vision Transformer*}, \textit{transfer learning}, \textit{supervised learning}, entre outros (lista completa na \textit{string}) \\ \hline
-	\textbf{Comparação} (\textit{Comparison}) & Não aplicável: revisão exploratória, sem grupo de controle nem modelo de referência & --- \\ \hline
-	\textbf{Resultado} (\textit{Outcome}) & Desempenho, métricas e tarefas de detecção, classificação ou segmentação & Bloco 3: \textit{performance}, \textit{accuracy}, \textit{AUC}, \textit{ROC-AUC}, \textit{sensitivity}, \textit{specificity}, \textit{precision}, \textit{recall}, \textit{F1 score}, \textit{F1-score}, \textit{classification}, \textit{detection}, \textit{diagnosis}, \textit{evaluation}, \textit{identification}, \textit{recognition}, \textit{segmentation} \\ \hline
-	\textbf{Contexto} (\textit{Context}) & Rede pública de saúde do Brasil & Sem termo de busca \\ \hline
+	\textbf{População} (\textit{Population}) & \textit{Computer Vision} / IA & Técnicas investigadas: visão computacional, IA, redes neurais, aprendizado de máquina e profundo & \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*} \\ \hline
+		\textbf{Intervenção} (\textit{Intervention}) & Modelos de aprendizado & Arquiteturas, algoritmos e estratégias de aprendizado aplicados às imagens &
+		\textit{Machine Learning Models}, \textit{Attention U-Net}, \textit{capsule network*}, \textit{ConvNeXt*}, \textit{DenseNet*}, \textit{EfficientNet*}, \textit{MedSAM}, \textit{multi-task learning}, \textit{ResNet*}, \textit{ResUNet}, \textit{SAM3}, \textit{Segment Anything Model}, \textit{self-supervised learning}, \textit{semi-supervised learning}, \textit{supervised learning}, \textit{Swin Transformer*}, \textit{transfer learning}, \textit{U-Net}, \textit{UNet}, \textit{unsupervised learning}, \textit{Vision Transformer*}, \textit{ViT} \\ \hline
+		\textbf{Comparação} (\textit{Comparison}) & Não aplicável & Revisão exploratória, sem grupo de controle nem modelo de referência & --- \\ \hline
+		\textbf{Resultado} (\textit{Outcome}) & Desempenho e métricas & Métricas de desempenho e tarefas de detecção, classificação ou segmentação &
+		\textit{Performance}, \textit{accuracy}, \textit{AUC}, \textit{classification}, \textit{detection}, \textit{diagnosis}, \textit{evaluation}, \textit{F1 score}, \textit{F1-score}, \textit{identification}, \textit{precision}, \textit{recall}, \textit{recognition}, \textit{ROC-AUC}, \textit{segmentation}, \textit{sensitivity}, \textit{specificity} \\ \hline
+		\textbf{Contexto} (\textit{Context}) & Hanseníase & Hanseníase e análise de lesões cutâneas & \textit{Leprosy}, \textit{Hansen disease}, \textit{hanseniasis}, \textit{Hansen's disease}, \textit{skin lesion classification}, \textit{skin lesion segmentation} \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-No protocolo do Evidentia e no \textit{prompt}, as técnicas de visão
-computacional constam no campo ``População'' e os termos da doença, no
-campo ``Contexto''. Essa atribuição não altera a busca por similaridade
-semântica, mas a definição adotada nesta revisão é a da
-Tabela~\ref{tab:picoc-termos}. Os termos de cada bloco foram unidos por
-\texttt{OR}, e os blocos, por \texttt{AND}. A \textit{string} executada na
-Scopus, tal como registrada no relatório PRISMA do Evidentia, foi:
+Os termos de cada componente foram unidos por \texttt{OR}, e os quatro
+componentes aplicáveis, por \texttt{AND}:
 
-\begin{center}
-	\fbox{
-		\begin{minipage}{0.94\textwidth}
-			\footnotesize\ttfamily
-			TITLE-ABS-KEY( \\
-			( "Computer Vision" OR "artificial intelligence" OR "CNN" OR "convolutional neural network*" OR "deep learning" OR "machine learning" OR "neural network*" ) \\
-			\textbf{AND} \\
-			( "Machine Learning Models" OR "active learning" OR "Attention U-Net" OR "CapsNet" OR "capsule network*" OR "contrastive learning" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "ensemble learning" OR "Faster R-CNN" OR "federated learning" OR "LSTM" OR "Mask R-CNN" OR "MedSAM" OR "MobileNet*" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "RNN" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT" OR "YOLO*" ) \\
-			\textbf{AND} \\
-			( "performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity" ) \\
-			\textbf{AND} \\
-			( "leprosy" OR "Hansen disease" OR "hanseniasis" OR "Hansen's disease" OR "skin lesion classification" OR "skin lesion segmentation" ) ) \\
-			AND PUBYEAR > 2019 AND PUBYEAR < 2028 AND ( LIMIT-TO ( SRCTYPE,"j" ) ) AND ( LIMIT-TO ( SUBJAREA,"COMP" ) OR LIMIT-TO ( SUBJAREA,"ENGI" ) ) AND ( LIMIT-TO ( LANGUAGE,"English" ) OR LIMIT-TO ( LANGUAGE,"Portuguese" ) )
-		\end{minipage}
-	}
-\end{center}
+\begin{lstlisting}[frame=single,basicstyle=\footnotesize\ttfamily,columns=fullflexible,upquote=true,xleftmargin=0.03\linewidth,xrightmargin=0.03\linewidth]
+("Computer Vision" OR "artificial intelligence" OR "CNN" OR "convolutional neural network*" OR "deep learning" OR "machine learning" OR "neural network*")
+AND
+("Machine Learning Models" OR "Attention U-Net" OR "capsule network*" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "MedSAM" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT")
+AND
+("Performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity")
+AND
+("Leprosy" OR "Hansen disease" OR "hanseniasis" OR "Hansen's disease" OR "skin lesion classification" OR "skin lesion segmentation")
+\end{lstlisting}
 
 A \textit{string} retornou 1.342 artigos na Scopus. Esse volume não decorre
 da escassez de estudos sobre hanseníase, e sim da própria formulação: o
