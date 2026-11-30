@@ -310,60 +310,62 @@ medida de diagnóstico da hanseníase.
 \subsection{Modelos de fundação, transferência e avaliação}
 \label{subsec:fundamentos-modelos}
 
-Um modelo de fundação é treinado em grande escala, em geral sem rótulos, e
-depois adaptado a várias tarefas \cite{bommasani2021foundation}. No
-pré-treino autossupervisionado, o sinal de aprendizado vem dos próprios dados,
-sem rótulos de diagnóstico. O DINOv3 foi pré-treinado dessa forma em cerca de
-1,7 bilhão de imagens gerais e deu origem, por destilação, a versões menores
-\cite{simeoni2025dinov3}, e o PanDerm foi pré-treinado em cerca de 2,1 milhões
-de imagens de dermatologia \cite{yan2025panderm}. O Vision Transformer (ViT)
-divide a imagem em trechos e os processa por camadas de autoatenção
-\cite{dosovitskiy2020}, ao passo que a ConvNeXt é uma rede convolucional
-modernizada com escolhas de projeto dos transformadores \cite{liu2022convnext}.
+Modelos de fundação são pré-treinados em larga escala e podem ser
+adaptados a diferentes tarefas \cite{bommasani2021foundation}.
+O DINOv3 e o PanDerm foram pré-treinados de forma
+autossupervisionada, com sinais de aprendizagem obtidos a partir das
+próprias imagens. O pré-treino do DINOv3 incluiu cerca de 1,7 bilhão de imagens
+de domínio geral \cite{simeoni2025dinov3}. Já o PanDerm foi treinado em cerca de
+2,1 milhões de imagens dermatológicas \cite{yan2025panderm}.
 
-Na transferência, os pesos pré-treinados são reaproveitados em outra tarefa. As
-camadas iniciais tendem a representar características mais gerais, e as finais,
-características mais específicas da tarefa de origem \cite{yosinski2014transferable}.
-No ajuste parcial, as camadas iniciais permanecem congeladas e apenas os
-últimos blocos e a camada de classificação são treinados, o que reduz o número
-de parâmetros ajustados em bases pequenas.
+Entre as arquiteturas avaliadas, o Vision Transformer (ViT) usa
+autoatenção para relacionar trechos da imagem, enquanto a ConvNeXt usa
+convoluções \cite{dosovitskiy2020,liu2022convnext}.
+A transferência reaproveita os pesos pré-treinados em uma nova tarefa.
+Em redes convolucionais, as primeiras camadas tendem a aprender
+características mais gerais, e as últimas, características mais
+específicas da tarefa de origem \cite{yosinski2014transferable}.
+No ajuste parcial adotado no estudo, as camadas iniciais ficam
+congeladas e apenas os blocos finais e a camada de classificação
+são treinados.
 
-A validação cruzada por grupos mantém cada grupo de fotografias relacionadas,
-como as de um mesmo paciente ou lesão, em uma única dobra, evitando o vazamento
-descrito na Subseção~\ref{subsec:ciencia-de-dados}
-\cite{roberts2017,kapoor2023}. O \textit{bootstrap} estima a incerteza das
-métricas por reamostragem com reposição \cite{efron1979bootstrap}, e
-reamostrar grupos, em vez de imagens, preserva a dependência entre fotografias
-relacionadas. Para transformar o escore em decisão, é preciso um limiar,
-escolhido em dados distintos do teste. O índice de Youden, sensibilidade mais
-especificidade menos um, seleciona o ponto que equilibra os dois erros
-\cite{youden1950}, e o limiar também pode ser fixado pela maior especificidade
-entre os pontos com sensibilidade mínima \cite{unal2017}.
+A validação cruzada por grupos mantém fotografias relacionadas, como as
+de um mesmo paciente ou lesão, na mesma dobra. Isso reduz o risco de
+vazamento entre treino e validação \cite{roberts2017,kapoor2023}. O
+\textit{bootstrap} por grupos estima a incerteza das métricas
+recalculando-as em amostras de grupos sorteados com reposição. Manter
+juntas as fotografias de cada grupo preserva sua estrutura de
+dependência na reamostragem \cite{pang2023clusterbootstrap}.
 
-A avaliação de um escore tem três dimensões. A discriminação, medida pela área
-sob a curva ROC (\metrica{M10}), indica se os positivos recebem escores
-maiores que os negativos, sem fixar limiar. A operação no limiar é descrita
-pela sensibilidade, pela especificidade e pelas medidas derivadas
-(\metrica{M1} a \metrica{M5} e \metrica{M11}). A confiabilidade
-probabilística, ou calibração, indica se um escore de 0,8, por exemplo,
-corresponde a cerca de 80\% de positivos, e é medida pelo escore de Brier
-\cite{brier1950} e pelo erro esperado de calibração \cite{guo2017calibration}
-(\metrica{M12}). Redes profundas modernas podem ter boa discriminação e escores
-mal calibrados \cite{guo2017calibration}. A ponderação de classes e a
-reamostragem, como o SMOTE, alteram a frequência da classe positiva vista no
-treino. Em regressão logística, a subamostragem, a sobreamostragem e o SMOTE
-superestimaram fortemente a probabilidade da classe minoritária sem aumentar a
-área sob a curva ROC \cite{vandengoorbergh2022}. Por isso, a calibração é
-avaliada separadamente da discriminação.
+A avaliação dos escores envolve discriminação, desempenho no limiar e
+calibração. A área sob a curva ROC (\metrica{M10}) mede a capacidade de
+atribuir escores maiores aos casos positivos, considerando todos os
+limiares. Para converter os escores em decisões, define-se um limiar em
+dados separados do teste. Maximizar o índice de Youden, dado por
+sensibilidade mais especificidade menos um, atribui o mesmo peso às
+duas medidas (\metrica{M1} e \metrica{M2}) \cite{unal2017}.
+Em triagem, pode-se priorizar a detecção de casos escolhendo a maior
+especificidade entre os limiares que atingem uma sensibilidade mínima.
 
-O aprendizado por atalho ocorre quando o modelo usa características que se
-associam à classe no conjunto de dados, mas não à doença \cite{geirhos2020}. Em
-fotografias clínicas, a fonte, o formato ou o fundo da imagem podem exercer
-esse papel se estiverem associados à classe. A escala de Fitzpatrick
-classifica a pele em seis fototipos, de I a VI, segundo a reação à exposição
-solar \cite{fitzpatrick1988}. Ela é usada para descrever o tom de pele em bases
-de imagens \cite{grohFitzpatrick2021}, mas a anotação do tom a partir da
-fotografia é subjetiva \cite{schumann2023}.
+A calibração avalia a correspondência entre as probabilidades previstas
+e as frequências observadas. Por exemplo, entre casos com probabilidade
+prevista de 0,8, espera-se cerca de 80\% de positivos. A avaliação usa o
+escore de Brier \cite{brier1950} e o erro esperado de calibração
+(\metrica{M12}) \cite{guo2017calibration}. Discriminação e calibração
+podem divergir. Em regressão logística, técnicas como o SMOTE levaram à
+superestimação da probabilidade da classe minoritária sem melhorar a AUC
+\cite{vandengoorbergh2022}.
+
+O aprendizado por atalho ocorre quando o modelo explora características
+associadas à classe na base, como o fundo ou a marca d'água de uma
+fotografia, que pouco informam sobre a doença \cite{geirhos2020}.
+A interpretação do desempenho por tom de pele também depende da forma
+de anotação. A escala de Fitzpatrick distingue seis fototipos, de I a VI,
+segundo a reação da pele à exposição solar \cite{fitzpatrick1988}.
+Ela é usada em bases de imagens como o Fitzpatrick 17k
+\cite{grohFitzpatrick2021}, embora a avaliação visual do tom de pele em
+fotografias possa variar com a iluminação e entre anotadores
+\cite{schumann2023}.
 
 \section{Métricas e dimensões de avaliação}\label{muxe9tricas-e-dimensuxf5es-de-avaliauxe7uxe3o-do-gqm}
 
