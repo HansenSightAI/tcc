@@ -491,7 +491,7 @@ não métricas únicas universalmente definidas. Desempenhos de modelos
 diferentes em bases diferentes não isolam o efeito da mudança de
 distribuição.
 
-O conjunto de métricas serviu de orientação para a extração, não de lista
+O conjunto de métricas serviu de orientação para a extração, não como lista
 fechada. Medidas adicionais reportadas pelos artigos, como MCC, foram
 registradas com sua definição e contexto. A análise de equidade não foi
 critério de elegibilidade dos artigos e não foi presumida quando não havia
@@ -500,33 +500,21 @@ resultados por grupo.
 \section{Avaliação e generalização dos modelos}
 \label{sec:avaliacao-generalizacao}
 
-A avaliação de um modelo depende do desenho do estudo e da relação entre
-os dados usados no desenvolvimento e aqueles usados na avaliação. Além do
-valor de uma métrica, é necessário identificar o conjunto avaliado, a unidade
-de análise e as classes consideradas. Em uma aplicação multiclasse, por
-exemplo, uma medida global não descreve necessariamente o desempenho para
-cada doença \cite{yotsu2023}.
+A interpretação de uma métrica depende do conjunto avaliado, da unidade de
+análise e das classes consideradas. Em um classificador de doenças de pele,
+por exemplo, o desempenho global pode ocultar diferenças de acurácia entre
+doenças \cite{yotsu2023}. Da mesma forma, avaliar o desempenho por tom de
+pele requer caracterizar os grupos representados e apresentar os resultados
+de cada grupo \cite{eita2025,yotsu2023}.
 
-A generalização diz respeito ao comportamento do modelo em dados diferentes
-dos utilizados no seu desenvolvimento. Evidências obtidas em uma população
-ou conjunto específico devem ser interpretadas considerando suas condições
-de aquisição e composição. Para a análise por tons de pele, é necessário
-verificar se as características dos grupos são descritas e se as medidas
-são apresentadas separadamente; a simples presença de um grupo nas imagens
-não demonstra desempenho equivalente entre grupos \cite{eita2025,yotsu2023}.
-Esses aspectos orientam a extração das evidências na revisão.
+A generalização diz respeito à capacidade do modelo de manter seu desempenho
+em novos dados. O teste interno estima o desempenho em dados reservados das
+fontes usadas no desenvolvimento. Já o teste externo avalia o modelo em
+dados de outra origem, que podem diferir quanto à população representada ou
+às condições de aquisição das imagens.
 
-Diretrizes de relato padronizam as informações que um estudo de inteligência
-artificial deve apresentar. O CLAIM reúne itens para estudos de inteligência
-artificial em imagem médica \cite{mongan2020claim}, o TRIPOD+AI, para modelos
-de predição clínica que usam aprendizado de máquina \cite{collins2024tripodai}
-e o CLEAR Derm, para relatos de inteligência artificial em imagens
-dermatológicas \cite{daneshjou2022clear}. Essas listas organizam o relato, mas
-não substituem a evidência clínica. A avaliação de inteligência artificial em
-saúde pode ser organizada em fases análogas às da pesquisa clínica
-\cite{park2020phases}. Neste trabalho, a evidência é organizada em quatro
-degraus: o teste interno retrospectivo, o teste externo em dados de outra
-origem, a acurácia prospectiva em serviço, comparada a um padrão de
-referência, e o impacto sobre desfechos e sobre o fluxo de cuidado. O estudo
-experimental do Capítulo~\ref{cap:metodologia-experimental} corresponde ao
-primeiro degrau.
+Uma avaliação externa pode ser retrospectiva, com imagens já disponíveis,
+ou prospectiva, com dados coletados à medida que os pacientes são atendidos.
+Em serviço, é possível avaliar a acurácia nas condições de uso. Investigar
+o impacto clínico exige observar também como o uso do modelo afeta as
+decisões de cuidado ou os desfechos dos pacientes \cite{park2020phases}.
