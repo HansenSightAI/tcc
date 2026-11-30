@@ -208,70 +208,31 @@ doença contribui também para a subnotificação \cite{lima2024skin}.
 
 \subsection{Diagnóstico e triagem}
 
-O diagnóstico da hanseníase é predominantemente clínico. Não há teste
-padrão-ouro, e os sintomas podem levar de dois meses a vinte anos para
-aparecer \cite{fernandes2024}. Segundo as diretrizes da OMS e o Protocolo
-Clínico e Diretrizes Terapêuticas (PCDT) do Ministério da Saúde, o
-diagnóstico exige pelo menos um de três sinais cardinais: perda definida de
-sensibilidade em mancha hipocrômica ou avermelhada; espessamento de nervo
-periférico, com perda de sensibilidade ou fraqueza dos músculos inervados; e
-presença de bacilos álcool-ácido resistentes em esfregaço intradérmico
-\cite{oms2018diretrizes,brasil2022pcdt}. Cerca de 70\% dos casos são
-diagnosticados por história clínica e epidemiológica, anamnese e avaliação
-dermatológica e neurológica \cite{fernandes2024}. No Brasil, a maioria dos
-casos pode ser confirmada na atenção primária, e a dúvida diagnóstica leva ao
-encaminhamento para a atenção secundária \cite{brasil2022pcdt}. Os demais
-casos não apresentam as características típicas e exigem exames
-complementares.
+O diagnóstico da hanseníase é predominantemente clínico e requer ao menos um
+dos três sinais cardinais. São eles a alteração de sensibilidade em uma área
+da pele, o espessamento de nervo periférico associado a alteração sensitiva,
+motora ou autonômica e a identificação de \textit{M. leprae} em esfregaço
+intradérmico ou biópsia de pele. A baciloscopia permite detectar o bacilo
+no esfregaço, mas o resultado pode ser negativo mesmo na presença da doença,
+sobretudo nas formas paucibacilares. Quando o exame clínico deixa dúvidas,
+o exame histopatológico de uma biópsia da lesão pode auxiliar no diagnóstico
+diferencial \cite{brasil2022pcdt}.
 
-Esses exames têm papéis distintos. A baciloscopia de raspado intradérmico tem
-especificidade de 100\% e sensibilidade entre 34,4\% e 50\%
-\cite{fernandes2024}, e o PCDT prevê sua oferta na atenção primária
-\cite{brasil2022pcdt}. O exame histopatológico, feito a partir das bordas de
-lesões ativas e de nervos, é empregado quando o diagnóstico permanece
-indefinido, sobretudo no diagnóstico diferencial, e deve estar acessível na
-atenção especializada \cite{brasil2022pcdt}. A sorologia anti-PGL-1 não serve
-como teste diagnóstico isolado, pois pessoas sadias podem ser soropositivas e
-casos paucibacilares, soronegativos, mas auxilia a classificação operacional e
-a identificação de contatos de maior risco \cite{brasil2022pcdt}. O teste
-molecular (PCR em tempo real) em biópsia de pele ou de nervo foi incorporado
-ao SUS para a investigação de contatos, no nível da atenção especializada
-\cite{brasil2022pcdt}. A reação intradérmica de Mitsuda avalia a resposta
-imune celular ao bacilo, é positiva na forma tuberculoide e negativa na
-virchowiana e ajuda a classificar a forma clínica, mas não permite o
-diagnóstico \cite{lastoria2014part2}. A ausência de sintomas iniciais e a
-semelhança com outras dermatoses podem tornar o diagnóstico inconclusivo e
-atrasar o tratamento \cite{fernandes2024}.
+Lesões de hanseníase podem se assemelhar às de outras dermatoses
+\cite{fernandes2024}. O apoio à triagem por imagens, aplicação que motiva
+este estudo, consiste em sinalizar lesões cujo aspecto justifique avaliação
+clínica. Se a dúvida diagnóstica persistir na atenção primária, o paciente
+é encaminhado à atenção especializada \cite{brasil2022pcdt}.
 
-Nesse cenário, a triagem consiste em identificar casos suspeitos para
-encaminhamento à avaliação clínica, e não em estabelecer o diagnóstico. Uma fotografia de pele,
-porém, representa somente parte das informações usadas na avaliação clínica:
-a perda de sensibilidade, o acometimento neural e a baciloscopia não são
-observáveis na imagem.
-
-Na triagem, os dois erros de classificação têm consequências distintas. No
-falso negativo, a pessoa com hanseníase não é encaminhada. Como o diagnóstico
-precoce e o tratamento oportuno rompem a cadeia de transmissão e previnem
-incapacidades \cite{brasil2022pcdt}, o atraso adia a poliquimioterapia,
-favorece incapacidades e mantém a exposição dos contatos, e a proporção de
-casos novos com incapacidade de grau 2 indica detecção tardia
-\cite{oms2026wer}. No falso positivo, uma pessoa sem a doença é encaminhada.
-Como a dúvida diagnóstica na atenção primária leva à referência para a atenção
-secundária \cite{brasil2022pcdt}, cada encaminhamento indevido consome consultas
-e exames especializados, causa ansiedade e expõe a pessoa ao estigma associado
-à suspeita de hanseníase \cite{fernandes2024,lima2024skin}. O peso dos falsos
-positivos depende da prevalência: a sensibilidade e a especificidade podem
-permanecer iguais, mas o valor preditivo positivo cai quando a doença é rara na
-população examinada \cite{altman1994predictive}. No conjunto de teste interno do
-aplicativo da OMS para doenças tropicais negligenciadas de pele, por exemplo, a
-hanseníase (41 imagens, 7,1\% do teste) teve sensibilidade de 97,6\% e
-especificidade de 35,6\% entre as cinco primeiras sugestões, com precisão de
-10,3\% \cite{pons2026}. Nesse ponto de operação, perderam-se poucos casos, mas
-cerca de nove em cada dez sugestões positivas foram falsas, e em uma população
-com proporção menor de casos que a do teste a precisão tende a ser ainda
-menor. Por isso, a sensibilidade não basta para descrever o desempenho em
-triagem, e a especificidade e a precisão no ponto de operação
-(\metrica{M2} e \metrica{M3}) precisam ser examinadas junto com ela.
+Na triagem, um falso negativo pode atrasar a investigação de um caso, e um
+falso positivo pode levar a uma avaliação desnecessária. A sensibilidade
+(\metrica{M1}) indica a proporção de imagens de hanseníase que o modelo
+identifica, e a especificidade (\metrica{M2}), a proporção de imagens das
+demais classes que ele classifica como negativas. Entre as imagens
+sinalizadas, a proporção de casos de hanseníase corresponde à precisão
+(\metrica{M3}), ou valor preditivo positivo, que diminui com a prevalência
+quando a sensibilidade e a especificidade permanecem constantes
+\cite{altman1994predictive}.
 
 \subsection{Classificação clínica}
 
