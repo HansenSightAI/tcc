@@ -6,7 +6,7 @@
 \raggedbottom
 
 Este capítulo planeja um estudo observacional que utiliza ciência de
-dados para avaliar modelos de fundação na distinção entre fotografias de
+dados para comparar modelos de fundação na distinção entre fotografias de
 hanseníase e de outras condições de pele, incluindo pele normal. Serão avaliados o
 DINOv3, nas versões ViT-S, ViT-B e ConvNeXt-B \cite{simeoni2025dinov3}, e o
 PanDerm-Base, versão menor de um modelo de fundação dermatológico
@@ -123,7 +123,7 @@ e matrizes de confusão.
 \begin{samepage}
 	\begin{quote}
 		Qual o desempenho de modelos de fundação na distinção entre fotografias
-		de hanseníase (formas tuberculoide, dimorfa e virchowiana) e de outras
+		de hanseníase e de outras
 		condições de pele, incluindo pele normal, em coleções públicas?
 	\end{quote}
 \end{samepage}
@@ -259,8 +259,7 @@ O 31 CSD, versão 1, foi republicado no Kaggle por \textit{kelixo25} em
 \textit{EfficientSkinDis}. A descrição informa que as imagens vêm do Atlas
 Dermatológico e do ISIC e que os nomes das classes foram padronizados.
 A página declara 4.910 imagens em 31 categorias, com 3.916 no treino e 994 no
-teste; a cópia local tem 4.909 arquivos (3.915 e 994), e a contagem será
-conferida no download versionado. As três categorias de hanseníase são
+teste. As três categorias de hanseníase são
 \textit{Leprosy Borderline} (dimorfa), \textit{Leprosy Lepromatous}
 (virchowiana) e \textit{Leprosy Tuberculoid} (tuberculoide); a forma
 indeterminada não consta. Esses números descrevem a coleção publicada, antes
@@ -270,7 +269,7 @@ Tabela~\ref{tab:classes-31csd} mostra a origem e a contagem por classe.
 
 \begin{table}[H]
 	\centering
-	\caption{Classes do 31 CSD, origem e arquivos na cópia local}
+	\caption{Classes do 31 CSD, origem e número de arquivos}
 	\label{tab:classes-31csd}
 	\begingroup
 	\footnotesize
@@ -286,10 +285,10 @@ Tabela~\ref{tab:classes-31csd} mostra a origem e a contagem por classe.
 	\end{tabular}
 	\par\smallskip
 	\begin{minipage}{\textwidth}
-		\textit{Nota:} contagens de treino e teste somadas. A origem ISIC é identificada pelo prefixo \texttt{ISIC\_} do nome do arquivo, presente em todos os arquivos das 7 classes e em nenhum das demais; será confirmada por inspeção. $^{\dagger}$ Diagnóstico diferencial da Tabela~\ref{tab:formas-hanseniase}.
+		\textit{Nota:} contagens de treino e teste somadas; a soma por classe (4.909) difere em um arquivo do total declarado na página (4.910). A origem ISIC é identificada pelo prefixo \texttt{ISIC\_} do nome do arquivo, presente em todos os arquivos das 7 classes e em nenhum das demais; será confirmada por inspeção. $^{\dagger}$ Diagnóstico diferencial da Tabela~\ref{tab:formas-hanseniase}.
 	\end{minipage}
 	\endgroup
-	\fonte{Autores, com base na cópia local do 31 CSD \cite{kelixo31CSD2025}.}
+	\fonte{Autores, com base no 31 CSD \cite{kelixo31CSD2025}.}
 \end{table}
 
 Das dermatoses listadas como diagnóstico diferencial na
@@ -361,7 +360,7 @@ O preparo dos dados terá quatro etapas, aplicadas às três fontes:
 	      um mesmo grupo as versões de uma imagem e as fotografias da mesma
 	      lesão ou pessoa, quando identificáveis. A busca abrangerá as três
 	      fontes e usará hashes, correspondência de recortes e a numeração
-	      sequencial do Atlas: na cópia local do 31 CSD, fotografias do mesmo
+	      sequencial do Atlas: no 31 CSD, fotografias do mesmo
 	      caso tendem a ter numeração consecutiva dentro da categoria (como os
 	      arquivos 3318 e 3319 de \textit{Leprosy Borderline}), e a regra
 	      agrupará arquivos cuja diferença de numeração não passe de uma
@@ -403,7 +402,7 @@ acompanhar quais imagens foram mantidas e usadas em cada etapa.
 \label{subsec:particoes}
 
 A divisão publicada do 31 CSD será refeita por grupos, com semente fixa. Uma
-verificação na cópia local encontrou fotografias do mesmo caso nos dois lados
+verificação preliminar do 31 CSD encontrou fotografias do mesmo caso nos dois lados
 dessa divisão (por exemplo, os arquivos 3318, na pasta \texttt{train}, e
 3319, na pasta \texttt{test}, de \textit{Leprosy Borderline}), o que causaria
 vazamento. As pastas \texttt{train} e \texttt{test} serão registradas como
