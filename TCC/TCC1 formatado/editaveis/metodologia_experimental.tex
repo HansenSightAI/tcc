@@ -5,24 +5,13 @@
 % Mantém o espaçamento natural quando uma tabela passa para a página seguinte.
 \raggedbottom
 
-Este capítulo planeja um estudo observacional que utiliza ciência de
-dados para comparar modelos de fundação na distinção entre fotografias de
-hanseníase e de outras condições de pele, incluindo pele normal. Serão avaliados o
-DINOv3, nas versões ViT-S, ViT-B e ConvNeXt-B \cite{simeoni2025dinov3}, e o
-PanDerm-Base, versão menor de um modelo de fundação dermatológico
-\cite{yan2025panderm}, ao lado
-de duas linhas de base: um classificador trivial e a reimplementação
-adaptada da abordagem de \citeonline{lima2023dissertacao}. O estudo empregará dados
-secundários de três fontes públicas: o 31 CSD, o Our Normal Skin e um
-subconjunto de fotografias de hanseníase do Derm1M, obtidos por pesquisa em arquivo, com
-partições separadas por grupos de fotografias. Todas as abordagens serão
-avaliadas nas mesmas fotografias do teste reservado, formado apenas por
-fotografias da base principal (31 CSD e Our Normal Skin).
-O capítulo segue a estrutura do padrão \textit{Data Science} da ACM
-SIGSOFT \cite{acmSigsoftDataScience}: cada atributo essencial do padrão é
-tratado em uma seção ou subseção própria. A definição do objetivo e a
-análise das ameaças à validade se apoiam nos capítulos 8 e 9 de
-\citeonline{wohlin2024}.
+Neste capítulo é apresentado o planejamento de um estudo observacional, conduzido com o método de ciência de dados, para comparar modelos de fundação na distinção entre fotografias de hanseníase \textcolor{red}{e de outras condições de pele,} \todo[color=yellow, size=\tiny]{Como de outras condições de pele? O foco do trabalho é hanseníase}
+incluindo pele normal. Serão avaliados o DINOv3 (versões ViT-S, ViT-B e ConvNeXt-B)
+\cite{simeoni2025dinov3} e o PanDerm-Base, versão menor de um modelo de fundação dermatológico
+\cite{yan2025panderm}, comparados a duas linhas de base: um classificador trivial e a reimplementação
+adaptada da abordagem de \citeonline{lima2023dissertacao}.
+
+
 
 \section{Oportunidade e aplicabilidade do padrão}
 \label{sec:oportunidade-aplicabilidade}
@@ -31,12 +20,10 @@ análise das ameaças à validade se apoiam nos capítulos 8 e 9 de
 \label{subsec:oportunidade}
 
 O planejamento responde a parte das lacunas identificadas no
-Capítulo~\ref{cap:revisao-literatura}: apenas 2 dos 16 estudos que
-desenvolvem modelos declaram separar os dados por paciente, nenhum relata
-acurácia balanceada nem calibração, e, em um dos estudos que relatam
+Capítulo~\ref{cap:revisao-literatura}: apenas 2 dos 16 estudos selecionados na revisão da literatura deste trabalho desenvolvem modelos que declaram separar os dados por paciente. Nenhum dos artigos selecionados relata
+acurácia balanceada nem calibração. Ainda, um dos estudos que relatou
 resultado por classe, o acerto da hanseníase foi muito inferior ao global, de
-modo que indicadores globais podem esconder o desempenho na doença. Além disso, nos estudos revisados
-também não foram encontrados modelos de fundação aplicados à hanseníase,
+modo que indicadores globais podem esconder o desempenho na doença.  Por fim, nos estudos revisados também não foram encontrados modelos de fundação aplicados à hanseníase,
 embora esses modelos já tenham sido avaliados em outras doenças de pele
 \cite{yan2025panderm}. A disponibilidade de coleções públicas com imagens de
 hanseníase e de outras dermatoses e de modelos de fundação com pesos
@@ -117,16 +104,26 @@ e matrizes de confusão.
 % \endgroup
 % \fonte{Autores.}
 
-\section{Objetivo e questões do estudo}
+\section{Objetivo e questões específicas}
 \label{sec:objetivo-avaliacao-empirica}
+
+\todo[inline, color=pink]{Aqui faltou contextualizar a retomada da QP principal. }
+
+\todo[inline, color=pink]{Essa questão é divergente da QP principal. Não se trata só do trecho "...e de outras condições de pele,..." Isso muda o foco da pesquisa. Se isso não tiver partido do prof. Vinícius, na última conversa que vocês tiveram, corrijam de acordo com a QP principal da introdução. }
 
 \begin{samepage}
 	\begin{quote}
-		Qual o desempenho de modelos de fundação na distinção entre fotografias
+		\textbf{\textit{Qual o desempenho de modelos de fundação na distinção entre fotografias
 		de hanseníase e de outras
-		condições de pele, incluindo pele normal, em coleções públicas?
+		condições de pele, incluindo pele normal, em coleções públicas?}}
 	\end{quote}
 \end{samepage}
+
+
+
+
+\todo[inline, color=pink]{Reescrevam toda essa subseção.Deixem esta estrutura em tabela apenas na introdução. Aqui não estamos usando o GQM adaptado, mas sim o GQM original. Não temos uma questão específica, mas quatro, cada qual com suas métricas. Façam a relação delas com a questão principal, deixando claro que essas são específicas do estudo de ciência de dados. Elas são derivadas da principal e respondê-las, endereça a resposta à QP principal. Verifiquem a estrutura utilizada nos tccs de exemplo que eu passei para vocês no início do semestre. }
+
 
 O objetivo segue os cinco campos do GQM apresentado na
 Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}, em consonância com a
@@ -163,6 +160,8 @@ como suspeita; a classificação não substituiria a avaliação clínica. Esse 
 justifica a ênfase na sensibilidade e o limiar de sensibilidade de pelo menos
 0,90 (Subseção~\ref{subsec:hiperparametros}). O estudo é retrospectivo, usa
 fotografias de atlas e de publicações e não valida esse uso.
+
+\todo[inline, color=pink]{Esse parágrafo acima está fora de contexto. Vejam outra seção que ele se encaixe melhor. Ele não é parte do GQM. }
 
 Seguindo o GQM, o objetivo se desdobra em questões, e cada questão é
 respondida por métricas definidas na Subseção~\ref{subsec:metricas-avaliacao}.
@@ -206,10 +205,16 @@ Subseção~\ref{subsec:analises-complementares}.
 \endgroup
 \fonte{Autores.}
 
+
+
+\todo[inline, color=pink]{Ficou muito confuso as métricas da Q2. Ex: O que significa isso: 'diferenças ($\Delta$) de acurácia balanceada e de AUC de cada modelo de fundação contra Lima e do PanDerm-Base contra o melhor DINOv3, com intervalos de 95\% por bootstrap pareado de grupos (descritivo, sem teste de hipótese)?}
+
+
+
 \section{Seleção e preparação dos dados}
 \label{sec:particionamento-avaliacao-empirica}
 
-\subsection{Como e por que os dados foram selecionados}
+\subsection{Seleção dos dados para o treinamento e o teste}
 \label{subsec:justificativa-colecao}
 
 O estudo usará três fontes de imagens. A base principal será composta pelo
@@ -218,9 +223,13 @@ usados no desenvolvimento e no teste. O subconjunto de hanseníase do
 Derm1M complementará apenas o treino, aumentando o número de exemplos
 positivos.
 
+\todo[inline, color=pink]{Inserir uma nota de rodapé para cada um dos datasets com o link de acesso}
+
+\todo[inline, color=pink]{A definição dessas datasets e como eles serão utilizados para treino/teste foi discutida com o professor Vinícius? }
+
 A seleção considerou os conjuntos identificados na revisão
 (Apêndice~\ref{apend:inventario-datasets}) e em busca complementar. O 31 CSD
-reúne hanseníase e outras condições dermatológicas, e o Our Normal Skin
+reúne hanseníase e outras condições dermatológicas, e o \textit{Our Normal Skin}
 acrescenta fotografias anotadas como pele normal. O acesso direto a essas
 fontes permite documentar separadamente sua procedência e aproveitar a
 divisão publicada do 31 CSD como ponto de partida, sujeita à auditoria de
@@ -337,6 +346,9 @@ restringe o uso a fins não comerciais.
 \subsection{Pré-processamento, filtragem e categorização dos dados}
 \label{subsec:curadoria-procedencia}
 
+
+
+
 O preparo dos dados terá quatro etapas, aplicadas às três fontes:
 
 \begin{enumerate}
@@ -384,6 +396,11 @@ O preparo dos dados terá quatro etapas, aplicadas às três fontes:
 	      (Seção~\ref{sec:validade-avaliacao-empirica}).
 \end{enumerate}
 
+\todo[inline, color=pink]{Como vocês chegaram nessas etapas e nesses detalhes? }
+
+\todo[inline, color=pink]{Em relação a primeira etapa, vocês não são dois pesquisadores independentes, mas os próprios autores do TCC. Então, não é possível dizer que a inspeção é independente. Corrijam isso. }
+
+
 Para localizar cópias, serão usados hashes criptográficos, que identificam
 arquivos iguais, e hashes perceptuais, que indicam semelhança visual. Os
 candidatos a recorte serão gerados pelos vizinhos mais próximos por
@@ -392,10 +409,15 @@ fontes, e verificados por correspondência local, consistência geométrica e
 inspeção visual. Os limites de similaridade serão definidos pela inspeção de
 uma amostra de pares e registrados.
 
+\todo[inline, color=pink]{Como vocês chegaram nessas  nesses detalhes do parágrafo anterior? Ex: hashes perceptuais, vizinhos mais próximos por embedding, consistência geométrica? }
+
+
 O inventário terá um registro por arquivo: versão da fonte, nome do arquivo,
 modalidade, categoria original, rótulo binário, procedência conhecida,
 grupo, partição publicada quando houver, partição adotada e motivo de exclusão. Ele permitirá
 acompanhar quais imagens foram mantidas e usadas em cada etapa.
+
+\todo[inline, color=pink]{Com os datasets utilizados é possível fazer toda essa curadoria proposta no parágrafo acima?}
 
 \subsection{Partições e unidade de agrupamento}
 \label{subsec:particoes}
@@ -411,12 +433,16 @@ as fotografias de um grupo juntas. Serão registrados os grupos antes e depois
 de cada regra de agrupamento (Subseção~\ref{subsec:curadoria-procedencia}) e
 os que cruzavam a divisão publicada \cite{kapoor2023,roberts2017,raschka2018}.
 
-Os grupos do Our Normal Skin, formados pelas regras de hash e de
-similaridade (a numeração sequencial vale só para o Atlas), serão
+\todo[inline, color=pink]{Como vocês chegaram nessas  nesses detalhes do parágrafo acima? Ex: Vazamento, proporção de 80\% para desenvolvimento e 20\% para teste, cruzar com a divisão publicada por Kapoor, Roberts e Raschka. }
+
+Os grupos do \textcolor{red}{Our Normal Skin} \todo[color=yellow, size=\tiny]{Corrigir o itálico em todo documento para Our Normal Skin.}, formados pelas regras de hash e de similaridade (a numeração sequencial vale só para o Atlas), serão
 distribuídos na mesma proporção desenvolvimento/teste, com semente fixa.
 Fotografias relacionadas a imagens do 31 CSD acompanharão a partição do
 grupo correspondente. Esse agrupamento reduz o risco de vazamento, mas não
 garante a identificação de todas as fotografias de uma mesma pessoa.
+
+\todo[inline, color=pink]{Que regras de hash e de similaridade? Como vocês chegaram nessas regras? }
+
 
 Após essa separação, o desenvolvimento da base principal será dividido em
 uma parte para validação cruzada (cerca de 80\%) e outra para escolher os
@@ -459,6 +485,8 @@ precisão. Se a partição de limiar tiver menos de 30 grupos positivos, os
 limiares serão escolhidos nas predições \textit{out-of-fold} da validação
 cruzada.
 
+\todo[inline, color=pink]{Como vocês chegaram a essa divisão de dados?}
+
 Para o Derm1M, em cada rodada, serão excluídas as
 imagens relacionadas à validação, à partição de limiar ou ao teste. No
 retreino final, a exclusão considerará a partição de limiar e o teste. Por
@@ -467,13 +495,18 @@ fora do treino daquela rodada. Imagens sem correspondência na base
 principal poderão participar de todos os treinos. As quantidades e
 exclusões serão registradas por execução.
 
+\todo[inline, color=pink]{Como vocês chegaram nessas  nesse raciocínio e detalhes do parágrafo acima? }
+
+
 \section{Configuração do estudo e modelagem}
 \label{sec:configuracao-avaliacao-empirica}
 
 \subsection{Configuração do estudo}
 \label{subsec:configuracao-estudo}
 
-A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline}
+
+
+A \textcolor{red}{Figura} \todo[color=yellow, size=\tiny]{Ref. quebrada. Corrigir.}~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline}
 de aprendizado de máquina do estudo, que serve como diagrama de fluxo de
 dados do padrão \textit{Data Science} \cite{acmSigsoftDataScience}: as etapas
 de dados e de treinamento e avaliação, os artefatos produzidos em cada etapa
@@ -572,6 +605,10 @@ resume o treinamento, a seleção e o teste.
 	\fonte{Autores.}
 \end{figure}
 
+
+\todo[inline, color=pink]{Esse fluxo de atividades precisa ser validado com o prof. Vinícius}
+
+
 \subsection{Abordagem de modelagem}
 \label{subsec:abordagem-modelagem}
 
@@ -631,6 +668,8 @@ paradigma (Lima, com extração congelada, $\times$ modelos de fundação
 adaptados). O PanDerm-L não foi incluído porque o contraste de domínio
 pede escala comparável à do ViT-B e porque sua adaptação teria custo maior.
 
+\todo[inline, color=pink]{Como vocês chegaram nessas escolhas de modelos e contrastes?}
+
 Em cada modelo de fundação, uma camada linear com uma unidade produzirá um
 \textit{logit}, e a função sigmoide produzirá, na inferência, um escore
 entre zero e um, convertido em classe pela aplicação de um limiar. O
@@ -645,6 +684,10 @@ frequências observadas; por isso, a calibração (questão
 recalibração. O treinamento, a seleção e a avaliação estão descritos na
 Subseção~\ref{subsec:procedimento-validacao} e no
 Algoritmo~\ref{alg:procedimento-experimental}.
+
+
+\todo[inline, color=pink]{Como vocês chegaram nessdetalhes no parágrafo acima? Ex: função sigmoide, limiar, entropia cruzada binária, SMOTE, ponderação, calibração.}
+
 
 \subsection{Engenharia de atributos e transformações}
 \label{subsec:preprocessamento-arquiteturas}
@@ -664,6 +707,9 @@ A resolução fixa também evita que o tamanho original do arquivo, associado
 à fonte, seja visto pelo modelo como pista para a classe. O preparo será
 determinístico na validação, na partição de limiar e no teste.
 
+
+\todo[inline, color=pink]{Como vocês chegaram nesses detalhes do parágrafo acima? Ex: redimensionamento, preenchimento das bordas, resolução fixa, normalização.}
+
 Será aplicado aumento de dados (\textit{data augmentation}) exclusivamente
 às fotografias de treino dos modelos de fundação, após a definição dos
 grupos e das partições, com três operações, cada uma com probabilidade 0,5:
@@ -673,6 +719,8 @@ fontes e às classes de treino, incluindo o Derm1M elegível, e mantida no
 retreino final. A linha de base de Lima não usa aumento, como no original;
 usa apenas o SMOTE. As versões geradas permanecerão vinculadas à fotografia e
 ao grupo de origem; não serão contadas como novos grupos independentes.
+
+\todo[inline, color=pink]{Na última reunião que tivemos todos juntos, com a participação do prof. Vinícius, discutimos que não haveria nenhum tratamento de aumento de dados. E vocês afirmam isso no primeiro parágrafo da subseção 4.4.6. Com isso aparece aqui? Como vocês chegaram a todos esses detalhes do parágrafo acima? Ex: aumento de dados, espelhamento horizontal, rotação aleatória, variação de brilho e contraste.}
 
 A extração de características é feita pelas camadas pré-treinadas, sem
 atributos manuais. Na linha de base, o vetor de atributos obtido pela
@@ -688,8 +736,14 @@ O treinamento seguirá a separação entre desenvolvimento e teste descrita
 na Subseção~\ref{subsec:particoes}. A validação cruzada será usada para
 escolher a configuração de cada modelo \cite{raschka2018,varoquaux2023}.
 
+\todo[inline, color=pink]{Como vocês chegaram nesses procedimentos?}
+
 A explicação das dobras segue a sequência apresentada por
 \citeonline{lima2023dissertacao}, adaptada à divisão por grupos deste estudo:
+
+\todo[inline, color=pink]{O que é explicação das dobras adaptada à divisão por grupos? }
+
+
 \begin{enumerate}
 	\item Dividir a parte de validação cruzada do desenvolvimento em cinco
 	      dobras, mantendo os grupos juntos e buscando preservar as
@@ -716,6 +770,10 @@ Os critérios de duração, repetição e escolha de limiares estão na
 Subseção~\ref{subsec:hiperparametros}, e o ajuste das linhas de base, na
 Subseção~\ref{subsec:linhas-base}. O
 Algoritmo~\ref{alg:procedimento-experimental} resume essa sequência.
+
+
+\todo[inline, color=pink]{Como vocês chegaram nesse algoritmo? Vocês são capazes de explicar cada passo?}
+
 
 \begin{algorithm}[!t]
 	\caption{Treinamento, seleção e avaliação dos classificadores}
@@ -800,12 +858,22 @@ ajuste parcial de poucos blocos e da camada de classificação, e o piloto
 do treino. A mesma grade valerá para os quatro modelos de fundação, o que
 limita igualmente a quantidade de tentativas.
 
+\todo[inline, color=pink]{Como e por que A faixa de $10^{-4}$ a $10^{-3}$ foi definida?}
+
+
+\todo[inline, color=pink]{O que significa "o piloto verificará se ela leva à divergência do treino"?}
+
+\todo[inline, color=pink]{O que significa "a mesma grade valerá para os quatro modelos de fundação"?}
+
+
 Para conter o custo, cada modelo de fundação terá nove configurações,
 formadas por dois hiperparâmetros com três valores cada; os demais ficam
 fixos, e a linha de base mantém a configuração do trabalho original
 (Tabela~\ref{tab:grade-hiperparametros}). A busca usará somente as dobras
 da validação cruzada, sem a partição de limiar nem o teste, e a área sob a
 curva ROC de cada configuração em cada dobra será relatada.
+
+\todo[inline, color=pink]{Em que vocês se basearam para definir essa abordagem do parágrafo acima?}
 
 \begin{table}[!htbp]
 	\centering
@@ -870,6 +938,11 @@ resultado principal de cada modelo é, assim, o de um comitê de três modelos, 
 a variação é relatada como média $\pm$ desvio padrão das métricas das três
 execuções individuais, cada uma com limiares escolhidos pelas mesmas regras.
 
+
+
+
+\todo[inline, color=pink]{Como e por que vocês chegaram nessas definições da tabela 24(Hiperparâmetros buscados e fixados por modelo) e 25 (Especificações operacionais fixadas antes da busca)?}
+
 \begingroup
 \footnotesize
 \SingleSpacing
@@ -914,10 +987,12 @@ de limiar atingir 0,90, o secundário será o de maior sensibilidade, com o
 registro de que a meta não foi alcançada. O teste permanecerá fechado durante
 todas essas escolhas.
 
+\todo[inline, color=pink]{Por que vocês escreveram essa próxima subseção? Caso ela não tenha sido exigida pelo prof. Vinícius, retirem. Vocês estão fazendo um tcc de graduação, não uma dissertação de mestrado ou tese de doutorado.}
+
 \subsection{Linhas de base e comparação com o estado da arte}
 \label{subsec:linhas-base}
 
-Conforme o padrão (Subseção~\ref{subsec:ciencia-de-dados}), este estudo
+Conforme o \textcolor{red}{padrão} \todo[color=yellow, size=\tiny]{Não se trata de um padrão, mas sim de um método empírico. Estou fazendo essa anotação aqui, mas precisa ser corrigido em todo o texto.} (Subseção~\ref{subsec:ciencia-de-dados}), este estudo
 discute as linhas de base do estado da arte, em vez de justificar sua
 ausência \cite{acmSigsoftDataScience}. A linha de base principal é uma
 reimplementação adaptada da abordagem de Lima et al., descrita na
@@ -1062,6 +1137,8 @@ As sementes serão fixadas, e as opções determinísticas do PyTorch serão
 ativadas quando disponíveis; operações CUDA podem, ainda assim, não ser
 totalmente determinísticas, e a variação entre execuções será relatada.
 
+\todo[inline, color=pink]{Como assim, 'operações CUDA'? É a primeira vez que vocês mencionam CUDA. Vocês precisam explicar o que é CUDA, para que serve e por que ele é relevante para o estudo.}
+
 O volume previsto é de 180 execuções de validação cruzada (4 modelos, 9
 configurações e 5 dobras), 12 retreinos (4 modelos e 3 sementes) e a linha de
 base de Lima, o que se estima em 10 a 30 horas de A100, com os dados copiados
@@ -1069,6 +1146,9 @@ para o disco local. Um piloto (uma configuração em uma dobra) confirmará a
 estimativa antes da grade completa, e o consumo de unidades do Colab será
 acompanhado. Se for preciso trocar de placa, a alternativa será registrada e
 usada em todos os modelos.
+
+\todo[inline, color=pink]{Novamente, essas assunções do parágrafo acima precisam ser validadas com o prof. Vinícius.}
+
 
 \subsection{Pacote de replicação}
 \label{subsec:pacote-replicacao}
@@ -1151,6 +1231,8 @@ heurísticas previstas.
 \endgroup
 \fonte{Autores.}
 
+\todo[inline, color=pink]{Como vocês chegaram nessas estatísticas e heurísticas? Isso precisa ser explicado e também validado com o prof. Vinícius.}
+
 \subsection{Análises complementares}
 \label{subsec:analises-complementares}
 
@@ -1159,6 +1241,13 @@ abertura do teste, e cada uma responde a uma questão. Salvo a comparação com 
 sem Derm1M, usam os modelos e limiares já fixados e o teste uma única vez. A
 análise sem pele normal e sem câncer de pele recebe o mesmo destaque da
 principal; as demais são exploratórias.
+
+\todo[inline, color=pink]{Por que são necessárias análises complementares? }
+
+
+\todo[inline, color=pink]{Por que isso: 'A análise sem pele normal e sem câncer de
+pele recebe o mesmo destaque da principal; as demais são exploratórias.`? Do nada, aparece cancer de pele? }
+
 
 \begingroup
 \footnotesize
