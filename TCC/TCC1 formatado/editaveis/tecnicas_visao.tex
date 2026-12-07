@@ -1,86 +1,19 @@
 % Grupos e frequências conferidos no inventário outputs/tecnicas-visao-computacional-e-artigos.md.
-A síntese organiza as técnicas em seis categorias, conforme a
-Tabela~\ref{tab:tecnicas-visao-estudos} (Apêndice~\ref{apend:inventario-modelos}). As frequências consideram os 16 estudos
-com aplicação direta em imagens, que excluem o estudo de histopatologia
-(\estudo{E08}), incluindo componentes descritos nos métodos e comparadores
-avaliados. Cada publicação contribui uma vez por grupo, mesmo quando emprega
-várias variantes. Os grupos são não exclusivos, de modo que um estudo pode
-participar de várias linhas. Os identificadores E01--E26 remetem à autoria e à
-referência bibliográfica na Tabela~\ref{tab:estudos-incluidos}.
-
-A preparação reúne operações sobre enquadramento, resolução, intensidade e ruído.
-Por exemplo, \citeonline{jitendra2024deep} e \citeonline{jitendra2024heuristic}
-descrevem equalização e normalização, \citeonline{nyatte2022} aplicam conversão
-para cinza e expansão de gama, e \citeonline{mehta2026} combinam equalização
-adaptativa de histograma com limitação de contraste (CLAHE) e filtro bilateral.
-O redimensionamento costuma usar $224 \times 224$ pixels, compatível com
-redes pré-treinadas no ImageNet \cite{pons2026}.
-O aumento abrange transformações geométricas e fotométricas descritas por
-\citeonline{baweja2023}, \citeonline{gawali2024}, \citeonline{eita2025} e
-\citeonline{jaikishore2021}. Em \citeonline{lima2024skin}, SMOTE produz amostras
-no espaço de atributos extraídos pela Inception V3, antes da validação
-cruzada (Subseção~\ref{subsec:rq3-metodos}).
-
-As técnicas de localização têm saídas e finalidades distintas. Otsu e morfologia
-\cite{nyatte2022}, Fuzzy C-Means com Firefly \cite{jitendra2024heuristic} e
-U-Net \cite{jitendra2024deep} delimitam regiões para etapas posteriores.
-\citeonline{sanchez2024} avaliam máscaras binárias de ferida e fundo com redes
-de segmentação. O detector de \citeonline{eita2025} prediz caixas e classes de
-lesões, com supressão não máxima (NMS) das caixas redundantes.
-
-Na extração, os descritores manuais de textura incluem matriz de coocorrência de
-níveis de cinza (GLCM), padrões binários locais (LBP), descritor local de Weber
-(WLD) e histograma de gradientes orientados (HOG). \citeonline{banerjee2023}
-avaliam LBP/WLD e variantes invariantes à rotação em sub-regiões definidas pelo
-centro de gravidade. Os dois estudos de Jitendra combinam GLCM e atributos de CNN.
-O HSTFC de \citeonline{mehta2026} descreve fusão de LBP/HOG e atributos profundos,
-ponderada por atenção, antes de XGBoost. As métricas desse trabalho são agregadas
-ao sistema, e a contribuição isolada de HOG ou do classificador fica indeterminada.
-
-A classificação reúne redes profundas e classificadores tradicionais.
-\citeonline{yotsu2023} avaliam ResNet-50 e VGG-16, e \citeonline{beesetty2023}
-aprendem similaridade entre pares com poucos exemplos. \citeonline{pons2026}
-descrevem classificação em cascata, enquanto a avaliação externa de
-\citeonline{deps2026} abrange exclusivamente o segundo estágio da versão beta.
-Por isso, a frequência de uso direto da cascata completa é atribuída a
-\citeonline{pons2026}.
-Em \citeonline{jaikishore2021}, a MobileNetV2 foi convertida para
-TensorFlow Lite e executada em aplicativo Android em dispositivo periférico.
-Em \citeonline{barbieri2022}, a fusão com imagens aparece entre as configurações
-testadas. A configuração final selecionada utiliza características clínicas da
-lesão e dados do paciente. As arquiteturas e os classificadores específicos estão
-detalhados na Subseção~\ref{subsec:rq-modelos-abordagens} e no
-Apêndice~\ref{apend:inventario-modelos}.
-
-
-Na explicabilidade, \citeonline{baweja2023} apresentam visualização de ativações,
-sensibilidade à oclusão e Grad-CAM, e \citeonline{eita2025} geram saliência por
-gradientes das saídas em relação à imagem de entrada. Esses mapas permitem
-examinar regiões associadas às predições, cuja pertinência clínica requer
-avaliação própria.
-
-Como operações auxiliares, \citeonline{yotsu2023} usam análise de componentes
-principais (PCA) para projetar atributos em duas dimensões e examinar as
-representações. \citeonline{beesetty2023} usam agrupamento de Ward sobre atributos
-morfológicos anotados para formar subclasses. \citeonline{sanchez2024} descrevem
-anotação manual de máscaras e caixas no CVAT, e \citeonline{barbieri2022} usam
-VGG Image Annotator na anotação. \citeonline{pons2026} realizam deduplicação por
-similaridade visual profunda antes do particionamento, e \citeonline{sanchez2024}
-relatam remoção de duplicatas na curadoria. O mascaramento seletivo em
-\citeonline{deps2026} serve à desidentificação.
-
-As revisões de \citeonline{fernandes2024} e \citeonline{andrade2025} sintetizam
-estudos com descritores, redes profundas e geração de imagens por GAN, incluindo
-a variante WGAN-GP reportada por Fernandes. A comparação de DCT e DFT em
-\citeonline{banerjee2023} remete a resultados de trabalho anterior. Essas menções
-são evidências secundárias na presente síntese. As revisões de
-\citeonline{goswami2026} e \citeonline{ahikpa2025} retomam classificação por imagens,
-few-shot e combinações de atributos de estudos primários. \citeonline{prayitno2026}
-incluem o AI4Leprosy entre aplicações de saúde digital, e
-\citeonline{innocent2026} discutem saliência, Grad-CAM e atenção na literatura.
-\citeonline{deps2024} apresentam uma perspectiva sobre análise visual e apoio
-clínico. \citeonline{yotsu2025} discutem imagens multiespectrais e térmicas como
-possibilidades. O protocolo de \citeonline{sall2025} descreve a avaliação planejada
-do aplicativo da OMS. Essas nove publicações contribuem para a síntese narrativa,
-e as frequências são atribuídas aos estudos que aplicaram diretamente as técnicas.
-
+A síntese organiza as técnicas em seis categorias
+(Tabela~\ref{tab:tecnicas-visao-estudos}, Apêndice~\ref{apend:inventario-modelos}),
+contadas nos 16 estudos com aplicação direta em imagens, que excluem o estudo
+de histopatologia (\estudo{E08}); cada publicação conta uma vez por categoria,
+e as categorias não são exclusivas. A preparação reúne equalização,
+normalização, redimensionamento, em geral para $224 \times 224$ pixels,
+compatível com redes pré-treinadas no ImageNet \cite{pons2026}, e aumento
+geométrico e fotométrico. A localização usa limiarização de Otsu, U-Net, redes
+de segmentação de feridas e detector de caixas
+\cite{nyatte2022,jitendra2024deep,sanchez2024,eita2025}. Na extração, aparecem
+descritores manuais de textura (GLCM, LBP, WLD e HOG), em alguns estudos
+combinados a atributos de CNN. A classificação reúne redes profundas,
+aprendizado de similaridade com poucos exemplos \cite{beesetty2023}, cascata
+\cite{pons2026} e classificadores tradicionais. A explicabilidade aparece como
+Grad-CAM \cite{baweja2023} e saliência por gradientes \cite{eita2025}, cuja
+pertinência clínica requer avaliação própria. Operações auxiliares incluem
+PCA, agrupamento de Ward, anotação manual, deduplicação e mascaramento. As
+frequências são atribuídas aos estudos que aplicaram as técnicas.

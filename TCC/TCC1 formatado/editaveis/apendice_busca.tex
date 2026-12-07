@@ -1,13 +1,335 @@
 % !TeX root = ../tcc.tex
-% Detalhes de auditoria da busca e da triagem, retirados do Capítulo 3 na síntese do capítulo.
+% Detalhes de protocolo, auditoria da busca e da triagem, retirados do corpo do Capítulo 3.
 \chapter{Registro detalhado da busca e da triagem}
 \label{apend:registro-busca}
 
-Este apêndice reúne os registros da busca assistida e da triagem que
-sustentam as quantidades apresentadas na Seção~\ref{sec:execucao-busca-selecao}:
-o \textit{prompt} submetido às ferramentas, as consultas exibidas pelo
-Consensus, os critérios avaliados pelo Jev Reviewer e a comparação entre
-as sugestões automáticas e as decisões registradas no Evidentia.
+Este apêndice reúne o protocolo completo da revisão, o percurso metodológico,
+as adaptações em relação às diretrizes, o papel das ferramentas e os registros
+da busca assistida e da triagem que sustentam as quantidades apresentadas na
+Seção~\ref{sec:execucao-busca-selecao}: o \textit{prompt} submetido às
+ferramentas, as consultas exibidas pelo Consensus, os critérios avaliados pelo
+Jev Reviewer e a comparação entre as sugestões automáticas e as decisões
+registradas no Evidentia.
+
+\section{Protocolo completo da revisão}
+
+A Tabela~\ref{tab:protocolo-busca} resume o protocolo registrado no
+Evidentia: questões de pesquisa, estratégia e fontes de busca, filtros,
+critérios de seleção e campos do formulário de extração. Como as questões
+de pesquisa orientam os dados a serem extraídos e sintetizados
+\cite{kitchenham2007}, a questão principal foi desdobrada em oito
+questões secundárias (RQ1 a RQ8).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{12.0cm}|}
+	\caption{Protocolo de busca da revisão}\label{tab:protocolo-busca} \\
+	\hline
+	\textbf{Item} & \textbf{Definição} \\
+	\hline
+	\endfirsthead
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:protocolo-busca} (continuação)}} \\
+	\hline
+	\textbf{Item} & \textbf{Definição} \\
+	\hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\hline
+	\endlastfoot
+	Questão principal & Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil? \\
+	\hline
+	Questões secundárias &
+	RQ1. Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?\newline
+	RQ2. Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?\newline
+	RQ3. Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?\newline
+	RQ4. Quais métricas são usadas na avaliação e quais resultados são relatados?\newline
+	RQ5. Como o desempenho varia entre diferentes grupos ou tons de pele?\newline
+	RQ6. Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?\newline
+	RQ7. Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?\newline
+	RQ8. Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro? \\
+	\hline
+	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana executada na Scopus (Seção~\ref{subsec:picoc-string-busca}) \\
+	\hline
+	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}), adotados depois que a busca booleana na Scopus retornou volume elevado de registros pouco específicos (Seção~\ref{subsec:picoc-string-busca}) \\
+	\hline
+	Filtros (busca na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
+	\hline
+	Critérios de inclusão &
+	CI01. O texto completo está disponível para análise.\newline
+	CI02. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
+	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\textsuperscript{a}\newline
+	CI04. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
+	CI05. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
+	\hline
+	Critérios de exclusão &
+	CE01. É um registro duplicado do mesmo artigo já considerado na revisão.\newline
+	CE02. Foi publicado antes de 2020.\newline
+	CE03. O texto completo está redigido em idioma diferente de inglês ou português.\newline
+	CE04. O estudo aborda exclusivamente IA generativa como intervenção.\newline
+	CE05. Não aborda hanseníase. \\
+	\hline
+	Formulário de extração (18 campos) &
+	\begin{tabular}[t]{@{}p{5.9cm}p{5.9cm}@{}}
+		F1. Título                                      & F10. Quantidade de imagens                     \\
+		F2. Autores                                     & F11. Avaliação de desempenho dos modelos        \\
+		F3. Ano de publicação                           & F12. Métricas utilizadas                        \\
+		F4. Fonte de publicação                         & F13. Informações sobre tom de pele              \\
+		F5. Tipo de estudo                              & F14. Comparação do desempenho entre tons de pele \\
+		F6. Tipo de veículo de publicação               & F15. Modelo ou abordagem                        \\
+		F7. Técnica de visão computacional utilizada    & F16. Avaliação de generalização do modelo       \\
+		F8. \textit{Dataset} utilizado                  & F17. Método de validação                        \\
+		F9. Características da população e manifestação dermatológica & F18. Limitações e conclusões \\
+	\end{tabular} \\
+	\hline
+	\multicolumn{2}{|p{15.2cm}|}{\textsuperscript{a} A redação de CI03 foi recebida truncada no Evidentia, após ``resultados de estu''; a forma acima completa a parte legível (Apêndice~\ref{apend:registro-busca}).} \\
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+\section{Percurso e fluxo metodológico}
+
+A Figura~\ref{fig:percurso-metodologico} apresenta o percurso da revisão
+estruturada, da formulação do problema de pesquisa à síntese das evidências,
+e a Figura~\ref{fig:fluxo-metodologico-ia} mostra as seis etapas e a atuação
+de cada ferramenta.
+
+\begin{figure}[H]
+	\centering
+	\caption{Fluxo de atividades da revisão estruturada da literatura}
+	\label{fig:percurso-metodologico}
+	\small
+	\begin{tikzpicture}[
+		node distance=0.7cm and 0.6cm,
+		etapa/.style={draw=black, thick, rounded corners=4pt, fill=white,
+				text width=2.3cm, minimum height=1.25cm, align=center, font=\footnotesize, inner sep=3pt},
+		inicio/.style={circle, fill=black, minimum size=0.45cm, inner sep=0pt},
+		seta/.style={-{Stealth[length=2.2mm]}, thick}
+		]
+		\node[inicio] (ini) {};
+		\node[etapa, right=0.55cm of ini] (a1) {Problema e questão de pesquisa (GQM)};
+		\node[etapa, right=of a1] (a2) {Protocolo da revisão};
+		\node[etapa, right=of a2] (a3) {Busca};
+		\node[etapa, right=of a3] (a4) {Triagem};
+		\node[etapa, below=of a4] (b5) {Leitura integral};
+		\node[etapa, left=of b5] (b6) {Extração};
+		\node[etapa, left=of b6] (b7) {Síntese};
+		\node[circle, draw=black, thick, minimum size=0.6cm, inner sep=0pt, left=0.55cm of b7] (fim) {};
+		\fill (fim.center) circle (0.2cm);
+		\draw[seta] (ini) -- (a1);
+		\draw[seta] (a1) -- (a2);
+		\draw[seta] (a2) -- (a3);
+		\draw[seta] (a3) -- (a4);
+		\draw[seta] (a4) -- (b5);
+		\draw[seta] (b5) -- (b6);
+		\draw[seta] (b6) -- (b7);
+		\draw[seta] (b7) -- (fim);
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\caption{Fluxo metodológico da revisão estruturada da literatura com apoio de ferramentas de inteligência artificial}
+\label{fig:fluxo-metodologico-ia}
+\begin{tikzpicture}[
+stage/.style={
+draw=black!75,
+fill=white,
+thick,
+rounded corners=3pt,
+text width=6.4cm,
+font=\small,
+inner sep=6pt
+},
+tool/.style={
+draw=black!30,
+fill=blue!5,
+rounded corners=2pt,
+text width=5.2cm,
+font=\scriptsize,
+inner sep=5pt
+},
+excl/.style={
+draw=red!70,
+fill=red!5,
+rounded corners=2pt,
+text width=5.2cm,
+font=\scriptsize,
+inner sep=5pt
+},
+finalstage/.style={
+draw=black!75,
+fill=blue!8,
+line width=1.1pt,
+rounded corners=3pt,
+text width=6.4cm,
+font=\small,
+inner sep=6pt
+},
+mainarrow/.style={
+-{Stealth[length=2.5mm]},
+line width=1.2pt,
+draw=black!80
+},
+conn/.style={
+-{Stealth[length=1.8mm]},
+draw=black!60,
+dashed,
+thick
+}
+]
+% 1. Protocolo
+\node[stage] (s1) {\textbf{1. Planejamento e protocolo}\\
+\footnotesize Definição da questão principal, 8 RQs secundárias, matriz PICOC e critérios de elegibilidade (CI01--05 e CE01--05).};
+\node[tool, right=0.6cm of s1] (t1) {\textbf{Evidentia Review} (registro)\\
+Cadastro do protocolo, do formulário de extração e das decisões do processo.};
+% Headers
+\node[font=\bfseries\small, align=center, anchor=south] (h1) at ([yshift=0.25cm]s1.north) {Etapas metodológicas\\da revisão estruturada};
+\node[font=\bfseries\small, align=center, anchor=south] (h2) at (h1.south -| t1) {Ferramentas\\e registros};
+% 2. Busca e Identificação
+\node[stage, below=0.45cm of s1] (s2) {\textbf{2. Busca e identificação}\\
+\footnotesize Busca assistida por IA com um \textit{prompt} estruturado em inglês.};
+\node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 ref., 98 com DOI)\\
+\textbf{Claude} (30 ref. complementares)\\
+1 excluído antes da carga: dissertação\\ de Lima (2023), pelo tipo de fonte\\
+\textbf{Carregados no Evidentia: 129 registros}};
+% 3. Deduplicação
+\node[stage, below=0.45cm of s2] (s3) {\textbf{3. Deduplicação}\\
+\footnotesize Remoção de registros com DOI idêntico.};
+\node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
+\textit{Aplicação do critério CE01 (Duplicatas)}\\
+$\rightarrow$ Restam \textbf{118 registros} para triagem.};
+% 4. Triagem Título/Resumo
+\node[stage, below=0.45cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
+\footnotesize Sugestão automática por IA e julgamento dos pesquisadores (um revisor por registro).};
+\node[tool] (t4) at (s4 -| t1) {\textbf{Jev Reviewer}: sugestão e 5 \textit{fail scores}\\
+\textbf{Evidentia Review} (registro de decisões):\\
+$\bullet$ 91 excluídos \quad $\bullet$ 1 intermediário\\
+$\bullet$ \textbf{26 selecionados para texto integral}};
+% 5. Leitura na Íntegra
+\node[stage, below=0.45cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
+\footnotesize Leitura de 27 textos completos (26 da triagem e o E26, acrescentado após a busca) e checagem dos critérios.};
+\node[excl] (t5) at (s5 -| t1) {\textbf{1 registro excluído em texto completo}\\
+Registro~\estudo{38}\\
+Motivo no PRISMA do Evidentia: ``Não aborda hanseníase''.};
+% 6. Extração e Síntese
+\node[finalstage, below=0.45cm of s5] (s6) {\textbf{6. Extração e síntese}\\
+\footnotesize Formulário de \textbf{18 campos} para os \textbf{26 estudos incluídos}, com apoio de IA e conferência dos pesquisadores.};
+\node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review e síntese narrativa}\\
+Matriz de dados consolidada:\\
+$\bullet$ Extração de modelos, métricas e fototipos\\
+$\bullet$ Respostas às RQ1 a RQ8};
+% Downward main arrows
+\draw[mainarrow] (s1) -- (s2);
+\draw[mainarrow] (s2) -- (s3);
+\draw[mainarrow] (s3) -- (s4);
+\draw[mainarrow] (s4) -- (s5);
+\draw[mainarrow] (s5) -- (s6);
+% Horizontal connections
+\draw[conn] (t1) -- (s1);
+\draw[conn] (t2) -- (s2);
+\draw[conn] (s3) -- (t3);
+\draw[conn] (t4) -- (s4);
+\draw[conn] (s5) -- (t5);
+\draw[conn] (t6) -- (s6);
+\end{tikzpicture}
+\fonte{Autores.}
+\end{figure}
+
+\section{Adaptações em relação às diretrizes}
+\label{subsec:desvios-kitchenham}
+
+A Tabela~\ref{tab:desvios-kitchenham} reúne as adaptações em relação a
+\citeonline{kitchenham2007}. Duas delas afetam a interpretação dos
+resultados: a cobertura da busca assistida por IA não foi estimada, e a
+ausência de avaliação formal de qualidade impede ponderar os estudos. Em
+lugar da avaliação formal, aplicou-se uma checagem dirigida da unidade da
+divisão entre treino e teste, da existência de teste externo e do risco de
+vazamento (Subseção~\ref{subsec:rq3-metodos}).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{3.7cm}|}
+	\caption{Adaptações desta revisão em relação às diretrizes de Kitchenham}\label{tab:desvios-kitchenham} \\
+	\hline
+	\textbf{Etapa} & \textbf{Diretriz} & \textbf{Esta revisão} & \textbf{Consequência} \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:desvios-kitchenham} (continuação)}} \\
+	\hline
+	\textbf{Etapa} & \textbf{Diretriz} & \textbf{Esta revisão} & \textbf{Consequência} \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca booleana na Scopus, substituída pela busca assistida por IA (Consensus e Claude) com um \textit{prompt} após retorno elevado e pouco específico & Procedimento replicável a partir do \textit{prompt} e das listas registradas (Apêndice~\ref{apend:registro-busca}); cobertura não estimada \\ \hline
+	Ampliação da busca & Verificação das referências dos estudos incluídos (\textit{snowballing}) & Não realizada & Estudos citados pelos incluídos não foram recuperados (Seção~\ref{sec:limitacoes-revisao}) \\ \hline
+	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; dois votos em seis dos 118 registros; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
+	Avaliação da qualidade & Lista de verificação aplicada a cada estudo primário & Sem avaliação formal; checagem dirigida da unidade da divisão, do teste externo e do vazamento & Estudos não ponderados pela qualidade \\ \hline
+	Extração & Extração por um pesquisador e conferência por outro & Campos redigidos com apoio de IA e conferidos pelos pesquisadores; sem extração em duplicata & Erros de extração não quantificados \\ \hline
+	Síntese & Quantitativa, quando possível & Narrativa, com contagens por estudo; sem metanálise & Valores de estudos distintos não são comparáveis \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores, com base em \citeonline{kitchenham2007}.}
+
+\section{Ferramentas de apoio e papel dos pesquisadores}
+\label{subsec:integracao-ferramentas}
+
+O protocolo foi executado com o apoio de cinco recursos
+(Tabela~\ref{tab:papel-ferramentas}). O Evidentia Review, plataforma
+desenvolvida pelo CEDIS/UnB para revisões sistemáticas, organizou o
+protocolo e registrou as decisões de triagem e os dados extraídos. A busca
+usou o Consensus, buscador de literatura científica baseado em
+inteligência artificial, e o Claude, assistente de uso geral da Anthropic,
+ambos com o mesmo \textit{prompt} construído a partir da questão de
+pesquisa e do PICOC. Essa escolha decorreu da limitação da busca booleana
+na Scopus (Seção~\ref{subsec:picoc-string-busca}): a \textit{string}
+retornou um volume elevado de artigos, em boa parte alheios à hanseníase,
+o que dificultou separar os trabalhos pertinentes apenas pela formulação
+booleana. Na triagem, o Jev Reviewer (\texttt{jev-1.13.0}) sugeriu
+inclusão, exclusão ou classificação incerta para cada registro, e um
+revisor decidiu cada registro no Evidentia. As sugestões aceleraram as
+exclusões evidentes, mas as inclusões exigiram verificação.
+
+Na extração, um assistente de IA redigiu os campos do formulário a partir
+dos textos completos, e um \textit{script}
+(\texttt{preencher\_evidentia.py}) os carregou no Evidentia. Os
+pesquisadores conferiram os campos contra o texto integral, em especial
+valores numéricos, métricas, procedimentos de validação e achados sobre
+tom de pele, e registraram as divergências internas dos artigos nas
+colunas de observação das tabelas deste capítulo. [A CONFERIR: modelo e
+versão do assistente; quem conferiu e em que proporção dos campos.] Não
+houve extração em duplicata por dois revisores nem medida de concordância;
+a conferência reduz, mas não elimina, erros de extração e omissões do
+assistente.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{4.9cm}|>{\footnotesize\raggedright\arraybackslash}p{4.4cm}|>{\footnotesize\raggedright\arraybackslash}p{3.2cm}|}
+	\caption{Papel de cada ferramenta e dos pesquisadores no fluxo da revisão}\label{tab:papel-ferramentas} \\
+	\hline
+	\textbf{Ferramenta} & \textbf{Papel} & \textbf{Saída que alimenta a etapa seguinte} & \textbf{Quem decide} \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:papel-ferramentas} (continuação)}} \\
+	\hline
+	\textbf{Ferramenta} & \textbf{Papel} & \textbf{Saída que alimenta a etapa seguinte} & \textbf{Quem decide} \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\endfoot
+	\endlastfoot
+	Evidentia & Organiza o protocolo (objetivo, questões, PICOC e critérios), registra as decisões de triagem, emite o relatório PRISMA e abriga o formulário de extração & Protocolo, que origina o \textit{prompt}; decisões de triagem; campos extraídos dos estudos incluídos & Pesquisadores \\ \hline
+	Consensus & Busca assistida, a partir de solicitação em inglês com a questão e os componentes do PICOC & Lista de 100 referências, salva pelos autores & Pesquisadores, ao triar \\ \hline
+	Claude & Busca complementar com o mesmo \textit{prompt} do Consensus & 30 referências informadas no relato & Pesquisadores, ao triar \\ \hline
+	Jev Reviewer & Classificação preliminar dos 118 registros triados segundo cinco critérios & Sugestão (inclusão, incerta ou exclusão) e valores de \texttt{fails} & Pesquisadores, ao revisar \\ \hline
+	Assistente de IA (extração) & Redige os campos do formulário a partir dos textos completos; carga no Evidentia por \textit{script} & Campos do formulário para conferência & Pesquisadores, ao conferir \\ \hline
+	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 26 incluídos & Pesquisadores \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
 
 \section{\textit{Prompt} submetido ao Consensus e ao Claude}
 
@@ -84,7 +406,7 @@ autores e submetidos à deduplicação e à triagem.
 O Jev Reviewer (\texttt{jev-1.13.0}) acompanha cada sugestão de valores
 de \texttt{fails} associados a cinco critérios, que não substituem os
 critérios de inclusão e exclusão da revisão
-(Subseção~\ref{subsec:criterios-selecao}):
+(Seção~\ref{subsec:criterios-selecao}):
 \begin{enumerate}
 	\item abordar a hanseníase como condição investigada ou avaliada,
 	      isoladamente ou entre outras doenças, e não apenas em menção
@@ -128,7 +450,31 @@ manualmente com exclusão. Apenas esses seis registros têm dois votos, e o
 mecanismo de consolidação não identifica uma revisão independente de cada
 artigo pelos dois pesquisadores; não se calculou medida de concordância.
 
+Detalhes da triagem por título e resumo. Seis dos 118 registros têm dois votos
+na plataforma: quatro com duas inclusões (\estudo{E01}, \estudo{E02},
+\estudo{E04} e \estudo{E05}), um com duas exclusões (registro~\estudo{9}) e um
+com conflito entre inclusão e exclusão (registro~\estudo{90}); os outros 112
+têm um voto. \citeonline{wohlin2024} recomendam a avaliação independente ao
+menos de uma amostra, o que não foi feito. O registro~\estudo{9}
+(\citeonline{souza2021}) recebeu duas exclusões individuais e foi consolidado
+manualmente como intermediário; é tratado como excluído, porque usa dados
+tabulares do SINAN, e não imagens (CI04). Por isso o relatório PRISMA aponta um
+registro entre 118 sem decisão. O registro~\estudo{90} \cite{baweja2016} teve
+conflito entre inclusão e exclusão, resolvido com exclusão; o artigo é de 2016,
+anterior ao corte de 2020 (CE02). A diferença de 92 registros entre 118 e 26
+reúne, portanto, 91 exclusões e um intermediário tratado como exclusão, e não
+92 exclusões registradas. Segundo o relatório PRISMA, 67 das 91 exclusões têm o
+motivo ``Não aborda hanseníase'' e 24 não têm motivo registrado; as planilhas
+de triagem não registram o motivo de cada exclusão. O relatório registra uma
+única avaliação em texto completo, a do registro~\estudo{38} \cite{joerg2025}
+(PRISMA de 3 de novembro de 2026, motivo ``Não aborda hanseníase''), e a leitura
+integral dos demais não está registrada na plataforma.
+
 \section{Observações sobre os critérios de seleção e casos limítrofes}
+\label{subsec:criterios-selecao}
+
+Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). [A CONFERIR: confirmar com os autores a regra de combinação, que o Evidentia não registra.] Os critérios admitem estudos primários e revisões, distinguidos na extração.
+
 
 A formulação preservada do critério CI03 foi recebida truncada após
 ``resultados de estu''; a redação apresentada na
@@ -153,4 +499,93 @@ periódico ou em anais de conferência, o que explica a diferença entre as
 130 referências das listas e os 129 registros carregados; depois, foi
 reconsiderada e substituída pelo capítulo de Lima et al. (2024), que relata
 o mesmo experimento e entra na revisão como E26, e as exceções aos critérios (E08, E11 e E26) estão justificadas na
-Subseção~\ref{subsec:criterios-selecao}.
+Seção~\ref{subsec:criterios-selecao}.
+
+Três inclusões são exceções aos critérios de inclusão. O estudo \estudo{E08}
+analisa microfotografias histopatológicas, e não fotografias clínicas ou
+dermatoscopia (CI04); foi mantido porque avalia modelos de aprendizado de
+máquina para o diagnóstico da hanseníase com métricas de desempenho, que
+alimentam as RQ3 e RQ4, e fica fora das contagens de técnicas de visão
+computacional e da frequência de modelos do
+Apêndice~\ref{apend:inventario-modelos}, mas entra nas contagens de métricas,
+procedimentos e abordagens. O estudo \estudo{E11} é um protocolo, sem
+resultados de avaliação (CI03); foi mantido porque descreve a avaliação
+prospectiva do aplicativo da OMS discutida na RQ7, e não entra nas contagens
+com resultados. O estudo \estudo{E26} é um capítulo de livro; o protocolo
+prevê esse tipo de veículo na RQ8, e o filtro por periódicos valeu para a
+busca na Scopus.
+
+\section{Acurácia global e desempenho para a hanseníase}
+
+A Figura~\ref{fig:dicotomia-desempenho} reúne valores literais de estudos
+selecionados, cujas tarefas e métricas diferem entre os grupos de barras,
+para mostrar a distância entre o indicador global e o desempenho para a
+hanseníase discutida na Subseção~\ref{subsec:rq4-metricas}. As tarefas e
+métricas de cada estudo estão na Tabela~\ref{tab:rigor-desempenho}. Em
+\citeonline{yotsu2023}, a acurácia global da Tarefa 2(b) foi de 80\%, e a
+classe hanseníase (19 casos no teste) teve 13,0\% de acerto, com 64\% dos
+casos classificados como escabiose. Em \citeonline{deps2026}, a sensibilidade
+Top-5 foi de 84,9\%, e a Top-1, de 46,9\% nas lesões clássicas e 30,4\% nas
+reacionais ou atípicas.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Acurácia global e desempenho para a hanseníase relatados em estudos selecionados (valores literais dos artigos; tarefas e métricas diferem entre os grupos de barras)}
+	\label{fig:dicotomia-desempenho}
+	\begin{tikzpicture}
+		\begin{axis}[
+				xbar,
+				width=0.64\textwidth,
+				height=9cm,
+				xmin=0, xmax=118,
+				xlabel={Valor reportado (\%)},
+				symbolic y coords={
+						{Deps et al. (2026) [Top-1 reacionais]},
+						{Deps et al. (2026) [Top-1 clássicas]},
+						{Deps et al. (2026) [Top-5]},
+						{Yotsu et al. (2023) [Tarefa 2(b)]},
+						{Barbieri et al. (2022) [sem imagem, teste]},
+						{Barbieri et al. (2022) [só imagem, VC]},
+						{Baweja, Aditya e Kanchana (2023) [interno]},
+						{Lima et al. (2024) [interno, VC]}
+					},
+				ytick={
+						{Deps et al. (2026) [Top-1 reacionais]},
+						{Deps et al. (2026) [Top-1 clássicas]},
+						{Deps et al. (2026) [Top-5]},
+						{Yotsu et al. (2023) [Tarefa 2(b)]},
+						{Barbieri et al. (2022) [sem imagem, teste]},
+						{Barbieri et al. (2022) [só imagem, VC]},
+						{Baweja, Aditya e Kanchana (2023) [interno]},
+						{Lima et al. (2024) [interno, VC]}
+					},
+				yticklabel style={font=\footnotesize},
+				nodes near coords={\pgfmathprintnumber[fixed,precision=2,use comma]{\pgfplotspointmeta}\%},
+				nodes near coords align={horizontal},
+				every node near coord/.append style={font=\scriptsize},
+				bar width=8pt,
+				enlarge y limits=0.12,
+				xmajorgrids=true,
+				grid style=dashed,
+				legend style={at={(0.5, 1.04)}, anchor=south, legend columns=1, font=\footnotesize, draw=none}
+			]
+			\addplot[fill=blue!65!black, draw=black] coordinates {
+					(95.33,{Lima et al. (2024) [interno, VC]})
+					(98.0,{Baweja, Aditya e Kanchana (2023) [interno]})
+					(66.6,{Barbieri et al. (2022) [só imagem, VC]})
+					(90.0,{Barbieri et al. (2022) [sem imagem, teste]})
+					(80.0,{Yotsu et al. (2023) [Tarefa 2(b)]})
+				};
+			\addplot[fill=red!70!black, draw=black] coordinates {
+					(89.0,{Barbieri et al. (2022) [sem imagem, teste]})
+					(13.0,{Yotsu et al. (2023) [Tarefa 2(b)]})
+					(84.9,{Deps et al. (2026) [Top-5]})
+					(46.9,{Deps et al. (2026) [Top-1 clássicas]})
+					(30.4,{Deps et al. (2026) [Top-1 reacionais]})
+				};
+			\legend{Acurácia reportada (global ou do modelo), Sensibilidade ou acerto da classe hanseníase}
+		\end{axis}
+	\end{tikzpicture}
+	\fonte{Autores.}
+\end{figure}
+
