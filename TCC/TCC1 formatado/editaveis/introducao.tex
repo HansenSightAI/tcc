@@ -3,11 +3,9 @@
 
 Este capítulo apresenta o contexto da aplicação de modelos de visão
 computacional à identificação de manifestações dermatológicas associadas
-à hanseníase. São delimitados o problema de pesquisa, a questão
-norteadora e os objetivos do trabalho, considerando a avaliação de
-desempenho na identificação de padrões associados à hanseníase em
-imagens de pele, no contexto de apoio à triagem na rede pública de saúde
-do Brasil.
+à hanseníase e delimita o problema, a questão norteadora e os objetivos do
+trabalho. O contexto de interesse é o apoio à triagem na rede pública de
+saúde do Brasil.
 
 \section{Contexto}\label{contexto}
 
@@ -29,27 +27,21 @@ cutâneas estão as manchas, e o dano neural pode causar complicações como a
 
 Segundo dados da \citeonline{oms2026gho}, em 2025 foram registrados
 167.292 novos casos em 180 países com dados reportados. Índia (91.783),
-Brasil (22.901) e Indonésia (16.292) concentram 78,3\% do total. O Brasil
+Brasil (22.901) e Indonésia (16.292) concentram 78,3\% do total, e o Brasil
 é o segundo país em número de casos (Figura~\ref{fig:casos-paises}).
-\citeonline{barbieri2022} apontam que o atraso no diagnóstico da hanseníase
-pode prolongar a transmissão e aumentar o risco de lesões neurológicas
-irreversíveis, cujas sequelas podem contribuir para o estigma.
-\citeonline{ahikpa2025} destacam a importância da detecção precoce para o
-controle da doença. A hanseníase constitui, assim, um desafio para a
-identificação oportuna de casos e o acompanhamento das pessoas afetadas.
-Em sua revisão da literatura, \citeonline{fernandes2024} destacam que
-o diagnóstico se baseia principalmente na avaliação clínica e que a semelhança com outras
-condições dermatológicas pode dificultar o reconhecimento da doença. Segundo
-\citeonline{pons2026}, em países de baixa e média renda os profissionais da
-linha de frente muitas vezes não têm formação em dermatologia, e a OMS
-disponibilizou um aplicativo de apoio a esses profissionais. No Brasil, o
-relatório epidemiológico da \citeonline{oms2026wer} registra, em 2025, 82,4\%
-dos casos novos como multibacilares e 10,8\% com grau 2 de incapacidade
-física no momento da detecção, contra 5,6\% no mundo, indicador que sinaliza
-detecção tardia. Nesse contexto, a investigação de recursos
-computacionais para analisar manifestações cutâneas pode ampliar as
-possibilidades de suporte aos profissionais de saúde, desde que sua
-avaliação considere as características da tarefa e da população de
+\citeonline{barbieri2022} apontam que o atraso no diagnóstico pode prolongar
+a transmissão e aumentar o risco de lesões neurológicas irreversíveis,
+cujas sequelas podem contribuir para o estigma. No Brasil, o relatório
+epidemiológico da \citeonline{oms2026wer} registra, em 2025, 82,4\% dos
+casos novos como multibacilares e 10,8\% com grau 2 de incapacidade física no
+momento da detecção, contra 5,6\% no mundo, indicador que sinaliza detecção
+tardia. O diagnóstico se baseia principalmente na avaliação clínica, e a
+semelhança com outras condições dermatológicas pode dificultar o
+reconhecimento da doença \cite{fernandes2024}. Em países de baixa e média
+renda, os profissionais da linha de frente muitas vezes não têm formação em
+dermatologia \cite{pons2026}. Recursos computacionais para
+analisar manifestações cutâneas podem apoiar os profissionais de saúde, desde
+que sua avaliação considere as características da tarefa e da população de
 interesse.
 
 \begin{figure}[htbp]
@@ -60,7 +52,7 @@ interesse.
 		\begin{axis}[
 				xbar,
 				width=0.82\textwidth,
-				height=6.4cm,
+				height=5.2cm,
 				xmin=0, xmax=115000,
 				xtick={0,25000,50000,75000,100000},
 				xlabel={Novos casos em 2025},
@@ -91,109 +83,68 @@ interesse.
 \end{figure}
 
 A análise automatizada de imagens dermatológicas tem sido investigada
-por meio de técnicas de aprendizado de máquina e aprendizado profundo.
+por meio de aprendizado de máquina e aprendizado profundo.
 \citeonline{fernandes2024} identificaram 21 estudos sobre inteligência
 artificial no apoio ao diagnóstico da hanseníase e observaram que a
 maior parte utilizava imagens de lesões cutâneas e tarefas de
-classificação multiclasse. A inclusão da hanseníase em sistemas voltados
-a diferentes doenças indica que os resultados dessas propostas devem ser
-interpretados tanto em relação ao conjunto de classes quanto ao
-reconhecimento específico da doença.
-
-Entre os estudos experimentais, \citeonline{jaikishore2021}
-desenvolveram uma abordagem baseada em MobileNetV2 para classificar
-imagens de eczema, sarampo, hanseníase e pele saudável, incorporando o
-modelo a um protótipo Android. \citeonline{yotsu2023}, por sua vez,
+classificação multiclasse. Entre os estudos experimentais,
+\citeonline{jaikishore2021} desenvolveram uma abordagem baseada em
+MobileNetV2 para classificar imagens de eczema, sarampo, hanseníase e pele
+saudável, incorporada a um protótipo Android; \citeonline{yotsu2023}
 avaliaram ResNet-50 e VGG-16 na classificação de cinco doenças tropicais
-negligenciadas com manifestações cutâneas. Em outra linha de
-investigação, \citeonline{eita2025} propuseram um sistema baseado em YOLOv8
-para localizar e classificar lesões de diferentes condições, incluindo
-hanseníase, com uso de mapas de saliência para apoiar a interpretação
-das predições. Esses trabalhos ilustram abordagens distintas de análise
-de imagens, com diferentes requisitos de dados, saídas e procedimentos
-de avaliação.
-
-O campo também compreende tarefas relacionadas ao acompanhamento de
-manifestações e complicações da doença. \citeonline{sanchez2024}
-apresentaram o CO2Wounds-V2, um conjunto de fotografias de feridas
-crônicas de pacientes com hanseníase, acompanhado de experimentos de
-segmentação semântica. Nesse caso, a tarefa consiste em delimitar
-regiões de ferida nas imagens, e não em determinar se o paciente
-apresenta hanseníase.
+negligenciadas com manifestações cutâneas; e \citeonline{eita2025} propuseram
+um sistema baseado em YOLOv8 para localizar e classificar lesões de diferentes
+condições, incluindo hanseníase. \citeonline{sanchez2024} apresentaram o
+CO2Wounds-V2, conjunto de fotografias de feridas crônicas de pacientes com
+hanseníase, com experimentos de segmentação semântica, tarefa que delimita
+regiões de ferida e não determina se o paciente tem hanseníase. Esses
+trabalhos diferem quanto a dados, saídas e procedimentos de avaliação.
 
 A caracterização das populações representadas nos dados também integra a
 avaliação dos modelos. \citeonline{yotsu2023} utilizaram fotografias
-coletadas em Costa do Marfim e Gana, descrevendo a população como
-composta por pessoas de pele escura, com fototipos de Fitzpatrick IV ou
-superiores. O estudo oferece evidências diretamente relacionadas à
-análise de imagens de pele escura, mas não apresenta comparação de
-desempenho entre os diferentes fototipos. \citeonline{eita2025} também
-reconhecem limitações na diversidade dos dados e apontam a ampliação da
-representação de pessoas com tons de pele mais escuros como uma direção
-de trabalho futuro.
-
-Esses estudos motivam a investigação de como o desempenho dos modelos é
-definido, mensurado e interpretado. Para o presente trabalho, a
-avaliação compreende os resultados preditivos relativos à tarefa, os
-procedimentos empregados para obtê-los e as evidências disponíveis sobre
-sua aplicação a novos dados e a diferentes grupos de tom de pele. A
-utilização futura em apoio à triagem na rede pública de saúde do Brasil
-constitui o contexto de interesse da pesquisa.
+coletadas em Costa do Marfim e Gana, de pessoas de pele escura, com fototipos
+de Fitzpatrick IV ou superiores, mas não comparam o desempenho entre
+fototipos. \citeonline{eita2025} reconhecem limitações na diversidade dos
+dados e apontam a ampliação da representação de tons de pele mais escuros como
+direção de trabalho futuro.
 
 \section{Problema}\label{problema}
 
 A existência de modelos capazes de reconhecer padrões em imagens não
 estabelece, isoladamente, sua adequação à identificação de manifestações
 de hanseníase em uma população específica. Os estudos analisados
-apresentam diferenças nas tarefas, nas classes de interesse, na
-composição dos conjuntos de dados e nas métricas utilizadas. Classificar
-uma imagem entre doenças, localizar uma lesão e segmentar uma ferida
-produzem resultados com significados distintos. Consequentemente, uma
-comparação baseada apenas nos maiores valores publicados pode
-desconsiderar diferenças essenciais entre os experimentos, conforme observaram
-\citeonline{yotsu2023}, \citeonline{sanchez2024} e \citeonline{eita2025}.
+diferem nas tarefas, nas classes de interesse, nos conjuntos de dados e nas
+métricas. Classificar uma imagem entre doenças, localizar uma lesão e segmentar
+uma ferida produzem resultados com significados distintos, e comparar apenas
+os maiores valores publicados pode desconsiderar essas diferenças
+\cite{yotsu2023,sanchez2024,eita2025}.
 
-Além disso, medidas agregadas podem não representar adequadamente o
-desempenho referente à hanseníase. No estudo de \citeonline{yotsu2023}, o teste de
-comparação entre imagens com diagnóstico clínico e com diagnóstico confirmado
-(Tarefa~2) apresentou acurácias globais de 77\% e 80\%, respectivamente. Entretanto, a leitura da diagonal correspondente à hanseníase
-nas matrizes de confusão indica proporções de classificação correta de
-12\% e 13\%, respectivamente. Como as linhas representam a classe real,
-esses valores podem ser interpretados como sensibilidade por imagem para
-a classe hanseníase. O contraste evidencia a importância de examinar
-resultados específicos por doença, em vez de atribuir à hanseníase o
-desempenho global do sistema.
+Medidas agregadas podem não representar o desempenho referente à
+hanseníase. No estudo de \citeonline{yotsu2023}, o teste de comparação entre
+imagens com diagnóstico clínico e com diagnóstico confirmado (Tarefa~2)
+apresentou acurácias globais de 77\% e 80\%. A diagonal correspondente à
+hanseníase nas matrizes de confusão indica, porém, proporções de classificação
+correta de 12\% e 13\%, que, como as linhas representam a classe real, podem
+ser lidas como sensibilidade por imagem. O contraste mostra a importância de
+examinar o resultado específico da doença, e não apenas o desempenho global do
+sistema.
 
-A relação entre os resultados obtidos e os tons de pele constitui outra
-dimensão do problema. A presença de imagens de pele escura em um
-conjunto de dados não demonstra que o modelo apresente comportamento
-equivalente entre diferentes tons. Como exposto na Seção~\ref{contexto},
-\citeonline{yotsu2023} não apresentam resultados separados por fototipo e
-\citeonline{eita2025} reconhecem limitações de representatividade. Essas observações sustentam a necessidade de
-examinar a caracterização populacional e a avaliação por grupos, sem
-permitir concluir, a partir dessas evidências isoladas, que todos os
-modelos tenham desempenho inferior em pele negra.
+Dois outros aspectos limitam a leitura dos resultados. A presença de imagens
+de pele escura em um conjunto de dados não demonstra que o modelo se comporte
+de forma equivalente entre tons, e os estudos citados na Seção~\ref{contexto}
+não apresentam resultados por fototipo; isso não permite concluir, porém, que
+todos os modelos tenham desempenho inferior em pele negra. Do mesmo modo, um
+protótipo de aplicativo \cite{jaikishore2021} ou bons resultados em conjuntos
+de imagens não comprovam contribuição para o atendimento, e
+\citeonline{eita2025} situam os estudos prospectivos com dermatologistas entre
+as atividades futuras.
 
-Também permanece necessário distinguir a avaliação em conjuntos de imagens
-da avaliação em contexto assistencial. O desenvolvimento de um aplicativo
-ou a obtenção de resultados em conjuntos de imagens não comprova sua
-contribuição para o atendimento em serviços de saúde. Enquanto
-\citeonline{jaikishore2021} apresentam um protótipo de
-aplicação móvel, \citeonline{eita2025} situam os estudos prospectivos com
-dermatologistas entre as atividades futuras. Assim, a relevância dessas
-propostas para a rede pública exige considerar o alcance e os limites
-dos procedimentos de validação relatados.
-
-Diante desse cenário, o problema investigado consiste em compreender
-quais evidências e procedimentos permitem avaliar o desempenho de
-modelos de visão computacional na identificação de manifestações
-dermatológicas associadas à hanseníase, no contexto de apoio à triagem
-na rede pública de saúde do Brasil, considerando a tarefa realizada, as
-características dos dados e os limites de generalização dos resultados.
-A comparação entre tons de pele será examinada quando houver informações
-disponíveis, como uma dimensão complementar da avaliação. A revisão buscou
-sistematizar essas informações e identificar os aspectos que precisam ser
-considerados no planejamento de avaliações futuras.
+O problema investigado consiste, portanto, em compreender quais evidências e
+procedimentos permitem avaliar o desempenho de modelos de visão computacional
+na identificação de manifestações dermatológicas associadas à hanseníase, no
+contexto de apoio à triagem na rede pública de saúde do Brasil, considerando a
+tarefa, as características dos dados e os limites de generalização dos
+resultados.
 
 \section{Questão de pesquisa}\label{gqm-adaptado-e-questuxe3o-de-pesquisa}
 
@@ -201,9 +152,7 @@ considerados no planejamento de avaliações futuras.
 
 O objetivo de análise foi organizado por meio de um GQM adaptado
 \cite{basili1994,wohlin2024}, que explicita o objeto, o propósito, o foco, o
-ponto de vista e o contexto da investigação (Tabela~\ref{tab:gqm-adaptado}). A
-tabela orienta a definição da questão de pesquisa e das medidas a serem
-extraídas dos estudos.
+ponto de vista e o contexto da investigação (Tabela~\ref{tab:gqm-adaptado}).
 
 \begingroup
 \footnotesize
@@ -273,298 +222,75 @@ pública de saúde do Brasil.
 	      avaliação futura de modelos no contexto de apoio à triagem na rede
 	      pública de saúde do Brasil.
 	\item
-	      Planejar, segundo o padrão \textit{Data Science} da
+	      Planejar, segundo o método empírico \textit{Data Science} da
 	      \textit{Association for Computing Machinery Special Interest Group on
 		      Software Engineering} (ACM SIGSOFT), um estudo de ciência de dados para
 	      avaliar modelos de fundação na distinção entre fotografias de
 	      hanseníase e de outras condições de pele.
 \end{enumerate}
-% \section{Contribuições e recorte}\label{sec:contribuicoes}
-
-% O trabalho oferece quatro contribuições:
-
-% \begin{enumerate}
-% 	\def\labelenumi{\arabic{enumi}.}
-% 	\tightlist
-% 	\item
-% 	      um mapa das práticas de avaliação em 26 estudos sobre visão
-% 	      computacional e hanseníase, que registra tarefas, conjuntos de dados,
-% 	      procedimentos, métricas e evidências de generalização;
-% 	\item
-% 	      um conjunto de requisitos de avaliação derivado das lacunas dessa
-% 	      revisão (Capítulo~\ref{cap:conclusoes});
-% 	\item
-% 	      um protocolo pré-especificado, com divisão por grupos de fotografias
-% 	      relacionadas, limiar definido em partição própria e teste reservado
-% 	      avaliado uma única vez (Capítulo~\ref{cap:metodologia-experimental});
-% 	\item
-% 	      o plano de avaliação de modelos de fundação ainda não testados em
-% 	      hanseníase entre os estudos revisados.
-% \end{enumerate}
-
-% O recorte do estudo planejado tem três escolhas. A primeira é a fotografia
-% clínica, entre as imagens de lesões cutâneas que a maior parte dos estudos
-% reunidos por \citeonline{fernandes2024} utiliza. A segunda é a classificação binária entre
-% hanseníase e outras condições de pele, que permite relatar o resultado
-% específico da doença, e não apenas o desempenho global
-% \cite{yotsu2023}, e que corresponde à dificuldade clínica de distinguir a
-% hanseníase de condições semelhantes \cite{fernandes2024}. A terceira é o
-% uso de modelos de fundação, pré-treinados em grandes coleções de imagens, um
-% deles voltado à dermatologia \cite{yan2025panderm}, cuja avaliação em
-% hanseníase não consta nos estudos revisados. Ficam fora do recorte outras
-% modalidades, como microfotografias e dados clínicos, e outras tarefas, como
-% segmentação e detecção de lesões.
 
 \section{Metodologia}
 
 Este trabalho é composto por dois estudos complementares. O primeiro é uma
-revisão estruturada da literatura, que reúne as evidências sobre a avaliação de
+revisão estruturada da literatura, baseada no protocolo de revisão sistemática
+de \citeonline{kitchenham2007}, que reúne as evidências sobre a avaliação de
 modelos de visão computacional aplicados à identificação de padrões associados
-à hanseníase em imagens de pele. O segundo é um estudo observacional que
-utiliza ciência de dados para avaliar esses modelos, conduzido segundo o
-padrão \textit{Data Science} da ACM SIGSOFT. A seção apresenta a
-classificação do trabalho e os estudos que o compõem.
+à hanseníase em imagens de pele. O Capítulo~\ref{cap:revisao-literatura}
+apresenta o protocolo e os resultados, e a
+Figura~\ref{fig:percurso-metodologico}, no Apêndice~\ref{apend:registro-busca}, resume suas etapas. A ausência de
+avaliação por grupo é registrada como limitação das evidências disponíveis, sem
+ser tomada como demonstração de equidade ou de desigualdade de desempenho. O
+segundo é um estudo observacional de ciência de dados, conduzido segundo o
+método empírico \textit{Data Science} da ACM SIGSOFT
+(Subseção~\ref{subsec:ciencia-de-dados}). Ele parte das lacunas e das
+limitações do primeiro e está planejado no
+Capítulo~\ref{cap:metodologia-experimental}. O foco é a hanseníase: as demais
+condições de pele e a pele normal entram como classe negativa, necessária para
+que o modelo aprenda a reconhecer a doença.
 
-\subsection{Classificação do estudo}
-
-A classificação adota a estrutura de decisão de \citeonline{wohlin2015}, que
-organiza o desenho de uma pesquisa em oito pontos de decisão, agrupados nas
-fases estratégica, tática e operacional, e que fundamenta o Capítulo~2 de
-\citeonline{wohlin2024}. A Figura~\ref{fig:estrutura-decisao} apresenta essa estrutura, e os
-parágrafos seguintes descrevem as escolhas deste trabalho em cada ponto.
-
-\begin{figure}[H]
-	\centering
-	\caption{Estrutura de decisão para a escolha do desenho de pesquisa}
-	\label{fig:estrutura-decisao}
-	\resizebox{0.985\textwidth}{!}{%
-		\begin{tikzpicture}[
-			grupo/.style={draw=blue!45!black, thick, fill=blue!7},
-			titulo/.style={font=\footnotesize\bfseries, align=center, inner sep=1pt},
-			opcao/.style={draw=black!55, fill=yellow!10, align=center, font=\footnotesize, inner sep=1.5pt, minimum height=0.5cm, text width=3.20cm},
-			seta/.style={-{Stealth[length=2.5mm]}, very thick, blue!45!black}
-			]
-			\draw[grupo] (0.00,0.00) rectangle (3.50,-2.54);
-			\node[titulo] at (1.75,-0.55) {(1) Resultado\\da pesquisa};
-			\node[opcao] at (1.75,-1.45) {Pesquisa básica};
-			\node[opcao] at (1.75,-2.09) {Pesquisa aplicada};
-			\draw[grupo] (0.00,-3.34) rectangle (3.50,-5.88);
-			\node[titulo] at (1.75,-3.89) {(2) Lógica\\da pesquisa};
-			\node[opcao] at (1.75,-4.79) {Pesquisa indutiva};
-			\node[opcao] at (1.75,-5.43) {Pesquisa dedutiva};
-			\draw[grupo] (3.95,-1.20) rectangle (7.45,-5.02);
-			\node[titulo] at (5.70,-1.75) {(3) Finalidade\\da pesquisa};
-			\node[opcao] at (5.70,-2.65) {Explicativa};
-			\node[opcao] at (5.70,-3.29) {Descritiva};
-			\node[opcao] at (5.70,-3.93) {Exploratória};
-			\node[opcao] at (5.70,-4.57) {Avaliação};
-			\draw[grupo] (7.90,-1.20) rectangle (11.40,-4.38);
-			\node[titulo] at (9.65,-1.75) {(4) Abordagem\\de pesquisa};
-			\node[opcao] at (9.65,-2.65) {Positivista};
-			\node[opcao] at (9.65,-3.29) {Interpretativista};
-			\node[opcao] at (9.65,-3.93) {Crítica};
-			\draw[grupo] (12.15,0.00) rectangle (15.65,-3.18);
-			\node[titulo] at (13.90,-0.55) {(5) Processo\\de pesquisa};
-			\node[opcao] at (13.90,-1.45) {Qualitativo};
-			\node[opcao] at (13.90,-2.09) {Quantitativo};
-			\node[opcao] at (13.90,-2.73) {Abordagem mista};
-			\draw[grupo] (12.15,-3.98) rectangle (15.65,-7.16);
-			\node[titulo] at (13.90,-4.53) {(6) Metodologia\\de pesquisa};
-			\node[opcao] at (13.90,-5.43) {Estudo de caso};
-			\node[opcao] at (13.90,-6.07) {Pesquisa-ação};
-			\node[opcao] at (13.90,-6.71) {\textit{Design science}};
-			\draw[grupo] (16.40,-0.40) rectangle (19.90,-5.50);
-			\node[titulo] at (18.15,-0.95) {(7) Métodos de\\coleta de dados};
-			\node[opcao] at (18.15,-1.85) {Entrevistas};
-			\node[opcao] at (18.15,-2.49) {Observação};
-			\node[opcao] at (18.15,-3.13) {Pesquisa em arquivo};
-			\node[opcao] at (18.15,-3.77) {Levantamento};
-			\node[opcao] at (18.15,-4.41) {Simulação};
-			\node[opcao] at (18.15,-5.05) {Experimento};
-			\draw[grupo] (20.35,-1.20) rectangle (23.85,-5.02);
-			\node[titulo] at (22.10,-1.75) {(8) Métodos de\\análise de dados};
-			\node[opcao] at (22.10,-2.65) {\mbox{Teoria fundamentada}};
-			\node[opcao] at (22.10,-3.29) {Análise temática};
-			\node[opcao] at (22.10,-3.93) {Hermenêutica};
-			\node[opcao] at (22.10,-4.57) {Análise estatística};
-			\node[circle, draw=blue!45!black, very thick, minimum size=0.4cm] (q) at (1.75,0.80) {};
-			\node[font=\small\bfseries, anchor=west] at (2.10,0.80) {Questão de pesquisa};
-			\draw[seta] (q) -- (1.75,0.00);
-			\draw[seta] (1.75,-2.54) -- (1.75,-3.34);
-			\draw[seta] (3.50,-4.61) -- (3.95,-4.61);
-			\draw[seta] (7.45,-2.79) -- (7.90,-2.79);
-			\draw[seta] (11.40,-1.59) -- (12.15,-1.59);
-			\draw[seta, {Stealth[length=2.5mm]}-{Stealth[length=2.5mm]}] (13.90,-3.18) -- (13.90,-3.98);
-			\draw[seta] (15.65,-1.59) -- (16.40,-1.59);
-			\draw[seta] (15.65,-5.57) -- (16.40,-5.57);
-			\draw[seta] (19.90,-3.11) -- (20.35,-3.11);
-			\node[circle, draw=blue!45!black, very thick, minimum size=0.4cm] (f) at (22.10,-5.82) {};
-			\fill[blue!45!black] (f.center) circle (0.1cm);
-			\draw[seta] (22.10,-5.02) -- (f);
-			\node[font=\small\bfseries, align=center] at (22.10,-6.47) {Resultados da\\pesquisa};
-			\draw[dashed, thick, blue!45!black] (-0.25,1.25) rectangle (24.10,-8.06);
-			\draw[dashed, thick, blue!45!black] (11.78,1.25) -- (11.78,-8.06);
-			\draw[dashed, thick, blue!45!black] (16.03,1.25) -- (16.03,-8.06);
-			\node[font=\small\bfseries] at (5.76,-7.76) {Fase estratégica};
-			\node[font=\small\bfseries] at (13.90,-7.76) {Fase tática};
-			\node[font=\small\bfseries] at (20.06,-7.76) {Fase operacional};
-		\end{tikzpicture}%
-	}
-	\fonte{Adaptado de \citeonline{wohlin2015}.}
-\end{figure}
-
-Na fase estratégica, o trabalho é classificado como pesquisa aplicada, pois trata
-de um problema específico, o apoio à triagem de hanseníase na rede pública de
-saúde, e sua contribuição é o conhecimento que fundamenta esse uso. A pesquisa
-aplicada depende de conhecimento básico \cite{wohlin2015}, que o primeiro
-estudo reúne e o segundo emprega. A lógica é indutiva: parte de observações
-específicas, os estudos publicados e os conjuntos de imagens, para padrões e
-conclusões mais gerais, sem testar uma teoria prévia. A finalidade é descritiva
-no primeiro estudo, cuja questão começa com ``Como'' e cujos objetivos pedem
-caracterizar, identificar, sistematizar e examinar o que a literatura relata, e
-de avaliação no segundo, que busca determinar o desempenho de modelos
-\cite{wohlin2015}. A abordagem é positivista, pois os dois estudos se apoiam em
-medidas objetivas e em procedimentos que outro pesquisador pode repetir.
-
-Nas fases tática e operacional, o processo de pesquisa é misto no primeiro
-estudo, que extrai dados quantitativos (como número de imagens e valores de
-métricas) e qualitativos (como tarefa, modelo e população), e quantitativo no
-segundo, centrado em métricas de desempenho. O ponto de decisão sobre a
-metodologia não se aplica: nenhuma das metodologias previstas na estrutura
-(estudo de caso, pesquisa-ação ou \textit{design science}) é adotada, caminho
-admitido por \citeonline{wohlin2015}. O segundo estudo é conduzido segundo o
-padrão \textit{Data Science} da ACM SIGSOFT \cite{acmSigsoftDataScience}, que
-não corresponde a uma dessas metodologias (Subseção~\ref{subsec:ciencia-de-dados}). Seus
-procedimentos se refletem nos pontos de coleta e de análise de dados, descritos
-a seguir. Na coleta de dados, o primeiro estudo emprega um estudo de
-literatura estruturado \cite{kitchenham2007}, e o segundo emprega pesquisa em arquivo, ao analisar
-fontes de imagens já coletadas e anotadas por terceiros. A análise dos dados
-é estatística: descritiva, por contagens, tabelas e classificação dos estudos
-por tarefa, modelo e procedimento de avaliação, no primeiro estudo, e das
-medidas de desempenho no segundo, com a variabilidade das estimativas relatada
-conforme o padrão \textit{Data Science}.
-
-\subsection{Estudos que compõem o trabalho}
-
-O primeiro estudo é uma revisão estruturada da literatura baseada no protocolo
-de revisão sistemática proposto por \citeonline{kitchenham2007}, que orientou a
-definição das questões de pesquisa, da estratégia de busca, dos critérios de
-seleção e do formulário de extração. Nele são examinados os aspectos definidos
-nos objetivos específicos (Seção~\ref{objetivos}). A ausência de avaliação por
-grupo é registrada como limitação das evidências disponíveis, sem ser tomada
-como demonstração de equidade ou de desigualdade de desempenho. O Capítulo~\ref{cap:revisao-literatura}
-apresenta o protocolo e os resultados da revisão. A
-Figura~\ref{fig:percurso-metodologico} resume suas etapas.
-
-O segundo estudo segue o padrão \textit{Data Science} da ACM SIGSOFT,
-apresentado na Subseção~\ref{subsec:ciencia-de-dados}. As evidências e as
-limitações reunidas no primeiro estudo, em especial as relativas aos dados, aos
-procedimentos de avaliação e à generalização, fundamentam a formulação da
-questão específica e o planejamento apresentado no
-Capítulo~\ref{cap:metodologia-experimental}, que descreve os modelos de
-fundação e as linhas de base avaliados.
+A classificação do trabalho adota a estrutura de decisão de
+\citeonline{wohlin2015}, com oito pontos agrupados nas fases estratégica,
+tática e operacional (Apêndice~\ref{apend:atividades-monografia}). Na fase
+estratégica, o trabalho é pesquisa aplicada, pois trata de um problema
+específico, o apoio à triagem de hanseníase na rede pública de saúde. A lógica
+é indutiva, pois parte dos estudos publicados e dos conjuntos de imagens, sem
+testar uma teoria prévia. A finalidade é descritiva no primeiro estudo e de
+avaliação no segundo, e a abordagem é positivista, apoiada em medidas objetivas
+e em procedimentos que outro pesquisador pode repetir. Nas fases tática e
+operacional, o processo é misto no primeiro estudo, que extrai dados
+quantitativos e qualitativos, e quantitativo no segundo. Nenhuma das
+metodologias previstas na estrutura (estudo de caso, pesquisa-ação ou
+\textit{design science}) é adotada, caminho admitido por \citeonline{wohlin2015}.
+A coleta é um estudo de literatura estruturado \cite{kitchenham2007} no
+primeiro estudo e uma pesquisa em arquivo, sobre imagens já coletadas e
+anotadas por terceiros, no segundo. A análise é estatística e descritiva: por
+contagens e classificação dos estudos no primeiro, e por medidas de
+desempenho, com a variabilidade das estimativas relatada, no segundo.
 
 \section{Organização do trabalho}
 \label{sec:organizacao}
 
-Este trabalho está organizado em cinco capítulos. O primeiro apresenta o
-contexto, o problema de pesquisa, a questão norteadora, os objetivos,
-a metodologia e o cronograma (Seção~\ref{sec:cronograma-fluxo}). O segundo reúne os fundamentos sobre pesquisa empírica,
-ciência de dados, hanseníase, visão computacional e avaliação de modelos.
-O terceiro apresenta a
-revisão estruturada da literatura: o planejamento e o protocolo, a estratégia
-de busca, a seleção dos estudos, a extração e a síntese das evidências e os
-resultados, organizados pelas questões de pesquisa. O quarto descreve o
-planejamento do estudo utilizando ciência de dados, incluindo a curadoria e o
-particionamento por grupos, a configuração experimental, a validação cruzada
-e a seleção dos modelos no desenvolvimento, as linhas de base, a
-instrumentação, a avaliação de todas as abordagens no teste reservado e as ameaças à
-validade. O quinto apresenta as atividades realizadas, os resultados obtidos e a
-resposta à questão norteadora, com a cobertura das lacunas pelo planejamento,
-as limitações e os próximos passos. Ao final, são apresentadas as referências e
-os apêndices.
+O trabalho está organizado em cinco capítulos. Este primeiro apresenta o
+contexto, o problema, a questão norteadora, os objetivos, a metodologia e o
+cronograma. O segundo reúne os fundamentos sobre pesquisa empírica, hanseníase,
+visão computacional e avaliação de modelos. O terceiro apresenta a revisão
+estruturada da literatura, e o quarto, o planejamento do estudo de ciência de
+dados. O quinto traz as atividades realizadas, os resultados, a resposta à
+questão norteadora, as limitações e os próximos passos.
 
 \section{Cronograma e fluxo de atividades}
 \label{sec:cronograma-fluxo}
 
-Esta seção descreve as atividades das duas etapas da monografia. Em cada
-etapa, uma figura apresenta o fluxo das atividades e outra as dispõe no
-tempo.
+A monografia tem duas etapas. Os fluxos das atividades e as tabelas que as
+descrevem estão no Apêndice~\ref{apend:atividades-monografia}.
 
 \subsection{Atividades da primeira etapa}
 \label{subsec:atividades-primeira-etapa}
 
-Esta subseção descreve as atividades realizadas na Primeira Etapa
-da Monografia, no segundo semestre de 2026. A
-Figura~\ref{fig:fluxo-primeira-etapa} apresenta essas atividades em forma de
-fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
-
-\begin{figure}[H]
-	\centering
-	\caption{Fluxo de Atividades Realizadas na Primeira Etapa da Monografia}
-	\label{fig:fluxo-primeira-etapa}
-	\begingroup
-	\definecolor{ganttMedio}{HTML}{7FC2E3}
-	\definecolor{ganttAzul}{HTML}{2453A6}
-	\definecolor{ganttEscuro}{HTML}{26365B}
-	\begin{tikzpicture}[
-		font=\scriptsize, >={Stealth[length=2mm]},
-		ativ/.style={rectangle, rounded corners=2pt, minimum width=2.8cm,
-				minimum height=1.05cm, text width=2.7cm, align=center, inner sep=2pt},
-		grupoA/.style={ativ, fill=ganttMedio, text=ganttEscuro},
-		grupoB/.style={ativ, fill=ganttAzul, text=white},
-		grupoC/.style={ativ, fill=ganttEscuro, text=white},
-		artefato/.style={rectangle, draw=ganttEscuro, fill=white, text=ganttEscuro,
-				font=\tiny, align=center, inner sep=2.5pt, minimum width=2.3cm,
-				double copy shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, draw=ganttEscuro, fill=white}},
-		seta/.style={->, thick, ganttEscuro},
-		liga/.style={densely dashed, ganttEscuro!70},
-		]
-		\node[circle, fill=ganttAzul, minimum size=4.5mm, inner sep=0pt] (ini) at (0,0) {};
-		\node[grupoA] (a1) at (1.80,0) {GQM e questões\\de pesquisa};
-		\node[grupoA] (a2) at (4.85,0) {Protocolo\\da revisão};
-		\node[grupoA] (a3) at (7.90,0) {Busca e seleção\\dos estudos};
-		\node[grupoB] (a4) at (10.95,0) {Leitura e extração\\dos dados};
-		\node[grupoB] (a5) at (14.00,0) {Síntese e revisão\\das evidências};
-		\node[grupoB] (a6) at (14.00,-2.5) {Planejamento\\do estudo};
-		\node[grupoC] (a7) at (10.95,-2.5) {Redação da\\monografia};
-		\node[grupoC] (a8) at (7.90,-2.5) {Revisão e\\correções finais};
-		\node[grupoC] (a9) at (4.85,-2.5) {Apresentação\\à banca};
-		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (2.4,-2.5) {};
-		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
-
-		\node[artefato] (d1) at (1.80,1.55) {Questão norteadora\\e questões da revisão};
-		\node[artefato] (d2) at (4.85,1.55) {Protocolo e critérios\\no Evidentia};
-		\node[artefato] (d3) at (7.90,1.55) {26 estudos\\incluídos};
-		\node[artefato] (d4) at (10.95,1.55) {Formulário de\\extração preenchido};
-		\node[artefato] (d6) at (14.00,-3.95) {Planejamento do estudo\\(Capítulo~\ref{cap:metodologia-experimental})};
-
-		\draw[seta] (ini) -- (a1);
-		\draw[seta] (a1) -- (a2);
-		\draw[seta] (a2) -- (a3);
-		\draw[seta] (a3) -- (a4);
-		\draw[seta] (a4) -- (a5);
-		\draw[seta] (a5) -- (a6);
-		\draw[seta] (a6) -- (a7);
-		\draw[seta] (a7) -- (a8);
-		\draw[seta] (a8) -- (a9);
-		\draw[seta] (a9) -- (fim);
-		\foreach \a/\d in {a1/d1, a2/d2, a3/d3, a4/d4, a6/d6}{
-				\draw[liga] (\a) -- (\d);
-			}
-
-		\foreach \cor/\rotulo [count=\i from 0] in {
-		ganttMedio/{Preparação e busca},
-		ganttAzul/{Extração, síntese e planejamento},
-		ganttEscuro/{Redação e apresentação}%
-		}{
-		\fill[\cor] ({0.3+5.4*\i},-5.25) rectangle ++(0.35,0.22);
-		\node[anchor=west, text=ganttEscuro] at ({0.75+5.4*\i},-5.14) {\rotulo};
-		}
-	\end{tikzpicture}
-	\endgroup
-	\fonte{Autores.}
-\end{figure}
+A primeira etapa, no segundo semestre de 2026, compreende a definição da
+questão norteadora e do protocolo, a busca e a seleção dos estudos, a extração
+e a síntese das evidências, o planejamento do estudo e a redação da monografia.
+A Figura~\ref{fig:cronograma-tcc1} apresenta o cronograma.
 
 \begin{figure}[H]
 	\centering
@@ -632,142 +358,14 @@ fluxo, e a Figura~\ref{fig:cronograma-tcc1} as dispõe cronologicamente.
 	\fonte{Autores.}
 \end{figure}
 
-A Tabela~\ref{tab:atividades-primeira-etapa}
-descreve as atividades realizadas na primeira etapa.
-
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
-	\caption{Atividades realizadas na primeira etapa da monografia}\label{tab:atividades-primeira-etapa} \\
-	\hline
-	\textbf{Atividade}               & \textbf{Descrição}                                                            \\
-	\hline
-	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-primeira-etapa} (continuação)}}               \\
-	\hline
-	\textbf{Atividade}               & \textbf{Descrição}                                                            \\
-	\hline
-	\endhead
-	\hline
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                             \\
-	\endfoot
-	\hline
-	\endlastfoot
-	GQM e questões de pesquisa       & Definição do objetivo do trabalho pela abordagem
-	GQM \cite{basili1994}, da questão norteadora e das questões de pesquisa da
-	revisão (Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}).                                                     \\
-	\hline
-	Protocolo da revisão             & Elaboração do protocolo conforme
-	\citeonline{kitchenham2007}, com o modelo PICOC, a \textit{string} de busca,
-	os critérios de inclusão e exclusão e o formulário de extração, registrados
-	no Evidentia.                                                                                                    \\
-	\hline
-	Busca e seleção dos estudos      & Busca no Consensus e no Claude, teste da
-	\textit{string} na Scopus, triagem com apoio do Jev Reviewer e leitura
-	integral dos selecionados (Seção~\ref{sec:execucao-busca-selecao}).                                              \\
-	\hline
-	Leitura e extração dos dados     & Leitura dos 26 estudos incluídos e
-	preenchimento do formulário de extração.                                                                         \\
-	\hline
-	Síntese e revisão das evidências & Síntese descritiva das respostas a cada
-	questão de pesquisa (Seção~\ref{sec:resultados-revisao}).                                                        \\
-	\hline
-	Planejamento do estudo           & Planejamento do estudo de ciência de dados segundo
-	o padrão \textit{Data Science} da ACM SIGSOFT \cite{acmSigsoftDataScience}
-	(Capítulo~\ref{cap:metodologia-experimental}).                                                                   \\
-	\hline
-	Redação da monografia            & Escrita do texto na organização descrita na
-	Seção~\ref{sec:organizacao}.                                                                                     \\
-	\hline
-	Revisão e correções finais       & Revisão do texto e ajustes pedidos pelos
-	orientadores.                                                                                         \\
-	\hline
-	Apresentação à banca             & Apresentação da primeira etapa da monografia à banca
-	avaliadora.                                                                                           \\
-\end{longtable}
-\endgroup
-\fonte{Autores.}
-
 \subsection{Atividades da segunda etapa}
 \label{subsec:atividades-segunda-etapa}
 
-Esta subseção descreve as atividades previstas para a Segunda Etapa da
-Monografia, no primeiro semestre de 2027, em que será executado o estudo
-planejado no Capítulo~\ref{cap:metodologia-experimental}. A
-Figura~\ref{fig:fluxo-segunda-etapa} apresenta essas atividades em forma de
-fluxo, e a Figura~\ref{fig:cronograma-segunda-etapa} as dispõe em um
-cronograma previsto, sujeito ao calendário acadêmico e à disponibilidade do
-equipamento.
-
-\begin{figure}[H]
-	\centering
-	\caption{Fluxo de Atividades Previstas para a Segunda Etapa da Monografia}
-	\label{fig:fluxo-segunda-etapa}
-	\begingroup
-	\definecolor{ganttMedio}{HTML}{7FC2E3}
-	\definecolor{ganttAzul}{HTML}{2453A6}
-	\definecolor{ganttEscuro}{HTML}{26365B}
-	\begin{tikzpicture}[
-		font=\scriptsize, >={Stealth[length=2mm]},
-		ativ/.style={rectangle, rounded corners=2pt, minimum width=2.8cm,
-				minimum height=1.05cm, text width=2.7cm, align=center, inner sep=2pt},
-		grupoA/.style={ativ, fill=ganttMedio, text=ganttEscuro},
-		grupoB/.style={ativ, fill=ganttAzul, text=white},
-		grupoC/.style={ativ, fill=ganttEscuro, text=white},
-		artefato/.style={rectangle, draw=ganttEscuro, fill=white, text=ganttEscuro,
-				font=\tiny, align=center, inner sep=2.5pt, minimum width=2.3cm,
-				double copy shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, draw=ganttEscuro, fill=white}},
-		seta/.style={->, thick, ganttEscuro},
-		liga/.style={densely dashed, ganttEscuro!70},
-		]
-		\node[circle, fill=ganttAzul, minimum size=4.5mm, inner sep=0pt] (ini) at (0,0) {};
-		\node[grupoC] (b1) at (1.80,0) {Ajustes pedidos\\pela banca};
-		\node[grupoA] (b2) at (4.85,0) {Curadoria e\\agrupamento};
-		\node[grupoA] (b3) at (7.90,0) {Partições e\\linhas de base};
-		\node[grupoB] (b4) at (10.95,0) {Treino e seleção\\por validação\\cruzada};
-		\node[grupoB] (b5) at (14.00,0) {Retreino, limiares\\e fixação\\dos modelos};
-		\node[grupoB] (b6) at (14.00,-2.5) {Avaliação no\\teste e análises};
-		\node[grupoC] (b7) at (10.95,-2.5) {Redação dos\\resultados e\\da discussão};
-		\node[grupoC] (b8) at (7.90,-2.5) {Revisão e\\defesa};
-		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (5.4,-2.5) {};
-		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
-
-		\node[artefato] (e2) at (4.85,1.55) {31 CSD, pele normal e\\Derm1M-hanseníase (só treino)\\curados e agrupados};
-		\node[artefato] (e3) at (7.90,1.55) {Listas de partição\\com semente fixa};
-		\node[artefato] (e4) at (10.95,1.55) {Configuração\\de cada rede};
-		\node[artefato] (e5) at (14.00,1.55) {Modelos e\\limiares fixados};
-		\node[ativ, draw=ganttAzul, densely dashed, thick, text=ganttAzul] (opc)
-		at (14.00,-4.15) {Repetição no\\AI4Leprosy, se o\\acesso for concedido};
-
-		\draw[seta] (ini) -- (b1);
-		\draw[seta] (b1) -- (b2);
-		\draw[seta] (b2) -- (b3);
-		\draw[seta] (b3) -- (b4);
-		\draw[seta] (b4) -- (b5);
-		\draw[seta] (b5) -- (b6);
-		\draw[seta] (b6) -- (b7);
-		\draw[seta] (b7) -- (b8);
-		\draw[seta] (b8) -- (fim);
-		\draw[seta, densely dashed] (b6) -- (opc);
-		\draw[seta, densely dashed] (opc.west) -| (b7.south);
-		\foreach \a/\d in {b2/e2, b3/e3, b4/e4, b5/e5}{
-				\draw[liga] (\a) -- (\d);
-			}
-
-		\foreach \cor/\rotulo [count=\i from 0] in {
-		ganttMedio/{Preparação dos dados},
-		ganttAzul/{Modelagem e avaliação},
-		ganttEscuro/{Redação, revisão e defesa}%
-		}{
-		\fill[\cor] ({0.3+5.0*\i},-5.45) rectangle ++(0.35,0.22);
-		\node[anchor=west, text=ganttEscuro] at ({0.75+5.0*\i},-5.34) {\rotulo};
-		}
-	\end{tikzpicture}
-	\endgroup
-	\fonte{Autores.}
-\end{figure}
+A segunda etapa, no primeiro semestre de 2027, executará o estudo planejado no
+Capítulo~\ref{cap:metodologia-experimental}, da curadoria dos dados à avaliação
+no teste e à redação dos resultados. A Figura~\ref{fig:cronograma-segunda-etapa}
+apresenta o cronograma previsto, sujeito ao calendário acadêmico e à
+disponibilidade do equipamento.
 
 \begin{figure}[H]
 	\centering
@@ -816,7 +414,7 @@ equipamento.
 		{Partições e linhas de base}/{abril}/2027-04-01/2027-04-15/ganttMedio,
 		{Treino e seleção por validação cruzada}/{abril e maio}/2027-04-01/2027-05-15/ganttAzul,
 		{Retreino, limiares e fixação dos modelos}/{maio}/2027-05-16/2027-05-31/ganttAzul,
-		{Avaliação no teste e análises}/{junho}/2027-06-01/2027-06-20/ganttAzul,
+		{Avaliação no teste}/{junho}/2027-06-01/2027-06-20/ganttAzul,
 		{Redação dos resultados e da discussão}/{junho e julho}/2027-06-01/2027-07-10/ganttEscuro,
 		{Revisão e defesa}/{julho}/2027-07-11/2027-07-31/ganttEscuro%
 		}{
@@ -830,62 +428,3 @@ equipamento.
 	\endgroup
 	\fonte{Autores.}
 \end{figure}
-
-A Tabela~\ref{tab:atividades-segunda-etapa} descreve as atividades previstas
-para a segunda etapa.
-
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\setlength{\LTpost}{0pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
-	\caption{Atividades previstas na segunda etapa da monografia}\label{tab:atividades-segunda-etapa}                                                      \\
-	\hline
-	\textbf{Atividade}                       & \textbf{Descrição}                                                                                          \\
-	\hline
-	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:atividades-segunda-etapa} (continuação)}}                                                      \\
-	\hline
-	\textbf{Atividade}                       & \textbf{Descrição}                                                                                          \\
-	\hline
-	\endhead
-	\hline
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                   \\
-	\endfoot
-	\hline
-	\endlastfoot
-	Ajustes pedidos pela banca               & Revisão do texto da primeira etapa a partir
-	das considerações da banca avaliadora e dos orientadores.                                                                                              \\
-	\hline
-	Curadoria e agrupamento                  & Obtenção do \textit{31 Classes of Skin Disease} (31 CSD), do Our Normal Skin e do subconjunto de hanseníase
-	do Derm1M, harmonização dos rótulos, agrupamento das fotografias relacionadas
-	e aplicação da máscara da marca d'água
-	(Subseção~\ref{subsec:curadoria-procedencia}).                                                                                                         \\
-	\hline
-	Partições e linhas de base               & Geração e registro das listas do teste reservado,
-	da validação cruzada e da partição de limiar, com semente fixa, e preparação
-	das linhas de base (Subseções~\ref{subsec:particoes} e~\ref{subsec:linhas-base}).                                                                      \\
-	\hline
-	Treino e seleção por validação cruzada   & Adaptação do DINOv3 (ViT-S, ViT-B e
-	ConvNeXt-B) e do PanDerm-Base, reprodução da abordagem de Lima et al. e escolha
-	da configuração de cada modelo pela validação cruzada por grupos (Subseções~\ref{subsec:procedimento-validacao}
-	e~\ref{subsec:hiperparametros}).                                                                                                                       \\
-	\hline
-	Retreino, limiares e fixação dos modelos & Retreino da configuração escolhida
-	com três sementes, definição dos limiares na partição própria e fixação dos
-	modelos antes do teste.                                                                                                                                \\
-	\hline
-	Avaliação no teste e análises            & Avaliação única no teste reservado, com as
-	medidas e análises da Seção~\ref{sec:medidas-avaliacao-empirica}. Se o acesso
-	ao AI4Leprosy for concedido, a avaliação será repetida nessa coleção, sem
-	alterar o protocolo.                                                                                                                                   \\
-	\hline
-	Redação dos resultados e da discussão    & Escrita dos capítulos de resultados,
-	discussão e conclusão.                                                                                                                                 \\
-	\hline
-	Revisão e defesa                         & Revisão final com os orientadores e apresentação da
-	monografia à banca avaliadora.                                                                                                                         \\
-\end{longtable}
-\endgroup
-\fonte{Autores.}

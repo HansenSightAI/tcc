@@ -17,18 +17,19 @@
 	nem demonstrar a presença da hanseníase. A acurácia e a sensibilidade são as
 	métricas mais relatadas, nenhum estudo reporta o desempenho por tom de pele,
 	e as diferenças entre bases, classes e procedimentos impedem a comparação
-	numérica. Com base nessas lacunas, planejou-se, segundo o padrão
+	numérica. Com base nessas lacunas, planejou-se, segundo o método empírico
 	\textit{Data Science} da \textit{Association for Computing Machinery Special
 	Interest Group on Software Engineering} (ACM SIGSOFT), um estudo que avaliará
-	os modelos de fundação DINOv3 e PanDerm na distinção entre hanseníase e
-	outras condições de pele em fotografias clínicas do \textit{31 Classes of
-	Skin Disease} (31 CSD) e do \textit{Our Normal Skin}, com o subconjunto de
-	hanseníase do Derm1M apenas no treino. Serão incluídos um classificador
-	trivial e a reprodução de uma abordagem da literatura, com partições por
-	grupos de fotografias relacionadas, seleção por validação cruzada, acurácia
-	balanceada como medida principal e intervalos de confiança por
-	\textit{bootstrap}. O estudo, retrospectivo e em coleções públicas, será
-	executado na segunda etapa da monografia.
+	os modelos de fundação DINOv3 e PanDerm na identificação da hanseníase em
+	fotografias clínicas do \textit{31 Classes of Skin Disease} (31 CSD) e do
+	\textit{Our Normal Skin}, com o subconjunto de hanseníase do Derm1M apenas no
+	treino. As demais condições de pele e a pele normal compõem a classe
+	negativa. Serão incluídos um classificador trivial e a reprodução de uma
+	abordagem da literatura, com partições por grupos de fotografias
+	relacionadas (70\% para treino, com validação cruzada em 5 dobras, 10\% para
+	validação e 20\% para teste), acurácia balanceada como medida principal e
+	intervalos de confiança por \textit{bootstrap}. O estudo, retrospectivo e em
+	coleções públicas, será executado na segunda etapa da monografia.
 
 	\vspace{\onelineskip}
 
