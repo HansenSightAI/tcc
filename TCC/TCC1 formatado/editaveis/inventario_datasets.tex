@@ -72,3 +72,104 @@ Os endereços a seguir foram confrontados com as referências dos estudos e com 
 \end{itemize}
 
 Para o conjunto externo ligado à UFES \cite{deps2026}, a coleção de \citeonline{yotsu2023}, os conjuntos de \citeonline{jitendra2024deep} e \citeonline{jitendra2024heuristic} e o JUCMATER: Skindb.v1 \cite{banerjee2023}, os artigos indicam solicitação aos responsáveis, sem endereço público confirmado para as imagens. Nos demais conjuntos, inclusive a coleção de \citeonline{beesetty2023}, a base de \citeonline{gawali2024} e os recortes usados por \citeonline{pons2026}, não foi localizado um endereço verificável para a amostra exata. Em \citeonline{jaikishore2021}, a página do IEEE DataPort com nome semelhante foi localizada, mas o endereço impresso no artigo diverge e não permitiu confirmar que ela identifica a versão efetivamente utilizada.
+
+
+\section{Conjuntos usados no estudo de ciência de dados}
+\label{sec:conjuntos-estudo}
+
+Esta seção detalha as fontes de imagens do estudo descrito no Capítulo~\ref{cap:metodologia-experimental}: a procedência de cada coleção, as classes do 31 CSD e as decisões de uso. A Tabela~\ref{tab:selecao-colecao} resume as coleções consideradas, a partir dos conjuntos identificados na revisão (Tabela~\ref{tab:inventario-datasets}) e em busca complementar. A disponibilidade pública não dispensa o registro das versões e das condições de uso.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+	\caption{Coleções consideradas e critérios de seleção}\label{tab:selecao-colecao}                                                                                                                                                                                                                                                                                                         \\
+	\hline
+	\textbf{Coleção}                                                                                                                              & \textbf{Hanseníase e outras condições}                                                                 & \textbf{Acesso}                                             & \textbf{Decisão}                                                   \\ \hline
+	\endfirsthead
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:selecao-colecao} (continuação)}}                                                                                                                                                                                                                                                                                                  \\
+	\hline
+	\textbf{Coleção}                                                                                                                              & \textbf{Hanseníase e outras condições}                                                                 & \textbf{Acesso}                                             & \textbf{Decisão}                                                   \\ \hline
+	\endhead
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                      \\
+	\endfoot
+	\endlastfoot
+	31 CSD, versão 1 \cite{kelixo31CSD2025}                                                                                                       & Sim: 3 categorias de hanseníase e 28 de outras condições dermatológicas, 7 delas dermatoscópicas (ISIC)  & Público (Kaggle, CC BY-SA 4.0)                              & Selecionado para a base principal                                  \\ \hline
+	\textit{Our Normal Skin}, versão 2 \cite{ourNormalSkin2023}                                                                                            & Só pele normal, conforme anotação da fonte                                                             & Público (Kaggle);                                           & Selecionado para a classe negativa da base principal               \\ \hline
+	Derm1M, subconjunto de hanseníase \cite{yan2025derm1m}                                                                                        & Só hanseníase: 371 imagens com rótulo extraído da legenda, sem marcadores de incerteza (livros e artigos), das quais 343 fotografias clínicas & Aberto (Hugging Face, CC BY-NC 4.0)                         & Selecionado, apenas para o treino                                  \\ \hline
+	AI4Leprosy \cite{barbieri2022}                                                                                                                & Sim: pessoas com suspeita de hanseníase e outras dermatoses                                            & Mediante registro e validação, não concedidos até o momento & Não utilizada; candidata a teste externo                           \\ \hline
+	CO2Wounds-V2 \cite{co2woundsDados2024}                                                                                                        & Não: só feridas crônicas de pessoas com hanseníase                                                     & Aberto (Mendeley Data)                                      & Descartada: sem classe negativa                                    \\ \hline
+	\textit{Fredrick Skin Disease Dataset} \cite{fredrickSkinDisease2025}                                                                         & Sim: 6 classes, preparadas para detecção por caixas                                                    & Aberto (Roboflow)                                           & Descartada: 1.101 imagens e sobreposição com o Atlas Dermatológico \\ \hline
+	Coleções de \citeonline{deps2026}, \citeonline{yotsu2023}, \citeonline{jitendra2024deep}, \citeonline{banerjee2023} e \citeonline{nyatte2022} & Variável                                                                                               & Mediante solicitação aos responsáveis                       & Não utilizadas                                                     \\ \hline
+\end{longtable}
+\endgroup
+\fonte{Autores.}
+
+O 31 CSD, versão 1, foi republicado no Kaggle por \textit{kelixo25} em
+2025, a partir da coleção associada ao trabalho de Rafay e Hussain,
+\textit{EfficientSkinDis}. A descrição informa que as imagens vêm do Atlas
+Dermatológico e do ISIC e que os nomes das classes foram padronizados.
+A página declara 4.910 imagens em 31 categorias, com 3.916 no treino e 994 no
+teste. As três categorias de hanseníase são
+\textit{Leprosy Borderline} (dimorfa), \textit{Leprosy Lepromatous}
+(virchowiana) e \textit{Leprosy Tuberculoid} (tuberculoide); a forma
+indeterminada não consta. Esses números descrevem a coleção publicada, antes
+da seleção de fotografias clínicas e da deduplicação; não indicam quantidades
+de pacientes ou grupos independentes \cite{kelixo31CSD2025}. A
+Tabela~\ref{tab:classes-31csd} mostra a origem e a contagem por classe.
+
+\begin{table}[H]
+	\centering
+	\caption{Classes do 31 CSD, origem e número de arquivos}
+	\label{tab:classes-31csd}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{8.5cm}|r|>{\raggedright\arraybackslash}p{2.3cm}|}
+		\hline
+		\textbf{Origem (classes)} & \textbf{Classes e arquivos}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              & \textbf{Total} & \textbf{Sem dermatoscopia} \\ \hline
+		Atlas, hanseníase (3)     & \textit{Leprosy Tuberculoid} 234; \textit{Leprosy Borderline} 145; \textit{Leprosy Lepromatous} 293                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      & 672            & Permanece                  \\ \hline
+		Atlas, outras (21)        & Basal Cell Carcinoma 418; Darier's Disease 96; Epidermolysis Bullosa Pruriginosa 96; Hailey-Hailey Disease 145; Herpes Simplex 88; Impetigo 109; Larva Migrans 140; Lichen Planus 132; Lupus Erythematosus Chronicus Discoides 115; Melanoma 126; Molluscum Contagiosum 134; Mycosis Fungoides 116; Neurofibromatosis$^{\dagger}$ 86; Papilomatosis Confluentes And Reticulate 90; Pediculosis Capitis 82; Pityriasis Rosea 129; Porokeratosis Actinic 127; Psoriasis$^{\dagger}$ 132; Tinea Corporis$^{\dagger}$ 114; Tinea Nigra 118; Tungiasis 133 & 2.726          & Permanece                  \\ \hline
+		ISIC (7)                  & Actinic Keratosis 130; Dermatofibroma 111; Nevus 373; Pigmented Benign Keratosis 478; Seborrheic Keratosis 80; Squamous Cell Carcinoma 197; Vascular Lesion 142                                                                                                                                                                                                                                                                                                                                                                                                                                                            & 1.511          & Sai                        \\ \hline
+		Total (31)                &                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          & 4.909          & 3.398 em 24 classes        \\ \hline
+	\end{tabular}
+	\par\smallskip
+	\begin{minipage}{\textwidth}
+		\end{minipage}
+	\endgroup
+	\fonte{Autores, com base no 31 CSD \cite{kelixo31CSD2025}.}
+\end{table}
+
+Das dermatoses listadas como diagnóstico diferencial na
+Tabela~\ref{tab:formas-hanseniase}, três permanecem no 31 CSD: dermatofitose
+(\textit{Tinea Corporis}), psoríase e neurofibromatose. Faltam pitiríase
+alba, dermatite seborreica, nevo acrômico, nevo anêmico, vitiligo, granuloma
+anular, sarcoidose, tuberculose verrucosa cutânea, esclerodermia linear,
+parapsoríase em placas, xantoma tuberoso e condrodermatite nodular crônica
+da hélice, além de eczema, pitiríase versicolor e leishmaniose cutânea. A
+classe negativa cobre, portanto, só parte do diagnóstico diferencial, e os
+resultados valem para as classes presentes
+(Seção~\ref{sec:validade-avaliacao-empirica}).
+
+O \textit{Our Normal Skin}, versão 2, foi publicado no Kaggle por
+\textit{ahdasdwdasd} em 2023. A listagem pública contém 124 arquivos de imagem, sem pastas
+de treino e teste. A página não apresenta descrição da coleta e informa
+licença desconhecida. A origem e os rótulos serão registrados como
+fornecidos pela fonte, sem pressupor confirmação clínica ou independência
+por paciente. As quantidades iniciais e restantes após a seleção serão
+registradas no inventário. Sua divisão será feita neste estudo
+(Subseção~\ref{subsec:particoes}) \cite{ourNormalSkin2023}.
+
+O Derm1M \cite{yan2025derm1m} reúne pares de imagem e texto de livros,
+artigos, vídeos e fóruns de dermatologia. Das 1.324 imagens candidatas a
+hanseníase, foram selecionadas as de rótulo único de hanseníase, sem
+marcadores de incerteza, negação ou diagnóstico diferencial no rótulo nem na
+legenda, e apenas de livros e artigos, cujas legendas são escritas pelos
+autores; imagens do YouTube e de fóruns foram excluídas por regra. O rótulo é
+o extraído da legenda, sem revisão por especialista, e não uma confirmação
+clínica. Das 371 imagens assim selecionadas, 343 são fotografias clínicas; as
+demais, de dermatoscopia, histopatologia ou ilustração, ficam fora. Como esse
+subconjunto contém apenas casos positivos, ele será usado somente no treino e
+nunca na validação nem no teste, e a triagem das candidatas será versionada no
+repositório. Sua licença (CC BY-NC 4.0) restringe o uso a fins não comerciais.
