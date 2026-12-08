@@ -21,44 +21,38 @@ O método empírico \textit{Data Science} dos \textit{ACM SIGSOFT Empirical Stan
 \section{Objetivo e questões específicas}
 \label{sec:objetivo-avaliacao-empirica}
 
-A questão de pesquisa principal deste trabalho, formulada na Seção~\ref{gqm-adaptado-e-questuxe3o-de-pesquisa}, é: \emph{``Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil?''}. O estudo de ciência de dados se organiza pelo GQM (\textit{Goal-Question-Metric}) original \cite{basili1994,wohlin2024}: um objetivo, desdobrado em questões, cada uma respondida por métricas. O objetivo é analisar modelos de fundação e duas linhas de base, para estimar seu desempenho na identificação de hanseníase em fotografias clínicas de pele, do ponto de vista de pesquisadores de engenharia de software e da saúde, em um estudo retrospectivo com dados públicos. A unidade de avaliação é a fotografia. A classe positiva reúne as fotografias de hanseníase (formas tuberculoide, dimorfa e virchowiana); as demais condições de pele e a pele normal formam a classe negativa e não são objeto de análise por si. A questão específica do estudo, alinhada à principal, é:
+O objetivo deste estudo é avaliar o desempenho de modelos de fundação na identificação de hanseníase em fotografias clínicas de pele, comparando-os com um classificador trivial e com a reimplementação da abordagem de \citeonline{lima2023dissertacao}, em coleções públicas de imagens.
 
-\begin{samepage}
-	\begin{quote}
-		\textbf{\textit{Qual o desempenho de modelos de fundação na identificação de hanseníase em fotografias de pele?}}
-	\end{quote}
-\end{samepage}
-
-Ela se desdobra em quatro questões, Q1 a Q4, específicas do estudo de ciência de dados. Respondê-las fornece a evidência de desempenho que endereça a questão principal; o contexto do SUS motiva o estudo, mas não é avaliado por ele. A Tabela~\ref{tab:gqm-questoes-metricas} relaciona cada questão às métricas, definidas na Subseção~\ref{subsec:descricao-metricas}; o uso dessas métricas na literatura revisada está na Tabela~\ref{tab:metricas-codigos}.
+Visando responder à questão principal de pesquisa do trabalho, apresentada na Subseção~\ref{subsec:questao-norteadora} (\textit{Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil?}), a abordagem GQM de \citeonline{basili1994} foi utilizada para desdobrar o objetivo do estudo de ciência de dados em quatro questões específicas, derivadas da questão principal, cada uma associada às respectivas métricas (Tabela~\ref{tab:gqm-questoes-metricas}). Em conjunto, as respostas a essas quatro questões contribuem para responder à questão principal ao operacionalizar a avaliação: mensurar o desempenho das abordagens, comparar seus resultados, contextualizá-los perante a literatura e examinar a calibração dos escores.
 
 \begingroup
 \footnotesize
 \SingleSpacing
 \begin{longtable}{|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
-	\caption{Questões do estudo e métricas que as respondem}\label{tab:gqm-questoes-metricas}                                                                                                \\
+	\caption{Questões do estudo e métricas que as respondem}\label{tab:gqm-questoes-metricas}                                                                                                                       \\
 	\hline
-	\textbf{Questão}                                                                                                                  & \textbf{Métricas}                         \\ \hline
+	\textbf{Questão} & \textbf{Métricas}                                                                                                                                                                            \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-questoes-metricas} (continuação)}}                                    \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:gqm-questoes-metricas} (continuação)}}                                                                                                                  \\
 	\hline
-	\textbf{Questão}                                                                                                                  & \textbf{Métricas}                         \\ \hline
+	\textbf{Questão} & \textbf{Métricas}                                                                                                                                                                            \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                              \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                            \\
 	\endfoot
 	\endlastfoot
 	\hypertarget{questao-q1}{Q1}. Qual é a capacidade de cada abordagem de distinguir fotografias de hanseníase das demais?
-	& Acurácia balanceada (\metrica{M11}, principal), sensibilidade (\metrica{M1}), especificidade (\metrica{M2}) e área sob a curva ROC (\metrica{M10}), com intervalos de confiança (IC) de 95\% \\ \hline
+	                 & Acurácia balanceada (\metrica{M11}, principal), sensibilidade (\metrica{M1}), especificidade (\metrica{M2}) e área sob a curva ROC (\metrica{M10}), com intervalos de confiança (IC) de 95\% \\ \hline
 	\hypertarget{questao-q2}{Q2}. Como o desempenho se distribui entre os modelos de fundação e as linhas de base?
-	& Diferença ($\Delta$) de acurácia balanceada (\metrica{M11}) de cada modelo de fundação contra a linha de base de Lima, com IC de 95\% \\ \hline
+	                 & Diferença ($\Delta$) de acurácia balanceada (\metrica{M11}) de cada modelo de fundação contra a linha de base de Lima, com IC de 95\%                                                        \\ \hline
 	\hypertarget{questao-q3}{Q3}. Os resultados podem ser situados em relação aos relatados na literatura?
-	& Acurácia (\metrica{M5}), precisão (\metrica{M3}) e $F_1$ (\metrica{M4}), para discussão qualitativa \\ \hline
+	                 & Acurácia (\metrica{M5}), precisão (\metrica{M3}) e $F_1$ (\metrica{M4}), para discussão qualitativa                                                                                          \\ \hline
 	\hypertarget{questao-q4}{Q4}. Os escores das abordagens estão calibrados?
-	& Escore de Brier (\metrica{M12}) e diagrama de confiabilidade, sem recalibração dos escores \\ \hline
+	                 & Escore de Brier (\metrica{M12}) e diagrama de confiabilidade, sem recalibração dos escores                                                                                                   \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-Na Q2, o $\Delta$ é a diferença de acurácia balanceada entre cada modelo de fundação e a linha de base de Lima, calculada no mesmo conjunto de teste. O IC de 95\% vem de um \textit{bootstrap} pareado por grupos: os grupos de fotografias são reamostrados e as duas abordagens são avaliadas nas mesmas reamostragens. Se o intervalo não contém zero, a diferença é considerada significativa a 5\%; essa é a forma de teste de hipótese adotada.
+Na Q2, o $\Delta$ é a diferença de acurácia balanceada entre cada modelo de fundação e a linha de base de Lima, calculada no mesmo conjunto de teste. Valores positivos favorecem o modelo; negativos, Lima. O IC de 95\%, obtido por \textit{bootstrap} pareado por grupos, indica diferença estatisticamente significativa a 5\% quando não inclui zero.
 
 \section{Seleção e preparação dos dados}
 \label{sec:particionamento-avaliacao-empirica}
@@ -66,7 +60,7 @@ Na Q2, o $\Delta$ é a diferença de acurácia balanceada entre cada modelo de f
 \subsection{Seleção dos dados para o treinamento e o teste}
 \label{subsec:justificativa-colecao}
 
-O estudo usará três fontes de imagens. A base principal será composta pelo \textit{31 Classes of Skin Disease} (31 CSD)\footnote{Disponível em \url{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease} \cite{kelixo31CSD2025}.} e pelo \textit{Our Normal Skin}\footnote{Disponível em \url{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin} \cite{ourNormalSkin2023}.}, usados no treino, na validação e no teste. O subconjunto de hanseníase do Derm1M\footnote{Artigo do Derm1M em \url{https://doi.org/10.1109/ICCV51701.2025.01178} \cite{yan2025derm1m}. [A CONFERIR: endereço do subconjunto de dados no Hugging Face, que não consta no arquivo de referências]} complementará apenas o treino, aumentando o número de exemplos positivos.
+O estudo usará três fontes de imagens. A base principal será composta pelo \textit{31 Classes of Skin Disease} (31 CSD)\footnote{Disponível em \url{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease} \cite{kelixo31CSD2025}.} e pelo \textit{Our Normal Skin}\footnote{Disponível em \url{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin} \cite{ourNormalSkin2023}.}, usados no treino, na validação e no teste. O subconjunto de hanseníase do Derm1M\footnote{Derm1M disponível em \url{https://huggingface.co/datasets/redlessone/Derm1M}. Artigo em \url{https://doi.org/10.1109/ICCV51701.2025.01178} \cite{yan2025derm1m}.} complementará apenas o treino, aumentando o número de exemplos positivos.
 
 O 31 CSD, republicado a partir do Atlas Dermatológico e do ISIC, reúne 672 fotografias de hanseníase (a forma indeterminada não consta) e 28 categorias de outras condições. Excluídas as 7 categorias de origem ISIC, dermatoscópicas, restam 2.726 imagens de outras 21 condições do Atlas. O \textit{Our Normal Skin} acrescenta 124 fotografias de pele normal. A base principal tem, portanto, 3.522 imagens (672 de hanseníase e 2.850 negativas), antes da seleção de fotografias clínicas e da deduplicação. A procedência e as classes estão no Apêndice~\ref{apend:inventario-datasets}. Do Derm1M \cite{yan2025derm1m}, que reúne pares de imagem e texto de dermatologia, serão usadas as imagens de livros e artigos com rótulo único de hanseníase extraído da legenda, sem marcadores de incerteza; 343 são fotografias clínicas. Como são apenas positivas e sem revisão por especialista, entram somente no treino.
 
@@ -105,12 +99,12 @@ A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes d
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.9cm}|r|r|r|r|}
 		\hline
-		\textbf{Partição}      & \textbf{Função}                                                   & \textbf{Hanseníase} & \textbf{Outras condições} & \textbf{Pele normal} & \textbf{Total} \\ \hline
-		Treino (70\%)          & Ajustar os modelos; a validação cruzada escolhe a configuração    & 471                 & 1.908                     & 87                   & 2.466          \\ \hline
-		Validação (10\%)       & Escolher os limiares de decisão                                   & 67                  & 273                       & 12                   & 352            \\ \hline
-		Teste (20\%)           & Estimar o desempenho, aberto uma única vez                        & 134                 & 545                       & 25                   & 704            \\ \hline
-		Total                  &                                                                  & 672                 & 2.726                     & 124                  & 3.522          \\ \hline
-		Derm1M                 & Somente treino                                                    & +343                & ---                       & ---                  & +343           \\ \hline
+		\textbf{Partição} & \textbf{Função}                                                & \textbf{Hanseníase} & \textbf{Outras condições} & \textbf{Pele normal} & \textbf{Total} \\ \hline
+		Treino (70\%)     & Ajustar os modelos; a validação cruzada escolhe a configuração & 471                 & 1.908                     & 87                   & 2.466          \\ \hline
+		Validação (10\%)  & Escolher os limiares de decisão                                & 67                  & 273                       & 12                   & 352            \\ \hline
+		Teste (20\%)      & Estimar o desempenho, aberto uma única vez                     & 134                 & 545                       & 25                   & 704            \\ \hline
+		Total             &                                                                & 672                 & 2.726                     & 124                  & 3.522          \\ \hline
+		Derm1M            & Somente treino                                                 & +343                & ---                       & ---                  & +343           \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores. Proporções aplicadas às contagens por classe, com arredondamento que preserva os totais.}
@@ -141,7 +135,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 	\caption{Diagrama de atividades do estudo}
 	\label{fig:atividades-estudo}
 	\begingroup
-		\definecolor{fluxCard}{HTML}{DAE8FC}
+	\definecolor{fluxCard}{HTML}{DAE8FC}
 	\definecolor{fluxBorda}{HTML}{6C8EBF}
 	\definecolor{fluxDecisao}{HTML}{BAC8D3}
 	\definecolor{fluxDecBorda}{HTML}{23445D}
@@ -212,7 +206,6 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 	\fonte{Autores.}
 \end{figure}
 
-
 \subsection{Abordagem de modelagem}
 \label{subsec:abordagem-modelagem}
 \label{subsec:linhas-base}
@@ -229,10 +222,10 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 	\renewcommand{\arraystretch}{1.1}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{5.7cm}|}
 		\hline
-		\textbf{Modelo} & \textbf{Arquitetura e pré-treinamento} & \textbf{Adaptação e classificação} \\ \hline
-		Lima et al.     & Inception V3 (rede convolucional; 23 milhões de parâmetros), pré-treinada no ImageNet, e Random Forest & Inception V3 congelada, entrada de 256 px, 2.048 atributos; SMOTE ($k = 3$) apenas no treino; 100 árvores e \texttt{max\_features} = 12; sem aumento \\ \hline
-		DINOv3 ViT-S, ViT-B e ConvNeXt-B & ViT-S/16 (21 milhões de parâmetros), ViT-B/16 (86 milhões) e ConvNeXt-B (89 milhões); destilação do DINOv3, pré-treinado em imagens gerais & Ajuste parcial dos últimos blocos e camada linear de classificação \\ \hline
-		PanDerm-Base    & ViT-B/16 (cerca de 86 milhões de parâmetros); imagens dermatológicas, com composição não detalhada para a variante Base & Ajuste parcial dos últimos blocos e camada linear de classificação \\ \hline
+		\textbf{Modelo}                  & \textbf{Arquitetura e pré-treinamento}                                                                                                     & \textbf{Adaptação e classificação}                                                                                                                   \\ \hline
+		Lima et al.                      & Inception V3 (rede convolucional; 23 milhões de parâmetros), pré-treinada no ImageNet, e Random Forest                                     & Inception V3 congelada, entrada de 256 px, 2.048 atributos; SMOTE ($k = 3$) apenas no treino; 100 árvores e \texttt{max\_features} = 12; sem aumento \\ \hline
+		DINOv3 ViT-S, ViT-B e ConvNeXt-B & ViT-S/16 (21 milhões de parâmetros), ViT-B/16 (86 milhões) e ConvNeXt-B (89 milhões); destilação do DINOv3, pré-treinado em imagens gerais & Ajuste parcial dos últimos blocos e camada linear de classificação                                                                                   \\ \hline
+		PanDerm-Base                     & ViT-B/16 (cerca de 86 milhões de parâmetros); imagens dermatológicas, com composição não detalhada para a variante Base                    & Ajuste parcial dos últimos blocos e camada linear de classificação                                                                                   \\ \hline
 	\end{tabular}
 	\fonte{Autores, com base nas referências indicadas.}
 \end{table}
@@ -335,11 +328,11 @@ Os hiperparâmetros serão escolhidos por busca em grade, uma das formas de sele
 	\renewcommand{\arraystretch}{1.1}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{8.6cm}|>{\raggedright\arraybackslash}p{1.5cm}|}
 		\hline
-		\textbf{Hiperparâmetro}                  & \textbf{Valores}                                                               & \textbf{Situação} \\ \hline
-		Taxa de aprendizado                      & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                                       & Buscado           \\ \hline
-		Blocos descongelados (ViT-S, ViT-B e PanDerm-Base; 12 blocos) & Últimos 2 (blocos 11--12), 4 (9--12) ou 6 (7--12)     & Buscado           \\ \hline
-		Blocos descongelados (ConvNeXt-B; 36 blocos residuais)        & Últimos 2 (blocos 35--36), 4 (33--36) ou 6 (31--36) & Buscado           \\ \hline
-		Demais ajustes                           & Camada linear sempre treinada; demais pesos congelados; AdamW com decaimento de pesos 0,05; aquecimento linear e cosseno; lote de 32 fotografias & Fixo \\ \hline
+		\textbf{Hiperparâmetro}                                       & \textbf{Valores}                                                                                                                                 & \textbf{Situação} \\ \hline
+		Taxa de aprendizado                                           & $10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$                                                                                                         & Buscado           \\ \hline
+		Blocos descongelados (ViT-S, ViT-B e PanDerm-Base; 12 blocos) & Últimos 2 (blocos 11--12), 4 (9--12) ou 6 (7--12)                                                                                                & Buscado           \\ \hline
+		Blocos descongelados (ConvNeXt-B; 36 blocos residuais)        & Últimos 2 (blocos 35--36), 4 (33--36) ou 6 (31--36)                                                                                              & Buscado           \\ \hline
+		Demais ajustes                                                & Camada linear sempre treinada; demais pesos congelados; AdamW com decaimento de pesos 0,05; aquecimento linear e cosseno; lote de 32 fotografias & Fixo              \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores. Blocos numerados da entrada para a saída. A linha de base de Lima mantém a configuração original (Tabela~\ref{tab:modelos-avaliados}).}
@@ -362,7 +355,6 @@ Seguindo \citeonline{wohlin2024}, os instrumentos são o inventário (Subseção
 
 O treinamento e a inferência serão executados no Google Colab Pro, com placa gráfica NVIDIA A100 e 51 GB de memória RAM; versões e equipamento serão relatados com os resultados. As ferramentas são Python 3, PyTorch e timm, scikit-learn e imbalanced-learn, ImageHash e OpenCV (\textit{hashes} perceptuais), NumPy, pandas, Pillow, Matplotlib, Git e GitHub. As sementes serão fixadas e as opções determinísticas do PyTorch ativadas quando disponíveis. O volume previsto é de 180 execuções de validação cruzada, 12 retreinos e a linha de base de Lima, ou 10 a 30 horas de A100, a confirmar no piloto.
 
-
 \section{Medidas de desempenho e análise dos resultados}
 \label{sec:medidas-avaliacao-empirica}
 
@@ -377,7 +369,6 @@ A medida principal será a acurácia balanceada (\metrica{M11}), média entre a 
 
 Os IC de 95\% das métricas e do $\Delta$ virão de \textit{bootstrap} por grupos, com 2.000 reamostragens estratificadas por classe e percentis, que preserva os grupos de fotografias relacionadas \cite{pang2023clusterbootstrap}. O limiar de sensibilidade de pelo menos 0,90 segue a convenção de triagem de evitar a perda de casos \cite{unal2017}. O escore de Brier, com o diagrama de confiabilidade, mostra se o escore corresponde à frequência observada \cite{brier1950,guo2017calibration}.
 
-
 \subsection{Ameaças à validade}
 \label{sec:validade-avaliacao-empirica}
 
@@ -389,27 +380,27 @@ A validade segue a classificação de \citeonline{wohlin2024} (construto, intern
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{7.4cm}|}
-	\caption{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                                                                                                                        \\
+	\caption{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                                                                                             \\
 	\hline
-	\textbf{Ameaça}                                                                                                                              & \textbf{Mitigação ou limite}                                                         \\ \hline
+	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                                                             \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ameacas} (continuação)}}                                                                                                                                      \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ameacas} (continuação)}}                                                                                                           \\
 	\hline
-	\textbf{Ameaça}                                                                                                                              & \textbf{Mitigação ou limite}                                                         \\ \hline
+	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                                                             \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                  \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                       \\
 	\endfoot
 	\endlastfoot
 	\textbf{Vazamento por fotografias relacionadas} (interna): cópias e fotos da mesma lesão em partições diferentes inflariam o desempenho \cite{kapoor2023}.
-	& Agrupamento por \textit{hash}, \textit{hash} perceptual e numeração do Atlas, e divisão por grupos; fotos da mesma pessoa não detectadas podem cair em grupos distintos. \\ \hline
+	                & Agrupamento por \textit{hash}, \textit{hash} perceptual e numeração do Atlas, e divisão por grupos; fotos da mesma pessoa não detectadas podem cair em grupos distintos. \\ \hline
 	\textbf{Pistas espúrias} (interna): marca d'água, formato ou resolução associados à fonte permitem prever a classe sem olhar a lesão \cite{geirhos2020}.
-	& Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas. \\ \hline
+	                & Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas.                                              \\ \hline
 	\textbf{Classe negativa parcial e rótulos sem confirmação clínica} (construto): a classe negativa cobre parte do diagnóstico diferencial, falta a forma indeterminada, e os rótulos do Derm1M vêm de legendas.
-	& Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino. \\ \hline
+	                & Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino.                                                  \\ \hline
 	\textbf{Ausência de validação externa} (externa): o teste é interno à base composta; o pré-treino do DINOv3 e do PanDerm-Base pode incluir imagens do Atlas ou do Derm1M.
-	& Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido. \\ \hline
+	                & Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido.                               \\ \hline
 	\textbf{Tamanho do teste} (conclusão): com poucos grupos de hanseníase, os intervalos ficam largos e diferenças pequenas não se distinguem.
-	& Semiamplitude esperada de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; denominadores sempre relatados. \\ \hline
+	                & Semiamplitude esperada de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; denominadores sempre relatados.                                      \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
