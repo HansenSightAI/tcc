@@ -58,9 +58,38 @@ Na Q2, o $\Delta$ é a diferença de acurácia balanceada entre cada modelo de f
 \subsection{Seleção dos dados para o treinamento e o teste}
 \label{subsec:justificativa-colecao}
 
-O estudo usará três fontes de imagens. A base principal será composta pelo \textit{31 Classes of Skin Disease} (31 CSD)\footnote{Disponível em \url{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease} \cite{kelixo31CSD2025}.} e pelo \textit{Our Normal Skin}\footnote{Disponível em \url{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin} \cite{ourNormalSkin2023}.}, usados no treino, na validação e no teste. O subconjunto de hanseníase do Derm1M\footnote{Coleção completa disponível em \url{https://huggingface.co/datasets/redlessone/Derm1M}; o subconjunto de hanseníase é selecionado neste estudo. Artigo em \url{https://doi.org/10.1109/ICCV51701.2025.01178} \cite{yan2025derm1m}.} complementará apenas o treino, aumentando o número de exemplos positivos.
+O 31 CSD e o \textit{Our Normal Skin} formarão a base principal, com
+3.522 imagens iniciais (672 positivas e 2.850 negativas). O subconjunto de
+hanseníase do Derm1M complementará apenas o treino
+(Tabela~\ref{tab:fontes-estudo}).
 
-O 31 CSD, republicado a partir do Atlas Dermatológico e do ISIC, reúne 672 fotografias de hanseníase (a forma indeterminada não consta) e 28 categorias de outras condições. Excluídas as 7 categorias de origem ISIC, dermatoscópicas, restam 2.726 imagens de outras 21 condições do Atlas. O \textit{Our Normal Skin} acrescenta 124 fotografias de pele normal. A base principal tem, portanto, 3.522 imagens (672 de hanseníase e 2.850 negativas), antes da seleção de fotografias clínicas e da deduplicação. A procedência e as classes estão no Apêndice~\ref{apend:inventario-datasets}. Do Derm1M \cite{yan2025derm1m}, que reúne pares de imagem e texto de dermatologia, serão usadas as imagens de livros e artigos com rótulo único de hanseníase extraído da legenda, sem marcadores de incerteza; 343 são fotografias clínicas. Como são apenas positivas e sem revisão por especialista, entram somente no treino.
+\begin{table}[H]
+	\centering
+	\caption[Fontes de imagens do estudo]{Fontes selecionadas, imagens consideradas e uso no estudo}
+	\label{tab:fontes-estudo}
+	\begingroup
+	\footnotesize
+	\SingleSpacing
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|}
+		\hline
+		\textbf{Fonte} & \textbf{Imagens consideradas} & \textbf{Classes} & \textbf{Uso} \\ \hline
+		\href{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease}{31 CSD} \cite{kelixo31CSD2025} & 672 de hanseníase e 2.726 de outras condições & Positiva e negativa & Treino, validação e teste \\ \hline
+		\href{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin}{\textit{Our Normal Skin}} \cite{ourNormalSkin2023} & 124 de pele normal & Negativa & Treino, validação e teste \\ \hline
+		\href{https://huggingface.co/datasets/redlessone/Derm1M}{Derm1M}, subconjunto de hanseníase \cite{yan2025derm1m} & 343 fotografias clínicas & Positiva & Somente treino \\ \hline
+	\end{tabular}
+	\endgroup
+	\fonte{Autores. Contagens anteriores à seleção final de fotografias clínicas e à deduplicação. Os nomes das fontes contêm os links das coleções.}
+\end{table}
+
+O 31 CSD foi republicado a partir do Atlas Dermatológico e do ISIC.
+Excluídas as sete categorias dermatoscópicas do ISIC, restam as três formas
+de hanseníase disponíveis (sem a indeterminada) e 21 outras condições do
+Atlas. Do Derm1M, serão selecionadas imagens de livros e artigos com rótulo
+único de hanseníase extraído da legenda, sem marcadores de incerteza.
+Como são apenas positivas e sem revisão por especialista, complementam
+somente o treino. A procedência e as classes estão no
+Apêndice~\ref{apend:inventario-datasets}.
 
 A classe negativa cobre só parte do diagnóstico diferencial: das dermatoses da Tabela~\ref{tab:formas-hanseniase}, permanecem dermatofitose, psoríase e neurofibromatose. Os resultados valem, portanto, para as classes presentes (Seção~\ref{sec:validade-avaliacao-empirica}). Como o Atlas alimenta também conjuntos de estudos anteriores, em que se encontrou um recorte da mesma fotografia de hanseníase dimorfa \cite{eita2025,atlasHanseniaseDimorfa}, os resultados publicados não serão comparados numericamente com os deste estudo (Subseção~\ref{subsec:abordagem-modelagem}). Não haverá coleta direta no Atlas.
 
@@ -70,10 +99,10 @@ A classe negativa cobre só parte do diagnóstico diferencial: das dermatoses da
 O preparo terá quatro etapas, aplicadas às três fontes e viáveis com o que elas informam (imagem, nome do arquivo e categoria):
 
 \begin{enumerate}
-	\item \textbf{Selecionar as fotografias clínicas.} Os autores inspecionarão as imagens e excluirão arquivos corrompidos, imagens do ISIC, de dermatoscopia, de histopatologia e ilustrações, registrando as exclusões.
+	\item \textbf{Selecionar as fotografias clínicas.} Os autores excluirão, por inspeção, arquivos corrompidos, imagens do ISIC, dermatoscópicas, histopatológicas e ilustrações, registrando as exclusões.
 	\item \textbf{Organizar os rótulos.} A hanseníase do 31 CSD e do Derm1M formará a classe positiva; as demais condições do 31 CSD e o \textit{Our Normal Skin}, a negativa.
-	\item \textbf{Agrupar fotografias relacionadas.} Cópias idênticas serão identificadas por \textit{hash} exato. O \textit{hash} perceptual, código calculado do aspecto visual, indicará imagens semelhantes para inspeção dos autores. Cópias, recortes e versões reconhecidos como derivados da mesma fotografia serão reunidos em um grupo, que permanecerá inteiro em uma partição. Os limites de similaridade serão definidos pela inspeção de uma amostra de pares, e as decisões serão registradas no inventário. Cópias exatas com rótulos compatíveis serão reduzidas a um representante, e conflitos de rótulo sem resolução serão excluídos.
-	\item \textbf{Aplicar a máscara da marca d'água.} Em reunião de orientação, após a inspeção das imagens, decidiu-se cobrir a marca do Atlas (a sigla ``SFS'' e o endereço do site), presente nos cantos inferiores das imagens de doenças e ausente na pele normal, o que serviria de pista para a classe. Dois retângulos pretos, em coordenadas relativas, cobrirão os cantos inferiores de todas as fotografias, antes do redimensionamento; as coordenadas, fixadas na inspeção, serão registradas na configuração versionada.
+	\item \textbf{Agrupar fotografias relacionadas.} O \textit{hash} exato identificará cópias idênticas; o \textit{hash} perceptual indicará imagens semelhantes para inspeção visual. Cópias, recortes e versões da mesma fotografia formarão grupos indivisíveis entre partições. Os limites de similaridade serão definidos em uma amostra de pares e registrados, com as decisões, no inventário. Cópias exatas com rótulos compatíveis terão um representante; conflitos sem resolução serão excluídos.
+	\item \textbf{Aplicar a máscara da marca d'água.} Após inspeção e discussão em orientação, decidiu-se cobrir a sigla ``SFS'' e o endereço do Atlas, presentes nos cantos inferiores das imagens de doenças e ausentes na pele normal, por servirem de pista para a classe. Dois retângulos pretos cobrirão esses cantos em todas as fotografias, antes do redimensionamento. As coordenadas relativas, fixadas na inspeção, serão registradas na configuração versionada.
 \end{enumerate}
 
 Uma auditoria de formato e de resolução por classe e fonte será feita porque, no Atlas, as imagens de hanseníase têm o maior lado igual ou superior a 1.000 pixels com mais frequência, pista que a máscara não remove (Seção~\ref{sec:validade-avaliacao-empirica}). Um inventário, com um registro por arquivo, acompanhará as imagens mantidas em cada etapa.
@@ -229,7 +258,7 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 	\fonte{Autores, com base nas referências indicadas.}
 \end{table}
 
-A linha de base da literatura é a reimplementação adaptada da abordagem de \citeonline{lima2023dissertacao}, definida na orientação do trabalho. O DINOv3 e o PanDerm-Base foram escolhidos por serem modelos de fundação recentes, um pré-treinado em imagens gerais e o outro em imagens dermatológicas \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). Os contrastes são apenas a lógica dessa escolha: escala (ViT-S $\times$ ViT-B), arquitetura (ViT-B $\times$ ConvNeXt-B) e domínio (DINOv3 ViT-B $\times$ PanDerm-Base).
+A linha de base é a reimplementação adaptada de \citeonline{lima2023dissertacao}, definida em conjunto com os orientadores. DINOv3 e PanDerm-Base foram escolhidos pelo pré-treino em imagens gerais e dermatológicas, respectivamente \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). A escolha contempla escala (ViT-S $\times$ ViT-B), arquitetura (ViT-B $\times$ ConvNeXt-B) e domínio (DINOv3 ViT-B $\times$ PanDerm-Base).
 
 Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; na linha de base de Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}.
 
@@ -322,7 +351,7 @@ detalha a seleção, o retreino e a avaliação.
 \subsection{Seleção de hiperparâmetros}
 \label{subsec:hiperparametros}
 
-Os hiperparâmetros serão escolhidos por busca em grade, uma das formas de seleção previstas pelo método \cite{acmSigsoftDataScience}. A grade combina três taxas de aprendizado ($10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$) e três quantidades de blocos descongelados (os últimos 2, 4 ou 6), o que dá 9 configurações por modelo (Tabela~\ref{tab:grade-hiperparametros}). A taxa e a quantidade de blocos controlam quanto o modelo se afasta dos pesos pré-treinados; valores inadequados podem subajustar ou memorizar uma base pequena. A faixa de taxas é uma escolha inicial dos autores, a ser confirmada no piloto, que roda uma configuração em uma dobra para verificar se o treino converge, isto é, se a perda diminui, antes da grade completa (Subseção~\ref{subsec:infraestrutura}). A mesma grade vale para os quatro modelos de fundação: cada um recebe 9 tentativas, o que iguala o orçamento de busca entre eles. Como os ViTs têm 12 blocos e a ConvNeXt-B tem 36 blocos residuais, a mesma quantidade de blocos descongelados não corresponde à mesma fração do modelo; por isso, compara-se a melhor configuração de cada arquitetura, e não o efeito do número de blocos. Os demais hiperparâmetros ficam fixos, e a busca usa só as dobras do treino.
+Os hiperparâmetros serão escolhidos por busca em grade \cite{acmSigsoftDataScience}, com 9 configurações para cada modelo de fundação (Tabela~\ref{tab:grade-hiperparametros}). As taxas são escolhas iniciais dos autores; no piloto, uma configuração em uma dobra verificará se a perda diminui (Subseção~\ref{subsec:infraestrutura}). Taxa e blocos descongelados controlam o ajuste dos pesos pré-treinados. Como os ViTs têm 12 blocos e a ConvNeXt-B tem 36, compara-se a melhor configuração de cada arquitetura, sem isolar o efeito do número de blocos. A grade iguala o orçamento de busca entre os quatro modelos; os demais parâmetros ficam fixos, e a busca usa apenas as dobras do treino.
 
 \begin{table}[!htbp]
 	\centering
@@ -362,7 +391,7 @@ Em seguida, a validação (10\%) definirá um limiar por modelo: o de maior espe
 \subsection{Instrumentos de medição, registro e replicação}
 \label{subsec:instrumentos-medicao}
 
-Seguindo \citeonline{wohlin2024}, os instrumentos são o inventário (Subseção~\ref{subsec:curadoria-procedencia}) e \textit{scripts} de curadoria, de particionamento, de treinamento e inferência e de avaliação (Subseção~\ref{subsec:descricao-metricas}), verificados com casos de resultado conhecido antes do uso. Cada execução gravará um arquivo de configuração versionado (partição, hiperparâmetros, semente, bibliotecas e \textit{commit}), e um manifesto registrará versão, \textit{hash} SHA-256 e licença de cada fonte e peso. Antes do primeiro acesso ao teste, uma \textit{tag} no Git fixará os \textit{hashes} das listas de partição, dos \textit{checkpoints}, dos limiares e do \textit{script} de avaliação. Inventário, listas por partição e dobra, escores, configurações e \textit{scripts} serão disponibilizados em repositório público, o que permite reexecutar o estudo \cite{acmSigsoftDataScience,wohlin2024}; a redistribuição de imagens respeitará as condições de cada coleção.
+Serão usados o inventário (Subseção~\ref{subsec:curadoria-procedencia}) e scripts de curadoria, particionamento, treinamento, inferência e avaliação, verificados com casos de resultado conhecido \cite{wohlin2024}. Cada execução registrará partições, versões, sementes e hiperparâmetros. Código, inventário, listas de partições e dobras, configurações e resultados serão disponibilizados em repositório público para reprodução do estudo \cite{acmSigsoftDataScience,wohlin2024}, respeitando as condições de uso das imagens.
 
 \subsection{Infraestrutura de hardware e software}
 \label{subsec:infraestrutura}
@@ -397,25 +426,25 @@ A validade segue a classificação de \citeonline{wohlin2024} (construto, intern
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{7.4cm}|}
-	\caption[Ameaças à validade e medidas previstas]{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                                                     \\
+	\caption[Ameaças à validade e medidas previstas]{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                       \\
 	\hline
-	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                                                             \\ \hline
+	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                               \\ \hline
 	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ameacas} (continuação)}}                                                                                                           \\
+	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:ameacas} (continuação)}}                                                                             \\
 	\hline
-	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                                                             \\ \hline
+	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                               \\ \hline
 	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                       \\
+	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                         \\
 	\endfoot
 	\endlastfoot
 	\textbf{Pistas espúrias} (interna): marca d'água, formato ou resolução associados à fonte permitem prever a classe sem olhar a lesão \cite{geirhos2020}.
-	                & Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas.                                              \\ \hline
+	                & Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas.                \\ \hline
 	\textbf{Classe negativa parcial e rótulos sem confirmação clínica} (construto): a classe negativa cobre parte do diagnóstico diferencial, falta a forma indeterminada, e os rótulos do Derm1M vêm de legendas.
-	                & Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino.                                                  \\ \hline
+	                & Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino.                    \\ \hline
 	\textbf{Ausência de validação externa} (externa): o teste é interno à base composta; o pré-treino do DINOv3 e do PanDerm-Base pode incluir imagens do Derm1M.
-	                & Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido.                               \\ \hline
+	                & Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido. \\ \hline
 	\textbf{Tamanho do teste} (conclusão): com poucos grupos de hanseníase, os intervalos ficam largos e diferenças pequenas não se distinguem.
-	                & Semiamplitude esperada de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; denominadores sempre relatados.                                      \\ \hline
+	                & Semiamplitude esperada de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; denominadores sempre relatados.        \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
