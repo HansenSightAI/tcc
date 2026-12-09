@@ -332,6 +332,8 @@ dados. O quinto traz as atividades realizadas, os resultados, a resposta à
 questão norteadora, as limitações e os próximos passos.
 
 \section{Cronograma e fluxo de atividades}
+\begingroup
+\setlength{\intextsep}{6pt}
 \label{sec:cronograma-fluxo}
 
 A monografia tem duas etapas, cujos fluxos de atividades e cronogramas são
@@ -431,7 +433,7 @@ e a Figura~\ref{fig:cronograma-tcc1}, o cronograma.
 		\edef#2{\the\numexpr\pgfcalendarcurrentjulian-\inicioCronograma\relax}%
 	}
 	\begin{tikzpicture}[
-			x=0.00495\linewidth, y=7.5mm,
+			x=0.00495\linewidth, y=5mm,
 			font=\footnotesize, text=ganttEscuro,
 			rotulo/.style={anchor=west, align=left, inner sep=0pt},
 		]
@@ -471,7 +473,7 @@ e a Figura~\ref{fig:cronograma-tcc1}, o cronograma.
 		\diaCronograma{\inicio}{\esquerda}
 		\diaCronograma{\fim+1}{\direita}
 		\node[rotulo,xshift=-0.38\linewidth] at (0,-\linha)
-		{\textbf{\nome}\\[-1pt]{\scriptsize\textcolor{black!65}{\periodo}}};
+		{\textbf{\nome}};
 		\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
 
 		}
@@ -516,16 +518,16 @@ o cronograma previsto.
 		\node[grupoA] (b3) at (7.90,0) {Partições e\\linhas de base};
 		\node[grupoB] (b4) at (10.95,0) {Treino e seleção\\por validação\\cruzada};
 		\node[grupoB] (b5) at (14.00,0) {Retreino, limiares\\e fixação\\dos modelos};
-		\node[grupoB] (b6) at (14.00,-2.5) {Avaliação\\no teste};
-		\node[grupoC] (b7) at (10.95,-2.5) {Redação dos\\resultados e\\da discussão};
-		\node[grupoC] (b8) at (7.90,-2.5) {Revisão e\\defesa};
-		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (5.4,-2.5) {};
+		\node[grupoB] (b6) at (14.00,-1.45) {Avaliação\\no teste};
+		\node[grupoC] (b7) at (10.95,-1.45) {Redação dos\\resultados e\\da discussão};
+		\node[grupoC] (b8) at (7.90,-1.45) {Revisão e\\defesa};
+		\node[circle, draw=ganttEscuro, thick, minimum size=5mm, inner sep=0pt] (fim) at (5.4,-1.45) {};
 		\node[circle, fill=ganttEscuro, minimum size=3mm, inner sep=0pt] at (fim) {};
 
-		\node[artefato] (e2) at (4.85,1.55) {31 CSD, pele normal e\\Derm1M-hanseníase};
-		\node[artefato] (e3) at (7.90,1.55) {Listas de partição\\com semente fixa};
-		\node[artefato] (e4) at (10.95,1.55) {Configuração\\de cada rede};
-		\node[artefato] (e5) at (14.00,1.55) {Modelos e\\limiares fixados};
+		\node[artefato] (e2) at (4.85,1.1) {31 CSD, pele normal e\\Derm1M-hanseníase};
+		\node[artefato] (e3) at (7.90,1.1) {Listas de partição\\com semente fixa};
+		\node[artefato] (e4) at (10.95,1.1) {Configuração\\de cada rede};
+		\node[artefato] (e5) at (14.00,1.1) {Modelos e\\limiares fixados};
 
 		\draw[seta] (ini) -- (b1);
 		\draw[seta] (b1) -- (b2);
@@ -545,8 +547,8 @@ o cronograma previsto.
 		ganttAzul/{Modelagem e avaliação},
 		ganttEscuro/{Redação, revisão e defesa}%
 		}{
-		\fill[\cor] ({0.3+5.0*\i},-3.95) rectangle ++(0.35,0.22);
-		\node[anchor=west, text=ganttEscuro] at ({0.75+5.0*\i},-3.84) {\rotulo};
+		\fill[\cor] ({0.3+5.0*\i},-2.55) rectangle ++(0.35,0.22);
+		\node[anchor=west, text=ganttEscuro] at ({0.75+5.0*\i},-2.44) {\rotulo};
 		}
 	\end{tikzpicture}
 	\endgroup
@@ -569,7 +571,7 @@ o cronograma previsto.
 		\edef#2{\the\numexpr\pgfcalendarcurrentjulian-\inicioCronogramaB\relax}%
 	}
 	\begin{tikzpicture}[
-			x=0.00395\linewidth, y=7.5mm,
+			x=0.00395\linewidth, y=5mm,
 			font=\footnotesize, text=ganttEscuro,
 			rotulo/.style={anchor=west, align=left, inner sep=0pt},
 		]
@@ -607,10 +609,11 @@ o cronograma previsto.
 		\diaCronogramaB{\inicio}{\esquerda}
 		\diaCronogramaB{\fim+1}{\direita}
 		\node[rotulo,xshift=-0.38\linewidth] at (0,-\linha)
-		{\textbf{\nome}\\[-1pt]{\scriptsize\textcolor{black!65}{\periodo}}};
+		{\textbf{\nome}};
 		\fill[\cor] (\esquerda,{-\linha+0.11}) rectangle (\direita,{-\linha-0.11});
 		}
 	\end{tikzpicture}
 	\endgroup
 	\fonte{Autores.}
 \end{figure}
+\endgroup
