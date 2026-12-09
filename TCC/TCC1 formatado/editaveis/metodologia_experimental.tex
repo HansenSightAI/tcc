@@ -73,25 +73,25 @@ hanseníase do Derm1M complementará apenas o treino
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.9cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|}
 		\hline
-		\textbf{Fonte} & \textbf{Imagens consideradas} & \textbf{Classes} & \textbf{Uso} \\ \hline
-		\href{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease}{31 CSD} \cite{kelixo31CSD2025} & 672 de hanseníase e 2.726 de outras condições & Positiva e negativa & Treino, validação e teste \\ \hline
-		\href{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin}{\textit{Our Normal Skin}} \cite{ourNormalSkin2023} & 124 de pele normal & Negativa & Treino, validação e teste \\ \hline
-		\href{https://huggingface.co/datasets/redlessone/Derm1M}{Derm1M}, subconjunto de hanseníase \cite{yan2025derm1m} & 343 fotografias clínicas & Positiva & Somente treino \\ \hline
+		\textbf{Fonte}                                                                                                        & \textbf{Imagens consideradas}                 & \textbf{Classes}    & \textbf{Uso}              \\ \hline
+		\href{https://www.kaggle.com/datasets/kelixo25/31-classes-of-skin-disease}{31 CSD} \cite{kelixo31CSD2025}             & 672 de hanseníase e 2.726 de outras condições & Positiva e negativa & Treino, validação e teste \\ \hline
+		\href{https://www.kaggle.com/datasets/ahdasdwdasd/our-normal-skin}{\textit{Our Normal Skin}} \cite{ourNormalSkin2023} & 124 de pele normal                            & Negativa            & Treino, validação e teste \\ \hline
+		\href{https://huggingface.co/datasets/redlessone/Derm1M}{Derm1M}, subconjunto de hanseníase \cite{yan2025derm1m}      & 343 fotografias clínicas                      & Positiva            & Somente treino            \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores. Contagens anteriores à seleção final de fotografias clínicas e à deduplicação. Os nomes das fontes contêm os links das coleções.}
 \end{table}
 
-O 31 CSD foi republicado a partir do Atlas Dermatológico e do ISIC.
-Excluídas as sete categorias dermatoscópicas do ISIC, restam as três formas
-de hanseníase disponíveis (sem a indeterminada) e 21 outras condições do
-Atlas. Do Derm1M, serão selecionadas imagens de livros e artigos com rótulo
-único de hanseníase extraído da legenda, sem marcadores de incerteza.
-Como são apenas positivas e sem revisão por especialista, complementam
-somente o treino. A procedência e as classes estão no
+O 31 CSD reúne imagens do Atlas e do ISIC. Excluídas as sete categorias
+dermatoscópicas do ISIC, permanecem três formas de hanseníase (sem a
+indeterminada) e 21 outras condições. Do Derm1M, serão usadas fotografias
+de livros e artigos com rótulo único de hanseníase na legenda. Por serem apenas positivas e sem revisão por especialista,
+complementam somente o treino. A procedência e as classes estão no
 Apêndice~\ref{apend:inventario-datasets}.
 
-A classe negativa cobre só parte do diagnóstico diferencial: das dermatoses da Tabela~\ref{tab:formas-hanseniase}, permanecem dermatofitose, psoríase e neurofibromatose. Os resultados valem, portanto, para as classes presentes (Seção~\ref{sec:validade-avaliacao-empirica}). Como o Atlas alimenta também conjuntos de estudos anteriores, em que se encontrou um recorte da mesma fotografia de hanseníase dimorfa \cite{eita2025,atlasHanseniaseDimorfa}, os resultados publicados não serão comparados numericamente com os deste estudo (Subseção~\ref{subsec:abordagem-modelagem}). Não haverá coleta direta no Atlas.
+A classe negativa cobre parte do diagnóstico diferencial: dermatofitose,
+psoríase e neurofibromatose (Tabela~\ref{tab:formas-hanseniase}); os resultados
+valem para as classes presentes (Seção~\ref{sec:validade-avaliacao-empirica}).
 
 \subsection{Pré-processamento, filtragem e categorização dos dados}
 \label{subsec:curadoria-procedencia}
@@ -105,7 +105,7 @@ O preparo terá quatro etapas, aplicadas às três fontes e viáveis com o que e
 	\item \textbf{Aplicar a máscara da marca d'água.} Após inspeção e discussão em orientação, decidiu-se cobrir a sigla ``SFS'' e o endereço do Atlas, presentes nos cantos inferiores das imagens de doenças e ausentes na pele normal, por servirem de pista para a classe. Dois retângulos pretos cobrirão esses cantos em todas as fotografias, antes do redimensionamento. As coordenadas relativas, fixadas na inspeção, serão registradas na configuração versionada.
 \end{enumerate}
 
-Uma auditoria de formato e de resolução por classe e fonte será feita porque, no Atlas, as imagens de hanseníase têm o maior lado igual ou superior a 1.000 pixels com mais frequência, pista que a máscara não remove (Seção~\ref{sec:validade-avaliacao-empirica}). Um inventário, com um registro por arquivo, acompanhará as imagens mantidas em cada etapa.
+Formato e resolução serão conferidos por classe e fonte. Um inventário, com um registro por arquivo, documentará as imagens mantidas e excluídas em cada etapa.
 
 \subsection{Partições e unidade de agrupamento}
 \label{subsec:particoes}
@@ -146,7 +146,7 @@ As imagens do Derm1M que correspondam a fotografias da validação ou do teste s
 \subsection{Configuração do estudo}
 \label{subsec:configuracao-estudo}
 
-A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de aprendizado de máquina do estudo, que serve como diagrama de fluxo de dados do método \textit{Data Science} \cite{acmSigsoftDataScience}. A Figura~\ref{fig:atividades-estudo} mostra a ordem das atividades, e o Algoritmo~\ref{alg:procedimento-experimental} resume o treinamento, a seleção e o teste.
+A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de aprendizado de máquina do estudo, que serve como diagrama de fluxo de dados do método \textit{Data Science} \cite{acmSigsoftDataScience}. A Figura~\ref{fig:atividades-estudo} mostra a ordem das atividades, e o Algoritmo~\ref{alg:procedimento-experimental} (Apêndice~\ref{apend:procedimento-experimental}) resume o treinamento, a seleção e o teste.
 
 \begin{figure}[!htbp]
 	\centering
@@ -262,7 +262,7 @@ A linha de base é a reimplementação adaptada de \citeonline{lima2023dissertac
 
 Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; na linha de base de Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}.
 
-A reimplementação adaptada de Lima utiliza os detalhes metodológicos da dissertação \cite{lima2023dissertacao}, fonte complementar ao capítulo incluído na revisão como \estudo{E24} \cite{lima2024skin}. O estudo original não informa separação por paciente e usa várias fotografias da mesma lesão, o que pode inflar os resultados publicados. O cenário original opunha hanseníase a câncer de pele; aqui, a classe negativa reúne outras dermatoses e pele normal. Será usado \textit{scikit-learn}, com as mesmas partições, sementes e teste dos modelos de fundação, três Random Forests e média dos escores. A configuração é fixa, sem busca de hiperparâmetros nem aumento de dados, como no original, de modo que a comparação mostra se modelos adaptados superam a abordagem como publicada, e não se o ganho vem só da busca. A segunda linha de base, o classificador trivial, atribui a todas as fotografias a classe mais frequente do treino e é o piso: acurácia balanceada (\metrica{M11}) e AUC de 0,50. Os demais estudos não são comparáveis diretamente, pelas diferenças de coleções, classes e partições; seus resultados contextualizarão os achados (questão \hyperlink{questao-q3}{Q3}).
+A reimplementação adaptada de Lima utiliza os detalhes metodológicos da dissertação \cite{lima2023dissertacao}, fonte complementar ao capítulo incluído na revisão como \estudo{E24} \cite{lima2024skin}. O estudo original não informa separação por paciente e usa várias fotografias da mesma lesão, o que pode inflar os resultados publicados. O cenário original opunha hanseníase a câncer de pele; aqui, a classe negativa reúne outras dermatoses e pele normal. Será usado \textit{scikit-learn}, com as mesmas partições, sementes e teste dos modelos de fundação, três Random Forests e média dos escores. A configuração é fixa, sem busca de hiperparâmetros nem aumento de imagens, como no original. A comparação avalia as abordagens com seus respectivos procedimentos de treinamento, sem isolar os efeitos da arquitetura, do pré-treino, do aumento de imagens ou da busca. A segunda linha de base, o classificador trivial, atribui a todas as fotografias a classe mais frequente do treino e é o piso: acurácia balanceada (\metrica{M11}) e AUC de 0,50. Os demais estudos não são comparáveis diretamente, pelas diferenças de coleções, classes e partições; seus resultados contextualizarão os achados (questão \hyperlink{questao-q3}{Q3}).
 
 \subsection{Engenharia de atributos e transformações}
 \label{subsec:preprocessamento-arquiteturas}
@@ -280,78 +280,15 @@ identificado permanece em uma única dobra. Serão cinco dobras; se alguma
 tiver menos de 20 grupos positivos, serão usadas três para todas as abordagens.
 Somente o treino de cada rodada recebe o Derm1M elegível e, nos modelos de
 fundação, o aumento de dados. Lima passa pelas mesmas dobras apenas para
-registrar a AUC, pois sua configuração é fixa. O Algoritmo~\ref{alg:procedimento-experimental}
-detalha a seleção, o retreino e a avaliação.
+registrar a AUC, pois sua configuração é fixa. O Algoritmo~\ref{alg:procedimento-experimental},
+no Apêndice~\ref{apend:procedimento-experimental}, detalha a seleção, o retreino e a avaliação.
 
-\begin{algorithm}[!t]
-	\caption{Treinamento, seleção e avaliação dos classificadores}
-	\label{alg:procedimento-experimental}
-	\registrarcodigo{Algoritmo~\protect\ref*{alg:procedimento-experimental} -- Treinamento, seleção e avaliação dos classificadores}
-	\scriptsize
-	\renewcommand{\algorithmicif}{\textbf{se}}
-	\renewcommand{\algorithmicthen}{\textbf{então}}
-	\renewcommand{\algorithmicreturn}{\textbf{retorne}}
-	\providecommand{\var}[1]{\textit{#1}}
-	\begin{algorithmic}[1]
-		\Require \var{base\_principal}: 31 CSD e \textit{Our Normal Skin} preparados, com grupos de fotos relacionadas
-		\Statex \hspace{\algorithmicindent}\var{derm1m}: fotografias elegíveis do Derm1M (somente hanseníase)
-		\Statex \hspace{\algorithmicindent}\var{modelos}: DINOv3 ViT-S, DINOv3 ViT-B, DINOv3 ConvNeXt-B e PanDerm-Base
-		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou últimos 6) e taxa de aprendizado
-		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }($10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$), em 9 combinações
-		\Statex \hspace{\algorithmicindent}\var{sementes}: três sementes fixas
-		\Ensure métricas, diferenças pareadas e intervalos de 95\% de cada abordagem no teste reservado
-		\Statex \textit{Partições (Subseção~\ref{subsec:particoes}): a divisão publicada do 31 CSD é refeita por grupos}
-		\State \var{treino}, \var{validacao}, \var{teste} $\gets$ \Call{DividirPorGrupos}{\var{base\_principal}} \Comment{70\%, 10\% e 20\%}
-		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{treino}, 5}
-		\If{alguma dobra tiver menos de 20 grupos de hanseníase}
-		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{treino}, 3} \Comment{vale para todas as abordagens}
-		\EndIf
-		\State \var{treino\_final} $\gets$ \var{treino} + \Call{SemRelacionadas}{\var{derm1m}, \var{validacao}, \var{teste}}
-		\Statex \textit{Seleção da configuração de cada modelo de fundação}
-		\ForAll{\var{modelo} em \var{modelos}}
-		\ForAll{\var{configuracao} em \var{grade}}
-		\ForAll{\var{dobra} em \var{dobras}} \Comment{a \var{dobra} valida; Derm1M só no treino}
-		\State \var{treino\_dobra} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{validacao}, \var{teste}}
-		\State \var{rede} $\gets$ \Call{Carregar}{\var{modelo}} \Comment{pesos pré-treinados}
-		\State \Call{Descongelar}{\var{rede}, blocos da \var{configuracao}}
-		\State \var{auc}, \var{melhor\_epoca} $\gets$ \Call{Treinar}{\var{rede}, \var{treino\_dobra} com aumento, \var{dobra}}
-		\State \Call{Registrar}{\var{modelo}, \var{configuracao}, \var{dobra}, \var{auc}, \var{melhor\_epoca}}
-		\EndFor
-		\EndFor
-		\State \var{escolhida} $\gets$ configuração com maior AUC média nas dobras
-		\State \var{epocas} $\gets$ mediana das melhores épocas da \var{escolhida}
-		\Statex \hspace{\algorithmicindent}\textit{Retreino final}
-		\ForAll{\var{semente} em \var{sementes}}
-		\State treinar \var{modelo} com \var{escolhida}, por \var{epocas} épocas, em \var{treino\_final} com aumento
-		\EndFor
-		\State \var{escore}[\var{modelo}] $\gets$ média dos escores das três execuções
-		\State \var{limiares}[\var{modelo}] $\gets$ \Call{EscolherLimiar}{\var{escore}[\var{modelo}], \var{validacao}}
-		\EndFor
-		\Statex \textit{Linhas de base (Subseção~\ref{subsec:abordagem-modelagem})}
-		\ForAll{\var{dobra} em \var{dobras}} \Comment{Lima: configuração fixa, só registro da AUC}
-		\State \var{treino\_dobra} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{validacao}, \var{teste}}
-		\State \Call{Registrar}{Lima, \var{dobra}, AUC do ajuste de Lima em \var{treino\_dobra}}
-		\EndFor
-		\State \var{escore}[Lima] $\gets$ \Call{Lima}{\var{treino\_final}, \var{sementes}} \Comment{SMOTE só no treino; sem aumento}
-		\State \var{limiares}[Lima] $\gets$ \Call{EscolherLimiar}{\var{escore}[Lima], \var{validacao}}
-		\State \var{escore}[trivial] $\gets$ prevalência de hanseníase em \var{treino\_final} \Comment{classe majoritária}
-		\State \var{limiares}[trivial] $\gets$ 0,5 \Comment{predição constante da classe majoritária}
-		\State \Call{Registrar}{modelos, escores e limiares} \Comment{antes de abrir o teste}
-		\Statex \textit{Avaliação única no teste reservado}
-		\ForAll{\var{abordagem} entre os modelos de fundação, Lima e o trivial}
-		\State \var{previsoes} $\gets$ \Call{Classificar}{\var{escore}[\var{abordagem}], \var{limiares}[\var{abordagem}], \var{teste}} \Comment{escore $\geq$ limiar}
-		\State \var{resultados}[\var{abordagem}] $\gets$ \Call{Metricas}{\var{escore}[\var{abordagem}], \var{previsoes}, \var{teste}} \Comment{IC 95\%, \textit{bootstrap} de grupos}
-		\EndFor
-		\State \var{diferencas} $\gets$ \Call{DiferencasPareadas}{\var{escore}, \var{teste}} \Comment{\textit{bootstrap} pareado, contra Lima}
-		\State \Return \var{resultados}, \var{diferencas}
-	\end{algorithmic}
-	\fonte{Autores.}
-\end{algorithm}
+
 
 \subsection{Seleção de hiperparâmetros}
 \label{subsec:hiperparametros}
 
-Os hiperparâmetros serão escolhidos por busca em grade \cite{acmSigsoftDataScience}, com 9 configurações para cada modelo de fundação (Tabela~\ref{tab:grade-hiperparametros}). As taxas são escolhas iniciais dos autores; no piloto, uma configuração em uma dobra verificará se a perda diminui (Subseção~\ref{subsec:infraestrutura}). Taxa e blocos descongelados controlam o ajuste dos pesos pré-treinados. Como os ViTs têm 12 blocos e a ConvNeXt-B tem 36, compara-se a melhor configuração de cada arquitetura, sem isolar o efeito do número de blocos. A grade iguala o orçamento de busca entre os quatro modelos; os demais parâmetros ficam fixos, e a busca usa apenas as dobras do treino.
+A busca em grade avaliará 9 combinações de taxa de aprendizado e número de blocos descongelados por modelo de fundação, usando apenas as dobras do treino e mantendo os demais parâmetros fixos (Tabela~\ref{tab:grade-hiperparametros}). Para os quatro modelos, serão 180 execuções com cinco dobras ou 108 com três, além dos 12 retreinos e das execuções da linha de base de Lima. As taxas são escolhas iniciais dos autores; uma verificação inicial do treinamento, com uma configuração em uma dobra, observará se a perda diminui. Compara-se a melhor configuração de cada arquitetura, sem isolar o efeito do número de blocos descongelados \cite{acmSigsoftDataScience}.
 
 \begin{table}[!htbp]
 	\centering
@@ -374,16 +311,19 @@ Os hiperparâmetros serão escolhidos por busca em grade \cite{acmSigsoftDataSci
 	\fonte{Autores. Blocos numerados da entrada para a saída. A linha de base de Lima mantém a configuração original (Tabela~\ref{tab:modelos-avaliados}).}
 \end{table}
 
-A busca usa uma semente e exige 180 execuções com cinco dobras ou 108 com
-três. A AUC é medida na dobra deixada de fora após cada época. O treino para
-após cinco épocas sem melhora ou ao atingir 30; registra-se a primeira época
-de melhor AUC. Empates entre configurações são desfeitos pela menor taxa de
-aprendizado e, depois, por menos blocos descongelados. O retreino parte dos
-pesos pré-treinados e dura a mediana das melhores épocas. As três sementes e
-a média dos escores reduzem a variação do treinamento \cite{bouthillier2021};
-as métricas individuais serão relatadas como média $\pm$ desvio padrão.
+A busca usará uma semente e registrará a AUC após cada época. O treino
+será interrompido após cinco épocas sem melhora ou ao atingir 30, retendo
+a primeira época de melhor AUC. Empates serão resolvidos pela menor taxa
+de aprendizado e, depois, por menos blocos descongelados. O retreino partirá
+dos pesos pré-treinados e durará a mediana das melhores épocas. Serão usadas
+três sementes, com média dos escores \cite{bouthillier2021}; as métricas
+individuais serão relatadas como média $\pm$ desvio padrão.
 
-Em seguida, a validação (10\%) definirá um limiar por modelo: o de maior especificidade entre os pontos com sensibilidade de pelo menos 0,90. O valor de 0,90 é uma meta adotada neste protocolo, coerente com o uso em triagem, que privilegia a detecção dos casos ao custo de mais falsos positivos, e corresponde ao uso pretendido (Seção~\ref{sec:oportunidade-aplicabilidade}); como o limiar é escolhido em outra partição, a sensibilidade no teste pode ficar abaixo de 0,90. Se nenhum ponto atingir 0,90, será usado o de maior sensibilidade, com o registro da meta não alcançada.
+A validação (10\%) definirá o limiar de maior especificidade com
+sensibilidade de pelo menos 0,90, meta do protocolo para triagem
+(Seção~\ref{sec:oportunidade-aplicabilidade}), sem garantia de atingi-la no
+teste. Se nenhum ponto atingir a meta, será usado o de maior sensibilidade,
+registrando-se o não atendimento.
 
 \section{Instrumentação}
 \label{sec:instrumentacao}
@@ -396,7 +336,7 @@ Serão usados o inventário (Subseção~\ref{subsec:curadoria-procedencia}) e sc
 \subsection{Infraestrutura de hardware e software}
 \label{subsec:infraestrutura}
 
-O treinamento e a inferência serão executados no Google Colab Pro, com placa gráfica NVIDIA A100 e 51 GB de memória RAM; versões e equipamento serão relatados com os resultados. As ferramentas são Python 3, PyTorch e timm, scikit-learn e imbalanced-learn, ImageHash e OpenCV (\textit{hashes} perceptuais), NumPy, pandas, Pillow, Matplotlib, Git e GitHub. As sementes serão fixadas e as opções determinísticas do PyTorch ativadas quando disponíveis. O volume previsto é de 180 execuções de validação cruzada (108 se forem três dobras), 12 retreinos e a linha de base de Lima, ou 10 a 30 horas de A100, a confirmar no piloto.
+O treinamento e a inferência serão executados no Google Colab Pro, com placa gráfica NVIDIA A100 e 51 GB de memória RAM; versões e equipamento serão relatados com os resultados. As ferramentas são Python 3, PyTorch e timm, scikit-learn e imbalanced-learn, ImageHash e OpenCV (\textit{hashes} perceptuais), NumPy, pandas, Pillow, Matplotlib, Git e GitHub. As sementes serão fixadas e as opções determinísticas do PyTorch ativadas quando disponíveis.
 
 \section{Medidas de desempenho e análise dos resultados}
 \label{sec:medidas-avaliacao-empirica}

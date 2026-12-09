@@ -1,0 +1,78 @@
+% !TeX root = ../tcc.tex
+\begingroup
+\setlength{\afterchapskip}{12pt}
+\chapter{Procedimento de treinamento e avaliação}
+\label{apend:procedimento-experimental}
+
+O Algoritmo~\ref{alg:procedimento-experimental} detalha o procedimento do
+Capítulo~\ref{cap:metodologia-experimental}.
+
+\begingroup
+\SingleSpacing
+\setlength{\intextsep}{4pt}
+\begin{algorithm}[H]
+	\caption{Treinamento, seleção e avaliação dos classificadores}
+	\label{alg:procedimento-experimental}
+	\registrarcodigo{Algoritmo~\protect\ref*{alg:procedimento-experimental} -- Treinamento, seleção e avaliação dos classificadores}
+	\fontsize{10}{8.5}\selectfont
+	\renewcommand{\algorithmicif}{\textbf{se}}
+	\renewcommand{\algorithmicthen}{\textbf{então}}
+	\renewcommand{\algorithmicreturn}{\textbf{retorne}}
+	\providecommand{\var}[1]{\textit{#1}}
+	\begin{algorithmic}[1]
+		\Require \var{base\_principal}: 31 CSD e \textit{Our Normal Skin} preparados, com grupos de fotos relacionadas
+		\Statex \hspace{\algorithmicindent}\var{derm1m}: fotografias elegíveis do Derm1M (somente hanseníase)
+		\Statex \hspace{\algorithmicindent}\var{modelos}: DINOv3 ViT-S, DINOv3 ViT-B, DINOv3 ConvNeXt-B e PanDerm-Base
+		\Statex \hspace{\algorithmicindent}\var{grade}: blocos descongelados (últimos 2, últimos 4 ou últimos 6) e taxa de aprendizado
+		\Statex \hspace{\algorithmicindent}\phantom{\var{grade}: }($10^{-4}$; $3 \times 10^{-4}$; $10^{-3}$), em 9 combinações
+		\Statex \hspace{\algorithmicindent}\var{sementes}: três sementes fixas
+		\Ensure métricas, diferenças pareadas e intervalos de 95\% de cada abordagem no teste reservado
+		\Statex \textit{Partições (Subseção~\ref{subsec:particoes}): a divisão publicada do 31 CSD é refeita por grupos}
+		\State \var{treino}, \var{validacao}, \var{teste} $\gets$ \Call{DividirPorGrupos}{\var{base\_principal}} \Comment{70\%, 10\% e 20\%}
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{treino}, 5}
+		\If{alguma dobra tiver menos de 20 grupos de hanseníase}
+		\State \var{dobras} $\gets$ \Call{FormarDobras}{\var{treino}, 3} \Comment{vale para todas as abordagens}
+		\EndIf
+		\State \var{treino\_final} $\gets$ \var{treino} + \Call{SemRelacionadas}{\var{derm1m}, \var{validacao}, \var{teste}}
+		\Statex \textit{Seleção da configuração de cada modelo de fundação}
+		\ForAll{\var{modelo} em \var{modelos}}
+		\ForAll{\var{configuracao} em \var{grade}}
+		\ForAll{\var{dobra} em \var{dobras}} \Comment{a \var{dobra} valida; Derm1M só no treino}
+		\State \var{treino\_dobra} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{validacao}, \var{teste}}
+		\State \var{rede} $\gets$ \Call{Carregar}{\var{modelo}} \Comment{pesos pré-treinados}
+		\State \Call{Descongelar}{\var{rede}, blocos da \var{configuracao}}
+		\State \var{auc}, \var{melhor\_epoca} $\gets$ \Call{Treinar}{\var{rede}, \var{treino\_dobra} com aumento, \var{dobra}}
+		\State \Call{Registrar}{\var{modelo}, \var{configuracao}, \var{dobra}, \var{auc}, \var{melhor\_epoca}}
+		\EndFor
+		\EndFor
+		\State \var{escolhida} $\gets$ configuração com maior AUC média nas dobras
+		\State \var{epocas} $\gets$ mediana das melhores épocas da \var{escolhida}
+		\Statex \hspace{\algorithmicindent}\textit{Retreino final}
+		\ForAll{\var{semente} em \var{sementes}}
+		\State treinar \var{modelo} com \var{escolhida}, por \var{epocas} épocas, em \var{treino\_final} com aumento
+		\EndFor
+		\State \var{escore}[\var{modelo}] $\gets$ média dos escores das três execuções
+		\State \var{limiares}[\var{modelo}] $\gets$ \Call{EscolherLimiar}{\var{escore}[\var{modelo}], \var{validacao}}
+		\EndFor
+		\Statex \textit{Linhas de base (Subseção~\ref{subsec:abordagem-modelagem})}
+		\ForAll{\var{dobra} em \var{dobras}} \Comment{Lima: configuração fixa, só registro da AUC}
+		\State \var{treino\_dobra} $\gets$ demais dobras + \Call{SemRelacionadas}{\var{derm1m}, \var{dobra}, \var{validacao}, \var{teste}}
+		\State \Call{Registrar}{Lima, \var{dobra}, AUC do ajuste de Lima em \var{treino\_dobra}}
+		\EndFor
+		\State \var{escore}[Lima] $\gets$ \Call{Lima}{\var{treino\_final}, \var{sementes}} \Comment{SMOTE só no treino; sem aumento}
+		\State \var{limiares}[Lima] $\gets$ \Call{EscolherLimiar}{\var{escore}[Lima], \var{validacao}}
+		\State \var{escore}[trivial] $\gets$ prevalência de hanseníase em \var{treino\_final} \Comment{classe majoritária}
+		\State \var{limiares}[trivial] $\gets$ 0,5 \Comment{predição constante da classe majoritária}
+		\State \Call{Registrar}{modelos, escores e limiares} \Comment{antes de abrir o teste}
+		\Statex \textit{Avaliação única no teste reservado}
+		\ForAll{\var{abordagem} entre os modelos de fundação, Lima e o trivial}
+		\State \var{previsoes} $\gets$ \Call{Classificar}{\var{escore}[\var{abordagem}], \var{limiares}[\var{abordagem}], \var{teste}} \Comment{escore $\geq$ limiar}
+		\State \var{resultados}[\var{abordagem}] $\gets$ \Call{Metricas}{\var{escore}[\var{abordagem}], \var{previsoes}, \var{teste}} \Comment{IC 95\%, \textit{bootstrap} de grupos}
+		\EndFor
+		\State \var{diferencas} $\gets$ \Call{DiferencasPareadas}{\var{escore}, \var{teste}} \Comment{\textit{bootstrap} pareado, contra Lima}
+		\State \Return \var{resultados}, \var{diferencas}
+	\end{algorithmic}
+	\fonte{Autores.}
+\end{algorithm}
+\endgroup
+\endgroup
