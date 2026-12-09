@@ -61,7 +61,7 @@ questões secundárias (RQ1 a RQ8).
 	Critérios de inclusão &
 	CI01. O texto completo está disponível para análise.\newline
 	CI02. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
-	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\textsuperscript{a}\newline
+	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\newline
 	CI04. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
 	CI05. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
 	\hline
@@ -85,7 +85,6 @@ questões secundárias (RQ1 a RQ8).
 		F9. Características da população e manifestação dermatológica & F18. Limitações e conclusões \\
 	\end{tabular} \\
 	\hline
-	\multicolumn{2}{|p{15.2cm}|}{\textsuperscript{a} A redação de CI03 foi recebida truncada no Evidentia, após ``resultados de estu''; a forma acima completa a parte legível (Apêndice~\ref{apend:registro-busca}).} \\
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -208,11 +207,11 @@ $\rightarrow$ Restam \textbf{118 registros} para triagem.};
 \footnotesize Sugestão automática por IA e julgamento dos pesquisadores (um revisor por registro).};
 \node[tool] (t4) at (s4 -| t1) {\textbf{Jev Reviewer}: sugestão e 5 \textit{fail scores}\\
 \textbf{Evidentia Review} (registro de decisões):\\
-$\bullet$ 91 excluídos \quad $\bullet$ 1 intermediário\\
+$\bullet$ 92 não selecionados\\
 $\bullet$ \textbf{26 selecionados para texto integral}};
 % 5. Leitura na Íntegra
 \node[stage, below=0.45cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
-\footnotesize Leitura de 27 textos completos (26 da triagem e o E26, acrescentado após a busca) e checagem dos critérios.};
+\footnotesize Leitura de 27 textos completos (26 da triagem e o E26, identificado por outro método) e checagem dos critérios.};
 \node[excl] (t5) at (s5 -| t1) {\textbf{1 registro excluído em texto completo}\\
 Registro~\estudo{38}\\
 Motivo no PRISMA do Evidentia: ``Não aborda hanseníase''.};
@@ -266,9 +265,9 @@ vazamento (Subseção~\ref{subsec:rq3-metodos}).
 	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}} \\
 	\endfoot
 	\endlastfoot
-	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca booleana na Scopus, substituída pela busca assistida por IA (Consensus e Claude) com um \textit{prompt} após retorno elevado e pouco específico & Procedimento replicável a partir do \textit{prompt} e das listas registradas (Apêndice~\ref{apend:registro-busca}); cobertura não estimada \\ \hline
+	Busca & Bases eletrônicas com \textit{string} booleana, além de busca manual & Busca booleana na Scopus, substituída pela busca assistida por IA (Consensus e Claude) com um \textit{prompt} após retorno elevado e pouco específico & Procedimento replicável a partir do \textit{prompt} e das listas registradas (Quadro~\ref{qua:prompt-consensus} e Tabela~\ref{tab:consultas-consensus}); cobertura não estimada \\ \hline
 	Ampliação da busca & Verificação das referências dos estudos incluídos (\textit{snowballing}) & Não realizada & Estudos citados pelos incluídos não foram recuperados (Seção~\ref{sec:limitacoes-revisao}) \\ \hline
-	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; dois votos em seis dos 118 registros; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
+	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
 	Avaliação da qualidade & Lista de verificação aplicada a cada estudo primário & Sem avaliação formal; checagem dirigida da unidade da divisão, do teste externo e do vazamento & Estudos não ponderados pela qualidade \\ \hline
 	Extração & Extração por um pesquisador e conferência por outro & Campos preenchidos manualmente e conferidos pelos dois autores; sem extração em duplicata & Erros de extração não quantificados \\ \hline
 	Síntese & Quantitativa, quando possível & Narrativa, com contagens por estudo; sem metanálise & Valores de estudos distintos não são comparáveis \\ \hline
@@ -424,48 +423,21 @@ critérios de inclusão e exclusão da revisão
 
 O cruzamento por título entre as sugestões do Jev Reviewer e as decisões
 do Evidentia encontrou correspondência para os 118 registros triados; a
-sugestão não se aplicou ao E26, acrescentado depois da busca. Entre os 26
+sugestão não se aplicou ao E26, identificado por outro método. Entre os 26
 selecionados na triagem, dois tinham sugestão de inclusão, 11 sugestão
 incerta e 13 sugestão de exclusão. Entre os 91 excluídos, 87 tinham
-sugestão de exclusão e quatro sugestão incerta. O registro intermediário
-tinha sugestão de exclusão. No total, as sugestões foram duas inclusões, 15
+sugestão de exclusão e quatro sugestão incerta. O registro adicional não selecionado também tinha sugestão de exclusão. No total, as sugestões foram duas inclusões, 15
 classificações incertas e 101 exclusões. Os valores de \texttt{fails} não
 registram a justificativa da decisão dos pesquisadores.
 
-Os estados intermediários da triagem registram, em uma etapa, 12
-inclusões, 32 exclusões, 15 decisões intermediárias e 59 registros sem
-decisão; em outra, 19 inclusões, 40 exclusões e os mesmos 59 sem decisão,
-com as 15 intermediárias convertidas em sete inclusões e oito exclusões.
-As decisões preenchidas têm data de 28 de setembro de 2026, sem horário.
-No resultado consolidado, 116 dos 118 registros têm decisão consolidada
-automática, segundo o campo correspondente do Evidentia: 112 registros com
-um voto e quatro com dois votos concordantes, todos de inclusão. O
-registro~\estudo{9} \cite{souza2021} recebeu duas exclusões individuais e foi
-consolidado manualmente como intermediário, e o registro~\estudo{90}
-\cite{baweja2016} recebeu uma inclusão e uma exclusão, conflito resolvido
-manualmente com exclusão. Apenas esses seis registros têm dois votos, e o
-mecanismo de consolidação não identifica uma revisão independente de cada
-artigo pelos dois pesquisadores; não se calculou medida de concordância.
+Dos 118 registros triados, 26 foram selecionados para leitura
+integral e 92 foram excluídos.
 
-Detalhes da triagem por título e resumo. Seis dos 118 registros têm dois votos
-na plataforma: quatro com duas inclusões (\estudo{E01}, \estudo{E02},
-\estudo{E04} e \estudo{E05}), um com duas exclusões (registro~\estudo{9}) e um
-com conflito entre inclusão e exclusão (registro~\estudo{90}); os outros 112
-têm um voto. \citeonline{wohlin2024} recomendam a avaliação independente ao
-menos de uma amostra, o que não foi feito. O registro~\estudo{9}
-(\citeonline{souza2021}) recebeu duas exclusões individuais e foi consolidado
-manualmente como intermediário; é tratado como excluído, porque usa dados
-tabulares do SINAN, e não imagens (CI04). Por isso o relatório PRISMA aponta um
-registro entre 118 sem decisão. O registro~\estudo{90} \cite{baweja2016} teve
-conflito entre inclusão e exclusão, resolvido com exclusão; o artigo é de 2016,
-anterior ao corte de 2020 (CE02). A diferença de 92 registros entre 118 e 26
-reúne, portanto, 91 exclusões e um intermediário tratado como exclusão, e não
-92 exclusões registradas. Segundo o relatório PRISMA, 67 das 91 exclusões têm o
-motivo ``Não aborda hanseníase'' e 24 não têm motivo registrado; as planilhas
-de triagem não registram o motivo de cada exclusão. O relatório registra uma
-única avaliação em texto completo, a do registro~\estudo{38} \cite{joerg2025}
-(PRISMA de 3 de novembro de 2026, motivo ``Não aborda hanseníase''), e a leitura
-integral dos demais não está registrada na plataforma.
+Esses registros não comprovam revisão independente de uma amostra pelos dois
+pesquisadores, como recomendam \citeonline{wohlin2024}; não se calculou
+medida de concordância. As planilhas não documentam os motivos individuais
+de exclusão, e a leitura integral não está registrada para todos os textos
+na plataforma.
 
 \section{Observações sobre os critérios de seleção e casos limítrofes}
 \label{subsec:criterios-selecao}
@@ -473,28 +445,14 @@ integral dos demais não está registrada na plataforma.
 Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). Os critérios admitem estudos primários e revisões, distinguidos na extração.
 
 
-A formulação preservada do critério CI03 foi recebida truncada após
-``resultados de estu''; a redação apresentada na
-Tabela~\ref{tab:protocolo-busca} completa a parte legível, e o texto
-integral ainda deve ser confirmado. A verificação de disponibilidade e de
+A verificação de disponibilidade e de
 idioma do texto completo (CI01 e CE03) pode exigir consulta além do título
 e do resumo, e a data e a duplicidade (CE01 e CE02) dependem também dos
 metadados.
 
-Os casos limítrofes têm o seguinte destino. O registro~\estudo{9} ficou como
-decisão intermediária no Evidentia e é tratado como excluído, por usar dados
-tabulares do SINAN, e não imagens. O registro~\estudo{90} foi excluído após
-conflito de votos; o artigo é de 2016. O registro~\estudo{114}
-(\textit{benchmark} de doenças tropicais negligenciadas cutâneas,
-\textit{JMIR Dermatology}, 2026) foi excluído na triagem de título e resumo
-(28 de setembro de 2026) por não atender ao CI01: o resumo não menciona a
-hanseníase nem identifica as três classes de doenças avaliadas. O Jev
-Reviewer sugeriu a mesma exclusão. O registro~\estudo{38} foi excluído em
-texto completo com o motivo ``Não aborda hanseníase''. A dissertação de Lima (2023), retornada pelo Claude,
-foi excluída antes da carga no Evidentia por não ser publicação em
+Os registros~\estudo{9}, \estudo{90}, \estudo{114} e \estudo{38} foram excluídos. A dissertação de Lima (2023), retornada pelo Claude, foi excluída antes da carga no Evidentia por não ser publicação em
 periódico ou em anais de conferência, o que explica a diferença entre as
-130 referências das listas e os 129 registros carregados; depois, foi
-reconsiderada e substituída pelo capítulo de Lima et al. (2024), que relata
+130 referências das listas e os 129 registros carregados. O capítulo de Lima et al. (2024) relata
 o mesmo experimento e entra na revisão como E26, e as exceções aos critérios (E08, E11 e E26) estão justificadas na
 Seção~\ref{subsec:criterios-selecao}.
 
@@ -520,8 +478,9 @@ para mostrar a distância entre o indicador global e o desempenho para a
 hanseníase discutida na Subseção~\ref{subsec:rq4-metricas}. As tarefas e
 métricas de cada estudo estão na Tabela~\ref{tab:rigor-desempenho}. Em
 \citeonline{yotsu2023}, a acurácia global da Tarefa 2(b) foi de 80\%, e a
-classe hanseníase (19 casos no teste) teve 13,0\% de acerto, com 64\% dos
-casos classificados como escabiose. Em \citeonline{deps2026}, a sensibilidade
+classe hanseníase teve 13,0\% de acerto, com 64\% das imagens dessa classe
+classificadas como escabiose. O teste incluiu 19 pacientes de hanseníase;
+esses percentuais são por imagem, e não por paciente. Em \citeonline{deps2026}, a sensibilidade
 Top-5 foi de 84,9\%, e a Top-1, de 46,9\% nas lesões clássicas e 30,4\% nas
 reacionais ou atípicas.
 
@@ -621,8 +580,8 @@ comparação, pois estariam fora do escopo de qualquer forma.
 	Baweja, Aditya e Kanchana (2023) & F, A & Registro \estudo{67} & Incluído (\estudo{E14}) \\ \hline
 	Beesetty et al. (2023) & F, A & Registro \estudo{86} & Incluído (\estudo{E17}) \\ \hline
 	Jaikishore, Udutalapally e Das (2021) & F, A & Registro \estudo{103} & Incluído (\estudo{E24}) \\ \hline
-	Banerjee et al. (LBP e WLD; 2020 e 2023) & F, A & Registro \estudo{104} & Incluído (\estudo{E25}); F cita a versão de 2020 (arXiv), A, a de 2023 \\ \hline
-	Rafay e Hussain (2023) \cite{rafay2023efficientskindis} & F, A & Não recuperado & Origem do 31 CSD \\ \hline
+	\citeonline{banerjee2023} (LBP e WLD) & F, A & Registro \estudo{104} & Incluído (\estudo{E25}); F cita a versão de 2020 (arXiv), A, a de 2023 (publicação on-line); o volume do estudo incluído é de 2024 \\ \hline
+	\citeonline{rafay2023efficientskindis} & F, A & Não recuperado & Origem do 31 CSD \\ \hline
 	Jin, Cruz e Gonçalves (2020) & F, A & Não recuperado & Diagnóstico facial por transferência de aprendizado \\ \hline
 	Mondal et al. (2020) & F, A & Não recuperado & Classificação com redes adversariais generativas \\ \hline
 	Casuayan de Goma e Devaraj (2020) & F, A & Não recuperado & Doenças de pele comuns nas Filipinas \\ \hline

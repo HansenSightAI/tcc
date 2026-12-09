@@ -104,7 +104,7 @@ Saliência por gradientes da entrada & Gradientes de classificação e localiza�
 
 \section{Frequência dos modelos e componentes}
 
-A tabela reúne modelos e componentes empregados nos 16 estudos com avaliação direta, incluindo comparadores testados, classificadores, segmentadores e extratores de atributos. Cada estudo contribui uma vez por item e pode aparecer em várias linhas. As versões não especificadas aparecem em linhas próprias. A matriz de conferência dos autores registra a função e a fonte de cada item.
+A tabela reúne modelos e componentes empregados nos 16 estudos com aplicação direta em imagens cutâneas, incluindo a avaliação externa de modelos de terceiros, incluindo comparadores testados, classificadores, segmentadores e extratores de atributos. Cada estudo contribui uma vez por item e pode aparecer em várias linhas. As versões não especificadas aparecem em linhas próprias. A matriz de conferência dos autores registra a função e a fonte de cada item.
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
@@ -121,18 +121,16 @@ A tabela reúne modelos e componentes empregados nos 16 estudos com avaliação 
 
 \endlastfoot
 Random Forest & 4 & \estudo{E06,E13,E18,E26} \\ \hline
-SVM / Multi-SVM & 3 & \estudo{E06,E07,E25} \\ \hline
-ANN (não especificada) & 2 & \estudo{E06,E07} \\ \hline
 Inception V3 & 3 & \estudo{E17,E24,E26} \\ \hline
 ResNet-101 & 3 & \estudo{E06,E21,E25} \\ \hline
+SVM / Multi-SVM & 3 & \estudo{E06,E07,E25} \\ \hline
 U-Net (inclui adaptação) & 3 & \estudo{E06,E21,E22} \\ \hline
 VGG-16 & 3 & \estudo{E05,E19,E24} \\ \hline
 AlexNet & 2 & \estudo{E14,E18} \\ \hline
+ANN (não especificada) & 2 & \estudo{E06,E07} \\ \hline
 DenseNet-121 & 2 & \estudo{E15,E25} \\ \hline
 k-NN & 2 & \estudo{E06,E07} \\ \hline
-Regressão logística (inclui elastic-net) & 1 & \estudo{E13} \\ \hline
 ResNet-50 & 2 & \estudo{E05,E13} \\ \hline
-Árvore de decisão & 1 & \estudo{E06} \\ \hline
 XGBoost & 2 & \estudo{E13,E22} \\ \hline
 CNN do aplicativo da OMS (segundo estágio) & 1 & \estudo{E04} \\ \hline
 CNN extratora do HSTFC (arquitetura não especificada) & 1 & \estudo{E22} \\ \hline
@@ -152,6 +150,7 @@ MobileNet v1 & 1 & \estudo{E19} \\ \hline
 MobileNetV2 & 1 & \estudo{E24} \\ \hline
 Naive Bayes & 1 & \estudo{E06} \\ \hline
 Rede siamesa & 1 & \estudo{E17} \\ \hline
+Regressão logística (inclui elastic-net) & 1 & \estudo{E13} \\ \hline
 ResNet (versão não especificada) & 1 & \estudo{E14} \\ \hline
 ResNet-152 & 1 & \estudo{E25} \\ \hline
 ResNeXt-50 & 1 & \estudo{E21} \\ \hline
@@ -164,6 +163,7 @@ Xception v1 & 1 & \estudo{E19} \\ \hline
 YOLOv10n & 1 & \estudo{E23} \\ \hline
 YOLOv8n & 1 & \estudo{E23} \\ \hline
 YOLOv9t & 1 & \estudo{E23} \\ \hline
+Árvore de decisão & 1 & \estudo{E06} \\ \hline
 \end{longtable}
 \fonte{Autores.}
 \endgroup
@@ -219,8 +219,8 @@ YOLOv9t & 1 & \estudo{E23} \\ \hline
 	\endhead
 
 	\endlastfoot
-	\estudo{E05} & Acurácia Top-1 e MCC & Tarefa 1: Top-1 de 76,61 a 84,63\% (Tabela 2, $k$ de 30 a 70\%). Tarefa 2: acurácia global de 77\% (2a) e 80\% (2b); acerto da classe hanseníase de 12,0\% e 13,0\% (Fig. 1) & Global e hanseníase (19 casos no teste da Tarefa 2); sem sensibilidade, especificidade, $F_1$ nem Grad-CAM \\ \hline
-	\estudo{E13} & Acurácia, AUC, sensibilidade e especificidade & Só imagem (ResNet-50, \textit{close-up}, validação cruzada): acurácia 0,6660 e AUC 0,7456. Teste em 40 pacientes, \textit{elastic-net} com saídas do Modelo 2 e informações do paciente (sem saídas de imagem): acurácia 90\%, AUC 96,46\%, sensibilidade 89 e especificidade 91; floresta aleatória só com informações do paciente: AUC 98,74\% & Binário, nível de paciente; erros-padrão no teste: $\pm 0,047$ (acurácia), $\pm 0,074$ (sensibilidade) e $\pm 0,061$ (especificidade) \\ \hline
+	\estudo{E05} & Acurácia Top-1 e MCC & Tarefa 1: Top-1 de 76,61 a 84,63\% (Tabela 2, $k$ de 30 a 70\%). Tarefa 2: acurácia global de 77\% (2a) e 80\% (2b); acerto da classe hanseníase de 12,0\% e 13,0\% (Fig. 1) & 19 pacientes no teste da Tarefa 2; acertos por imagem. Sem sensibilidade, especificidade, $F_1$ ou Grad-CAM \\ \hline
+	\estudo{E13} & Acurácia, AUC, sensibilidade e especificidade & Só imagem (ResNet-50, \textit{close-up}, validação cruzada): acurácia 0,6660 e AUC 0,7456. Teste em 40 pacientes, \textit{elastic-net} com saídas do Modelo 2 e informações do paciente (sem saídas de imagem): acurácia 90\%, AUC 96,46\%, sensibilidade 89 e especificidade 91; floresta aleatória só com informações do paciente: AUC 98,74\% & Binário, nível de paciente; erros-padrão no teste: $\pm 0{,}047$ (acurácia), $\pm 0{,}074$ (sensibilidade) e $\pm 0{,}061$ (especificidade) \\ \hline
 	\estudo{E06} & Acurácia, precisão, \textit{recall} e $F_1$ & RF com atributo híbrido: acurácia 97,24\% (resumo: 97,20\% e 97,80\%), precisão 99,69, \textit{recall} 95,82 e $F_1$ 0,98. O valor 95,45\% é o da árvore de decisão com o atributo híbrido & Binário; número de imagens normais não informado \\ \hline
 	\estudo{E18} & Acurácia, precisão, \textit{recall} e $F_1$ (sensibilidade e especificidade só na introdução) & Híbrido GLCM+AlexNet: acurácia 96,6\%, precisão 99,7, \textit{recall} 95,8 e $F_1$ 0,9771. Possível sobreposição de base com \estudo{E06} & Binário; número de imagens normais não informado \\ \hline
 	\estudo{E07} & Acurácia, especificidade, $F_1$, \textit{recall}, ``precisão/sensibilidade'' e tempo & BHO-SVM: acurácia 96, especificidade 94, $F_1$ 89, \textit{recall} 90 e precisão/sensibilidade 92 (Tabela 2) & Global, 3 doenças; nenhum valor isolado para hanseníase; pacientes não informados \\ \hline
