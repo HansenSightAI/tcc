@@ -223,41 +223,16 @@ pública de saúde do Brasil.
 
 \section{Metodologia}
 
-Este trabalho é composto por dois estudos complementares. O primeiro é uma
-revisão estruturada da literatura, baseada no protocolo de revisão sistemática
-de \citeonline{kitchenham2007}, que reúne as evidências sobre a avaliação de
-modelos de visão computacional aplicados à identificação de padrões associados
-à hanseníase em imagens de pele. O Capítulo~\ref{cap:revisao-literatura}
-apresenta o protocolo e os resultados, e a
-Figura~\ref{fig:percurso-metodologico}, no Apêndice~\ref{apend:registro-busca}, resume suas etapas. A ausência de
-avaliação por grupo é registrada como limitação das evidências disponíveis, sem
-ser tomada como demonstração de equidade ou de desigualdade de desempenho. O
-segundo é um estudo observacional de ciência de dados, conduzido segundo o
-método empírico \textit{Data Science} da ACM SIGSOFT
-(Subseção~\ref{subsec:ciencia-de-dados}). Ele parte das lacunas e das
-limitações do primeiro e está planejado no
-Capítulo~\ref{cap:metodologia-experimental}. O foco é a hanseníase: as demais
-condições de pele e a pele normal entram como classe negativa, necessária para
-que o modelo aprenda a reconhecer a doença.
+Este trabalho é composto por dois estudos complementares. O primeiro é uma revisão estruturada da literatura, baseada no protocolo de revisão sistemática de \citeonline{kitchenham2007}, que reúne as evidências sobre a avaliação de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele. O Capítulo~\ref{cap:revisao-literatura} apresenta o protocolo e os resultados, e a Figura~\ref{fig:percurso-metodologico}, no Apêndice~\ref{apend:registro-busca}, resume suas etapas. O segundo é um estudo observacional de ciência de dados, conduzido segundo o método empírico \textit{Data Science} da ACM SIGSOFT (Subseção~\ref{subsec:ciencia-de-dados}). Ele parte das lacunas e das limitações do primeiro e está descrito no Capítulo~\ref{cap:metodologia-experimental}.
 
-A classificação do trabalho adota a estrutura de decisão de
-\citeonline{wohlin2015}, com oito pontos agrupados nas fases estratégica,
-tática e operacional (Figura~\ref{fig:estrutura-decisao}). Na fase
-estratégica, o trabalho é pesquisa aplicada, pois trata de um problema
-específico, o apoio à triagem de hanseníase na rede pública de saúde. A lógica
-é indutiva, pois parte dos estudos publicados e dos conjuntos de imagens, sem
-testar uma teoria prévia. A finalidade é descritiva no primeiro estudo e de
-avaliação no segundo, e a abordagem é positivista, apoiada em medidas objetivas
-e em procedimentos que outro pesquisador pode repetir. Nas fases tática e
-operacional, o processo é misto no primeiro estudo, que extrai dados
-quantitativos e qualitativos, e quantitativo no segundo. Nenhuma das
-metodologias previstas na estrutura (estudo de caso, pesquisa-ação ou
-\textit{design science}) é adotada, caminho admitido por \citeonline{wohlin2015}.
-A coleta é um estudo de literatura estruturado \cite{kitchenham2007} no
-primeiro estudo e uma pesquisa em arquivo, sobre imagens já coletadas e
-anotadas por terceiros, no segundo. A análise é estatística e descritiva: por
-contagens e classificação dos estudos no primeiro, e por medidas de
-desempenho, com a variabilidade das estimativas relatada, no segundo.
+Segundo a estrutura de \citeonline{wohlin2015} (Figura~\ref{fig:estrutura-decisao}), este trabalho é aplicado, por se voltar ao apoio à triagem de hanseníase; indutivo, por partir de evidências e imagens disponíveis; e positivista, por adotar medidas objetivas e procedimentos reproduzíveis. Sua finalidade é descritiva na revisão estruturada e de avaliação no estudo de ciência de dados. O processo reúne dados quantitativos e qualitativos no primeiro
+estudo e é quantitativo no segundo. Não são adotados o estudo de
+caso, a pesquisa-ação ou o \textit{design science}, possibilidade
+admitida nessa estrutura. A coleta compreende a revisão
+estruturada e a pesquisa em arquivo sobre imagens previamente
+anotadas. A análise utiliza contagens e classificação dos estudos
+na revisão e medidas de desempenho e de sua variabilidade na
+avaliação planejada.
 
 \begin{figure}[H]
 	\centering
