@@ -24,9 +24,9 @@ aos estudos recuperados e incluídos (Seção~\ref{sec:limitacoes-revisao}).
 
 O protocolo foi registrado no Evidentia Review, plataforma do CEDIS/UnB para
 revisões sistemáticas, que também guardou as decisões de triagem e os dados
-extraídos. A questão principal (Subseção \ref{subsec:questao-norteadora}) foi desdobrada em oito questões secundárias (RQ1 a RQ8), que orientam os
+extraídos. A questão principal (Subseção \ref{subsec:questao-norteadora}) foi desdobrada em oito questões secundárias (\rq{1} a \rq{8}), que orientam os
 dados a extrair \cite{kitchenham2007} e estão enunciadas na Seção~\ref{sec:resultados-revisao}. Os critérios de
-inclusão e exclusão (CI01 a CI05 e CE01 a CE05) e os 18 campos do formulário de
+inclusão e exclusão (\criterio{CI01} a \criterio{CI05} e \criterio{CE01} a \criterio{CE05}) e os 18 campos do formulário de
 extração estão na Tabela~\ref{tab:protocolo-busca}
 (Apêndice~\ref{apend:registro-busca}).
 
@@ -125,7 +125,7 @@ periódicos de saúde e as conferências, onde estão vários dos estudos inclu�
 busca assistida, e seus resultados não alimentaram a triagem. Os filtros
 (Tabela~\ref{tab:protocolo-busca}) valeram para a busca na Scopus; o
 \textit{prompt} enviado ao Consensus e ao Claude não os continha. O limite
-inicial de 2020 (CE02) se justifica porque as técnicas de aprendizado profundo
+inicial de 2020 (\criterio{CE02}) se justifica porque as técnicas de aprendizado profundo
 usadas hoje em imagens médicas são recentes, porque o \textit{Vision
 	Transformer} foi publicado em 2020 \cite{dosovitskiy2020} e porque a revisão
 busca o estado da arte.
@@ -179,7 +179,7 @@ selecionados tinham sugestão de exclusão: seguida isoladamente, a ferramenta
 teria descartado metade deles, o que indica risco de falsos negativos, que vale
 também para a triagem por um único revisor.
 
-Dos 27 registros lidos na íntegra, 24 foram incluídos e três foram excluídos: o registro~\estudo{38} não aborda hanseníase (CE05), o~\estudo{22} analisa microfotografias histopatológicas, e não fotografias clínicas ou imagens dermatoscópicas (CI04), e o~\estudo{42} é um protocolo sem resultados de avaliação (CI03). Os critérios do Jev Reviewer e o cruzamento entre sugestões e decisões estão no Apêndice~\ref{apend:registro-busca}.
+Dos 27 registros lidos na íntegra, 24 foram incluídos e três foram excluídos: o registro~\estudo{38} não aborda hanseníase (\criterio{CE05}), o~\estudo{22} analisa microfotografias histopatológicas, e não fotografias clínicas ou imagens dermatoscópicas (\criterio{CI04}), e o~\estudo{42} é um protocolo sem resultados de avaliação (\criterio{CI03}). Os critérios do Jev Reviewer e o cruzamento entre sugestões e decisões estão no Apêndice~\ref{apend:registro-busca}.
 
 \begin{figure}[htbp]
 	\centering
@@ -272,12 +272,12 @@ das contagens desta seção.
 \fonte{Autores.}
 
 \subsection{Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?}
-\label{subsec:rq1-tecnicas}
+\label{subsec:rq1-tecnicas}\label{rq:1}
 
 \input{editaveis/tecnicas_visao}
 
 \subsection{Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?}
-\label{subsec:rq2-datasets}
+\label{subsec:rq2-datasets}\label{rq:2}
 
 A Tabela~\ref{tab:inventario-datasets} (Apêndice~\ref{apend:inventario-datasets})
 detalha, estudo a estudo, origem, amostra, população e disponibilidade
@@ -296,7 +296,7 @@ descrevem o tom de pele da base (Subseção~\ref{subsec:rq5-rq6-tom-pele}), e s�
 de vieses para a população atendida pelo SUS.
 
 \subsection{Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?}
-\label{subsec:rq3-metodos}
+\label{subsec:rq3-metodos}\label{rq:3}
 
 Entre os 15 estudos que desenvolvem e avaliam modelos
 (Tabela~\ref{tab:procedimentos-avaliacao}, Apêndice~\ref{apend:inventario-modelos}),
@@ -317,7 +317,7 @@ sido reservado. Fora desses 15, \citeonline{deps2026} fizeram a única validaç�
 externa independente (423 de 439 imagens, 208 casos).
 
 \subsection{Quais métricas são usadas na avaliação e quais resultados são relatados?}
-\label{subsec:rq4-metricas}
+\label{subsec:rq4-metricas}\label{rq:4}
 
 Na classificação, predomina a acurácia, acompanhada, conforme o estudo, de
 sensibilidade, especificidade, precisão, $F_1$ e AUC; a detecção e a
@@ -374,9 +374,9 @@ atenção primária, sensibilidade abaixo de 50\% significaria perder casos e
 atrasar a poliquimioterapia. Esses casos não permitem generalizar.
 
 \subsection{Como o desempenho varia entre diferentes grupos ou tons de pele?}
-\label{subsec:rq5-rq6-tom-pele}
+\label{subsec:rq5-rq6-tom-pele}\label{rq:5}
 
-A RQ5, dimensão complementar da avaliação neste trabalho, foi examinada em
+A \rq{5}, dimensão complementar da avaliação neste trabalho, foi examinada em
 dois aspectos: caracterização do tom de pele das bases e desempenho por
 tom. Nenhum dos 16 estudos com dados reporta desempenho por tom no texto
 principal (Tabela~\ref{tab:tom-pele-estudos}); três caracterizam o tom da
@@ -386,7 +386,7 @@ os que não tratam do tema.
 
 \begin{table}[H]
 	\centering
-	\caption{Tratamento do tom de pele nos 16 estudos com dados (RQ5)}
+	\caption[Tratamento do tom de pele nos 16 estudos com dados (RQ5)]{Tratamento do tom de pele nos 16 estudos com dados (\rq{5})}
 	\label{tab:tom-pele-estudos}
 	\begingroup
 	\footnotesize
@@ -429,7 +429,7 @@ os que não tratam do tema.
 
 \begin{figure}[H]
 	\centering
-	\caption{Caracterização do tom de pele e desempenho estratificado por tom nos 16 estudos com dados (RQ5)}
+	\caption[Caracterização do tom de pele e desempenho estratificado por tom nos 16 estudos com dados (RQ5)]{Caracterização do tom de pele e desempenho estratificado por tom nos 16 estudos com dados (\rq{5})}
 	\label{fig:vazio-tom-pele}
 	\begin{tikzpicture}
 		\begin{axis}[
@@ -483,7 +483,7 @@ funcionem de forma equitativa no SUS (Figura~\ref{fig:vazio-tom-pele}).\par
 
 
 \subsection{Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?}
-\label{subsec:rq6-modelos}
+\label{subsec:rq6-modelos}\label{rq:6}
 \label{subsec:rq-modelos-abordagens}
 
 Cada publicação conta uma vez por modelo ou componente, incluindo
@@ -572,7 +572,7 @@ estudo pode somar em várias colunas, e a frequência não indica desempenho.
 \end{figure}
 
 \subsection{Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?}
-\label{subsec:rq7-generalizacao}
+\label{subsec:rq7-generalizacao}\label{rq:7}
 
 A generalização é pouco avaliada nos estudos recuperados
 (Figura~\ref{fig:tipos-validacao}). No único teste em outra base, de
@@ -623,7 +623,7 @@ relata uso em serviço de saúde.
 \end{figure}
 
 \subsection{Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro?}
-\label{subsec:rq8-veiculos}
+\label{subsec:rq8-veiculos}\label{rq:8}
 
 A Figura~\ref{fig:veiculos-evolucao} mostra a distribuição dos 24 estudos
 por ano e tipo de veículo, e a Tabela~\ref{tab:estudos-incluidos} traz o

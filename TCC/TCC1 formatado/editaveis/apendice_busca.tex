@@ -18,7 +18,7 @@ Evidentia: questões de pesquisa, estratégia e fontes de busca, filtros,
 critérios de seleção e campos do formulário de extração. Como as questões
 de pesquisa orientam os dados a serem extraídos e sintetizados
 \cite{kitchenham2007}, a questão principal foi desdobrada em oito
-questões secundárias (RQ1 a RQ8).
+questões secundárias (\rq{1} a \rq{8}).
 
 \begingroup
 \footnotesize
@@ -43,14 +43,14 @@ questões secundárias (RQ1 a RQ8).
 	Questão principal & Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil? \\
 	\hline
 	Questões secundárias &
-	RQ1. Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?\newline
-	RQ2. Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?\newline
-	RQ3. Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?\newline
-	RQ4. Quais métricas são usadas na avaliação e quais resultados são relatados?\newline
-	RQ5. Como o desempenho varia entre diferentes grupos ou tons de pele?\newline
-	RQ6. Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?\newline
-	RQ7. Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?\newline
-	RQ8. Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro? \\
+	\rq{1}. Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?\newline
+	\rq{2}. Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?\newline
+	\rq{3}. Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?\newline
+	\rq{4}. Quais métricas são usadas na avaliação e quais resultados são relatados?\newline
+	\rq{5}. Como o desempenho varia entre diferentes grupos ou tons de pele?\newline
+	\rq{6}. Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?\newline
+	\rq{7}. Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?\newline
+	\rq{8}. Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro? \\
 	\hline
 	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana executada na Scopus (Seção~\ref{subsec:picoc-string-busca}) \\
 	\hline
@@ -59,18 +59,18 @@ questões secundárias (RQ1 a RQ8).
 	Filtros (busca na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
 	\hline
 	Critérios de inclusão &
-	CI01. O texto completo está disponível para análise.\newline
-	CI02. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
-	CI03. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\newline
-	CI04. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
-	CI05. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
+	\hypertarget{crit:CI01}{CI01}. O texto completo está disponível para análise.\newline
+	\hypertarget{crit:CI02}{CI02}. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
+	\hypertarget{crit:CI03}{CI03}. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\newline
+	\hypertarget{crit:CI04}{CI04}. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
+	\hypertarget{crit:CI05}{CI05}. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
 	\hline
 	Critérios de exclusão &
-	CE01. É um registro duplicado do mesmo artigo já considerado na revisão.\newline
-	CE02. Foi publicado antes de 2020.\newline
-	CE03. O texto completo está redigido em idioma diferente de inglês ou português.\newline
-	CE04. O estudo aborda exclusivamente IA generativa como intervenção.\newline
-	CE05. Não aborda hanseníase. \\
+	\hypertarget{crit:CE01}{CE01}. É um registro duplicado do mesmo artigo já considerado na revisão.\newline
+	\hypertarget{crit:CE02}{CE02}. Foi publicado antes de 2020.\newline
+	\hypertarget{crit:CE03}{CE03}. O texto completo está redigido em idioma diferente de inglês ou português.\newline
+	\hypertarget{crit:CE04}{CE04}. O estudo aborda exclusivamente IA generativa como intervenção.\newline
+	\hypertarget{crit:CE05}{CE05}. Não aborda hanseníase. \\
 	\hline
 	Formulário de extração (18 campos) &
 	\begin{tabular}[t]{@{}p{5.9cm}p{5.9cm}@{}}
@@ -183,7 +183,7 @@ thick
 ]
 % 1. Protocolo
 \node[stage] (s1) {\textbf{1. Planejamento e protocolo}\\
-\footnotesize Definição da questão principal, 8 RQs secundárias, matriz PICOC e critérios de elegibilidade (CI01--05 e CE01--05).};
+\footnotesize Definição da questão principal, 8 RQs secundárias, matriz PICOC e critérios de elegibilidade (\criterio{CI01}--05 e \criterio{CE01}--05).};
 \node[tool, right=0.6cm of s1] (t1) {\textbf{Evidentia Review} (registro)\\
 Cadastro do protocolo, do formulário de extração e das decisões do processo.};
 % Headers
@@ -200,7 +200,7 @@ Cadastro do protocolo, do formulário de extração e das decisões do processo.
 \node[stage, below=1.15cm of s2] (s3) {\textbf{3. Deduplicação}\\
 \footnotesize Remoção de registros com DOI idêntico.};
 \node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
-\textit{Aplicação do critério CE01 (Duplicatas)}\\
+\textit{Aplicação do critério \criterio{CE01} (Duplicatas)}\\
 $\rightarrow$ Restam \textbf{118 registros} para triagem.};
 % 4. Triagem Título/Resumo
 \node[stage, below=0.85cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
@@ -213,16 +213,16 @@ $\bullet$ \textbf{26 selecionados para texto integral}};
 \node[stage, below=0.85cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
 \footnotesize Leitura de 27 textos completos (26 da triagem e o E24, identificado por outro método) e checagem dos critérios.};
 \node[excl] (t5) at (s5 -| t1) {\textbf{3 registros excluídos em texto completo}\\
-Registro~\estudo{38}: não aborda hanseníase (CE05)\\
-Registro~\estudo{22}: histopatologia (CI04)\\
-Registro~\estudo{42}: protocolo sem resultados (CI03)};
+Registro~\estudo{38}: não aborda hanseníase (\criterio{CE05})\\
+Registro~\estudo{22}: histopatologia (\criterio{CI04})\\
+Registro~\estudo{42}: protocolo sem resultados (\criterio{CI03})};
 % 6. Extração e Síntese
 \node[finalstage, below=0.85cm of s5] (s6) {\textbf{6. Extração e síntese}\\
 \footnotesize Formulário de \textbf{18 campos} para os \textbf{24 estudos incluídos}, preenchido e conferido pelos pesquisadores.};
 \node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review e síntese narrativa}\\
 Matriz de dados consolidada:\\
 $\bullet$ Extração de modelos, métricas e fototipos\\
-$\bullet$ Respostas às RQ1 a RQ8};
+$\bullet$ Respostas às \rq{1} a \rq{8}};
 % Downward main arrows
 \draw[mainarrow] (s1) -- (s2);
 \draw[mainarrow] (s2) -- (s3);
@@ -443,12 +443,12 @@ na plataforma.
 \section{Observações sobre os critérios de seleção e casos limítrofes}
 \label{subsec:criterios-selecao}
 
-Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). Os critérios admitem estudos primários e revisões, distinguidos na extração.
+Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (\criterio{CI05} vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). Os critérios admitem estudos primários e revisões, distinguidos na extração.
 
 
 A verificação de disponibilidade e de
-idioma do texto completo (CI01 e CE03) pode exigir consulta além do título
-e do resumo, e a data e a duplicidade (CE01 e CE02) dependem também dos
+idioma do texto completo (\criterio{CI01} e \criterio{CE03}) pode exigir consulta além do título
+e do resumo, e a data e a duplicidade (\criterio{CE01} e \criterio{CE02}) dependem também dos
 metadados.
 
 Os registros~\estudo{9}, \estudo{90}, \estudo{114} e \estudo{38} foram excluídos. A dissertação de Lima (2023), retornada pelo Claude, foi excluída antes da carga no Evidentia por não ser publicação em
@@ -457,14 +457,14 @@ periódico ou em anais de conferência, o que explica a diferença entre as
 o mesmo experimento e entra na revisão como E24.
 
 Na leitura integral, três registros foram excluídos. O registro~\estudo{38}
-não aborda hanseníase (CE05), motivo registrado no relatório PRISMA do
+não aborda hanseníase (\criterio{CE05}), motivo registrado no relatório PRISMA do
 Evidentia. O registro~\estudo{22} \cite{vargasclavijo2025} avalia modelos de
 aprendizado de máquina em microfotografias histopatológicas, e não em
-fotografias clínicas ou imagens dermatoscópicas, e não atende ao CI04. O
+fotografias clínicas ou imagens dermatoscópicas, e não atende ao \criterio{CI04}. O
 registro~\estudo{42} \cite{sall2025} é o protocolo de uma avaliação
 prospectiva do aplicativo da OMS, ainda sem resultados de avaliação, e não
-atende ao CI03. O estudo \estudo{E24} é um capítulo de livro; o protocolo
-prevê esse tipo de veículo na RQ8, e o filtro por periódicos valeu para a
+atende ao \criterio{CI03}. O estudo \estudo{E24} é um capítulo de livro; o protocolo
+prevê esse tipo de veículo na \rq{8}, e o filtro por periódicos valeu para a
 busca na Scopus.
 
 \section{Acurácia global e desempenho para a hanseníase}
@@ -549,7 +549,7 @@ Para verificar a cobertura da busca, os estudos listados nas tabelas de estudos
 primários de \citeonline{fernandes2024} e \citeonline{andrade2025} foram
 comparados, pelo título, com os 119 registros do Apêndice~\ref{apend:registros}.
 Foram considerados só os estudos que atendem aos critérios desta revisão:
-análise de imagens e publicação a partir de 2020 (CE02). Dos 14 estudos assim
+análise de imagens e publicação a partir de 2020 (\criterio{CE02}). Dos 14 estudos assim
 selecionados, 7 estavam entre os registros e 7 não foram recuperados
 (Tabela~\ref{tab:cobertura-revisoes}). Os estudos com dados tabulares,
 moleculares ou anteriores a 2020 citados por essas revisões não entram na

@@ -76,6 +76,9 @@
 % Código de métrica com hiperligação para sua definição na Tabela de métricas
 % do Capítulo 2 (\hypertarget{met:ID}{ID}). Uso: \metrica{M11}.
 \newcommand{\metrica}[1]{\hyperlink{met:#1}{#1}}
+\DeclareRobustCommand{\criterio}[1]{\hyperlink{crit:#1}{#1}}
+\DeclareRobustCommand{\rq}[1]{\hyperref[rq:#1]{RQ#1}}
+\pdfstringdefDisableCommands{\def\rq#1{RQ#1}}
 % A lista de referências indica as páginas das chamadas bibliográficas.
 \renewcommand*{\backrefalt}[4]{%
   \ifcase #1 %
