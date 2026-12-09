@@ -55,11 +55,16 @@ reservado estima o desempenho depois que essas decisões foram tomadas. A
 divisão deve considerar a unidade de agrupamento: fotografias da mesma lesão ou
 do mesmo paciente compartilham características, e, se aparecem no treino e no
 teste, as estimativas podem ser infladas, situação classificada como vazamento
-de dados \cite{kapoor2023}. Quando as partições pertencem a uma mesma coleção,
-o resultado caracteriza a avaliação interna; a externa examina o desempenho em
-novos dados, cuja origem e condições de coleta precisam ser caracterizadas
-\cite{muneer2026realfm}. O relato deve informar a incerteza das estimativas e
-discutir as ameaças à validade \cite{acmSigsoftDataScience,wohlin2024}.
+de dados \cite{kapoor2023}.
+
+\label{sec:avaliacao-generalizacao}
+A generalização é a capacidade de manter o desempenho em novos dados. A
+avaliação interna usa dados reservados das fontes do desenvolvimento; a
+externa utiliza dados de outra origem, cujas populações e condições de coleta
+precisam ser caracterizadas \cite{muneer2026realfm}. A avaliação externa pode
+ser retrospectiva ou prospectiva, mas investigar o impacto clínico exige
+observar também os efeitos do uso do modelo nas decisões de cuidado ou nos
+desfechos dos pacientes \cite{park2020phases}.
 
 \subsection{Revisões da literatura}
 
@@ -170,10 +175,9 @@ As aplicações à hanseníase diferem quanto à tarefa. Na classificação, o m
 atribui uma categoria à imagem; na detecção, identifica e localiza objetos ou
 lesões; na segmentação, associa regiões ou pixels a classes de interesse.
 Essas saídas respondem a perguntas diferentes e devem ser avaliadas com medidas
-apropriadas \cite{eita2025,sanchez2024,yotsu2023}. Delimitar uma ferida
-\cite{sanchez2024} e identificar a doença em uma imagem \cite{yotsu2023} são
+apropriadas. Delimitar uma ferida e identificar a doença em uma imagem  são
 objetivos distintos, e um resultado de segmentação não deve ser apresentado
-como medida de diagnóstico da hanseníase.
+como medida de diagnóstico da hanseníase \cite{eita2025,sanchez2024,yotsu2023}.
 
 \subsection{Modelos de fundação, transferência e avaliação}
 \label{subsec:fundamentos-modelos}
@@ -189,9 +193,7 @@ convoluções \cite{dosovitskiy2020,liu2022convnext}. A transferência reaprovei
 os pesos pré-treinados em uma nova tarefa; em redes convolucionais, as
 primeiras camadas tendem a aprender características mais gerais, e as últimas,
 características mais específicas da tarefa de origem
-\cite{yosinski2014transferable}. No ajuste parcial adotado no estudo, as
-camadas iniciais ficam congeladas e apenas os blocos finais e a camada de
-classificação são treinados.
+\cite{yosinski2014transferable}.
 
 A validação cruzada por grupos mantém fotografias relacionadas na mesma dobra
 \cite{roberts2017,kapoor2023}, e o \textit{bootstrap} por grupos estima a
@@ -199,18 +201,13 @@ incerteza das métricas recalculando-as em amostras de grupos sorteados com
 reposição, o que preserva a dependência dentro de cada grupo
 \cite{pang2023clusterbootstrap}.
 
-A avaliação dos escores envolve discriminação e desempenho no limiar. A área sob a curva ROC (\metrica{M10}) mede a capacidade de
-atribuir escores maiores aos casos positivos, considerando todos os limiares.
-Para converter os escores em decisões, define-se um limiar em dados separados
-do teste, por exemplo maximizando o índice de Youden (sensibilidade mais
-especificidade menos um), que atribui o mesmo peso a \metrica{M1} e
-\metrica{M2} \cite{unal2017}. Em triagem, pode-se priorizar a detecção de casos
-escolhendo a maior especificidade entre os limiares que atingem uma
-sensibilidade mínima.
+Para converter os escores em classes, define-se um limiar em dados separados
+do teste. Em aplicações de triagem, pode-se escolher o limiar de maior
+especificidade entre aqueles que atingem uma sensibilidade mínima
+\cite{unal2017}.
 
 O aprendizado por atalho ocorre quando o modelo explora características
-associadas à classe na base, como o fundo ou a marca d'água de uma fotografia,
-que pouco informam sobre a doença \cite{geirhos2020}. A interpretação do
+associadas à classe na base, como o fundo ou a marca d'água de uma fotografia, que pouco informam sobre a doença \cite{geirhos2020}. A interpretação do
 desempenho por tom de pele depende também da forma de anotação: a escala de
 Fitzpatrick distingue seis fototipos, de I a VI, segundo a reação da pele à
 exposição solar \cite{fitzpatrick1988}, mas a avaliação visual do tom em
@@ -219,29 +216,34 @@ fotografias pode variar com a iluminação e entre anotadores
 
 \section{Métricas e dimensões de avaliação}\label{muxe9tricas-e-dimensuxf5es-de-avaliauxe7uxe3o-do-gqm}
 
-As métricas desta seção foram usadas na extração dos resultados dos estudos da
-revisão e orientam a avaliação do estudo experimental
-(Capítulo~\ref{cap:metodologia-experimental}). Métricas ausentes nos estudos
-foram registradas como não reportadas, e cálculos adicionais só foram feitos
-com dados suficientes, identificados como derivados na revisão.
+As métricas desta seção fundamentam a interpretação dos resultados da revisão
+(Capítulo~\ref{cap:revisao-literatura}) e a avaliação do estudo planejado
+(Capítulo~\ref{cap:metodologia-experimental}).
+
+A interpretação das métricas depende do conjunto avaliado, da unidade de
+análise e das classes consideradas: resultados globais podem ocultar diferenças
+entre doenças \cite{yotsu2023}. A avaliação por tom de pele requer caracterizar
+os grupos e apresentar seus resultados separadamente
+\cite{eita2025,yotsu2023}. O relato deve informar a incerteza das estimativas e
+discutir as ameaças à validade \cite{acmSigsoftDataScience,wohlin2024}.
 
 \subsection{Resultados de classificação}\label{resultados-de-classificauxe7uxe3o}
 
-Em uma classificação binária, define-se previamente a classe positiva e o
-rótulo de referência. Em modelos multiclasse, a hanseníase pode ser a classe
-positiva frente às demais (um contra todos). Os resultados são
-verdadeiros positivos (TP) e verdadeiros negativos (TN), quando o modelo
-concorda com a referência, e falsos positivos (FP) e falsos negativos (FN),
-quando discorda, para a unidade avaliada, como a imagem, o que não implica
-diagnóstico por paciente. A classe positiva pode ser também uma manifestação
-definida no protocolo do estudo, como uma ferida em paciente com hanseníase,
-cujo reconhecimento não equivale ao diagnóstico da doença
+Em uma classificação binária compara-se as predições com os rótulos de referência. Considerando
+a hanseníase como classe positiva e as demais como negativas, os acertos são
+verdadeiros positivos (TP) ou verdadeiros negativos (TN). Os erros são falsos positivos
+(FP), quando o modelo indica hanseníase em um exemplo negativo, ou falsos
+negativos (FN), quando não identifica um exemplo positivo. Essa análise
+também se aplica a modelos multiclasse, pela comparação de uma classe com as
+demais.
 (Seção~\ref{sec:ia-visao-computacional}).
 
 \subsection{Métricas relacionadas à avaliação de modelos}\label{muxe9tricas-relacionadas-uxe0-questuxe3o-de-pesquisa}\label{subsec:metricas-avaliacao}
 
 \begingroup
 \SingleSpacing
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{0pt}
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5400}}|}
 	\caption{Métricas de avaliação (M1 a M11)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                               \\
 	\hline
@@ -283,25 +285,3 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 \end{longtable}
 \endgroup
 \fonte{Autores.}
-
-Na extração, registrou-se a unidade de análise (paciente, imagem, objeto ou
-pixel) e separaram-se os resultados específicos de hanseníase das médias
-globais. M6 e M7 são dimensões de comparação, não métricas únicas, e o
-desempenho de modelos diferentes em bases diferentes não isola o efeito da
-mudança de distribuição.
-
-\section{Avaliação e generalização dos modelos}
-\label{sec:avaliacao-generalizacao}
-
-A interpretação de uma métrica depende do conjunto avaliado, da unidade de
-análise e das classes consideradas: o desempenho global de um classificador de
-doenças de pele pode ocultar diferenças entre doenças \cite{yotsu2023}, e
-avaliar o desempenho por tom de pele requer caracterizar os grupos
-representados e apresentar os resultados de cada grupo
-\cite{eita2025,yotsu2023}. A generalização é a capacidade de manter o
-desempenho em novos dados. O teste interno usa dados reservados das fontes do
-desenvolvimento, e o externo, dados de outra origem, que podem diferir quanto à
-população ou às condições de aquisição; a avaliação externa pode ser
-retrospectiva ou prospectiva. Investigar o impacto clínico exige observar
-também como o uso do modelo afeta as decisões de cuidado ou os desfechos dos
-pacientes \cite{park2020phases}.
