@@ -77,7 +77,7 @@ estruturada adotada neste trabalho está no Capítulo~\ref{cap:revisao-literatur
 
 A hanseníase é uma infecção crônica que afeta principalmente a pele e os
 nervos periféricos, causada principalmente por \textit{Mycobacterium leprae}
-e, algumas regiões, por \textit{Mycobacterium lepromatosis} \cite{brasil2022pcdt,deps2024}.
+e, em algumas regiões, por \textit{Mycobacterium lepromatosis} \cite{brasil2022pcdt,deps2024}.
 A transmissão ocorre sobretudo pela inalação de gotículas no contato próximo
 e prolongado com pessoas sem tratamento, especialmente as com alta carga
 bacilar, e poucas pessoas expostas ao bacilo desenvolvem a doença
@@ -89,67 +89,65 @@ A hanseníase integra o grupo das doenças tropicais negligenciadas, que
 predominam em comunidades empobrecidas de áreas tropicais e contam com
 recursos muito limitados \cite{oms2025dtn}. No Brasil, está entre as cinco
 doenças negligenciadas definidas como prioritárias pelo Ministério da Saúde
-\cite{lima2024skin}, e o país é o segundo em número de novos casos no mundo
-(Capítulo~\ref{cap:introducao}). A OMS usa a proporção de casos novos com
+\cite{lima2024skin}. A OMS usa a proporção de casos novos com
 incapacidade de grau 2 como indicador de detecção tardia \cite{oms2026wer}.
 As pessoas acometidas enfrentam ainda discriminação, exclusão social e, em muitos
 casos, deformidades permanentes \cite{fernandes2024}.
 
 \subsection{Diagnóstico e triagem}
 
-O diagnóstico da hanseníase é predominantemente clínico e requer ao menos um
-dos três sinais cardinais: alteração de sensibilidade em uma área da pele,
-espessamento de nervo periférico associado a alteração sensitiva, motora ou
-autonômica e identificação de \textit{M. leprae} em esfregaço intradérmico ou
-biópsia de pele. A baciloscopia pode ser negativa mesmo na presença da doença,
-sobretudo nas formas paucibacilares, e o exame histopatológico pode auxiliar no
-diagnóstico diferencial \cite{brasil2022pcdt}.
+O diagnóstico da hanseníase é predominantemente clínico e requer
+a identificação de ao menos um sinal cardinal: alteração de sensibilidade
+em uma área da pele; espessamento de nervo periférico com
+alteração sensitiva, motora ou autonômica; ou identificação
+de \textit{M. leprae} em esfregaço intradérmico ou biópsia.
+A baciloscopia busca identificar o bacilo, mas um resultado
+negativo não exclui a doença, sobretudo nas formas
+paucibacilares. A histopatologia auxilia na investigação
+de alterações teciduais e no diagnóstico diferencial
+\cite{brasil2022pcdt}.
 
-Lesões de hanseníase podem se assemelhar às de outras dermatoses
-\cite{fernandes2024}. O apoio à triagem por imagens, aplicação que motiva
-este estudo, consiste em sinalizar lesões cujo aspecto justifique avaliação
-clínica; se a dúvida persistir na atenção primária, o paciente é encaminhado à
-atenção especializada \cite{brasil2022pcdt}. Na triagem, um falso negativo pode
-atrasar a investigação de um caso, e um falso positivo pode levar a uma
-avaliação desnecessária. A sensibilidade (\metrica{M1}) indica a proporção de
-imagens de hanseníase que o modelo identifica, e a especificidade
-(\metrica{M2}), a proporção das demais que ele classifica como negativas. A
-precisão (\metrica{M3}), ou valor preditivo positivo, diminui com a
-prevalência quando a sensibilidade e a especificidade permanecem constantes
-\cite{altman1994predictive}.
+Como as lesões podem se assemelhar às de outras dermatoses
+\cite{fernandes2024}, o apoio à triagem por imagens busca
+sinalizar suspeitas para avaliação clínica e encaminhamento
+\cite{barbieri2022}. A fotografia registra o aspecto cutâneo,
+mas não substitui os testes de sensibilidade nem a avaliação
+dos nervos periféricos. Dúvidas persistentes na atenção
+primária requerem encaminhamento especializado
+\cite{brasil2022pcdt}. Falsos negativos podem atrasar a
+investigação, enquanto falsos positivos podem gerar
+avaliações desnecessárias.
 
 \subsection{Classificação clínica}
 
 A classificação operacional distingue casos paucibacilares (PB) e
 multibacilares (MB) e orienta a duração do tratamento
-\cite{oms2018diretrizes,brasil2022pcdt}. Segundo o protocolo brasileiro, casos
-PB apresentam de uma a cinco lesões de pele e baciloscopia negativa, e mais de
-cinco lesões, baciloscopia positiva ou mais de um nervo comprometido indicam MB
-\cite{brasil2022pcdt}. No Brasil, a
-classificação de Madri descreve quatro formas clínicas, considerando as
+\cite{oms2018diretrizes,brasil2022pcdt}. Segundo o protocolo brasileiro, casos PB apresentam de uma a cinco
+lesões de pele e baciloscopia negativa. Casos com mais de cinco lesões de pele
+ou baciloscopia positiva são classificados como MB \cite{brasil2022pcdt}. A classificação de Madri descreve quatro formas clínicas, considerando as
 características das lesões, as alterações de sensibilidade e o acometimento
 neural \cite{fernandes2024}. A Tabela~\ref{tab:formas-hanseniase} apresenta as
 manifestações cutâneas de cada forma e as dermatoses que podem ter aparência
-semelhante, e por isso muitos estudos as incluem como classes de comparação.
+semelhante.
 
 \begingroup
 \SingleSpacing
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.2cm}|>{\footnotesize\raggedright\arraybackslash}p{0.9cm}|>{\footnotesize\raggedright\arraybackslash}p{4.8cm}|>{\footnotesize\raggedright\arraybackslash}p{4.2cm}|}
-	\caption{Formas clínicas da hanseníase segundo a classificação de Madri}\label{tab:formas-hanseniase}                                                                                                                                                                                                                  \\
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.2cm}|>{\footnotesize\raggedright\arraybackslash}p{6.2cm}|>{\footnotesize\raggedright\arraybackslash}p{4.2cm}|}
+	\caption{Formas clínicas da hanseníase segundo a classificação de Madri}\label{tab:formas-hanseniase}                                                                                                                                            \\
 	\hline
-	\textbf{Forma} & \textbf{Grupo} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Diagnóstico diferencial}                                                                               \\ \hline
+	\textbf{Forma} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Exemplos de diagnóstico diferencial}              \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:formas-hanseniase} (continuação)}}                                                                                                                                                                                                                             \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:formas-hanseniase} (continuação)}}                                                                                                                                                       \\
 	\hline
-	\textbf{Forma} & \textbf{Grupo} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Diagnóstico diferencial}                                                                               \\ \hline
+	\textbf{Forma} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Exemplos de diagnóstico diferencial}              \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                   \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                             \\
 	\endfoot
 	\endlastfoot
-	Indeterminada  & PB             & Fase inicial; lesão única, mais clara que a pele ao redor, sem relevo, seca e com bordas mal definidas                                                              & Pitiríase alba, dermatite seborreica, nevo acrômico, nevo anêmico, vitiligo                                    \\ \hline
-	Tuberculoide   & PB             & Placa anestésica ou com bordas elevadas, bem definidas e centro claro; acometimento neural assimétrico                                                              & Dermatofitose (\textit{tinea corporis}), granuloma anular, sarcoidose, tuberculose verrucosa cutânea, psoríase \\ \hline
-	Dimorfa        & MB             & Várias manchas avermelhadas ou esbranquiçadas, com bordas elevadas e mal definidas na periferia, ou lesões semelhantes às tuberculoides com borda externa imprecisa & Esclerodermia linear, dermatofitose, parapsoríase em placas, psoríase                                          \\ \hline
-	Virchowiana    & MB             & Lesões difusas e geralmente simétricas, acinzentadas e de limites imprecisos; pele avermelhada, seca, infiltrada e com poros dilatados                              & Neurofibromatose, xantoma tuberoso, condrodermatite nodular crônica da hélice                                  \\ \hline
+	Indeterminada  & Fase inicial; lesão única, mais clara que a pele ao redor, sem relevo, seca e com bordas mal definidas                                                              & Pitiríase alba, vitiligo                                  \\ \hline
+	Tuberculoide   & Placa anestésica ou com bordas elevadas, bem definidas e centro claro; acometimento neural assimétrico                                                              & Dermatofitose (\textit{tinea corporis}), granuloma anular \\ \hline
+	Dimorfa        & Várias manchas avermelhadas ou esbranquiçadas, com bordas elevadas e mal definidas na periferia, ou lesões semelhantes às tuberculoides com borda externa imprecisa & Dermatofitose, psoríase                                   \\ \hline
+	Virchowiana    & Lesões difusas e geralmente simétricas, acinzentadas e de limites imprecisos; pele avermelhada, seca, infiltrada e com poros dilatados                              & Neurofibromatose, xantoma tuberoso                        \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Adaptado de \citeonline{lima2024skin}.}
@@ -245,43 +243,43 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 \begingroup
 \SingleSpacing
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5400}}|}
-	\caption{Métricas de avaliação (M1 a M11)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                                                           \\
+	\caption{Métricas de avaliação (M1 a M11)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                               \\
 	\hline
-	\textbf{ID}                & \textbf{Dimensão do desempenho}                                       & \textbf{Métrica}                                             & \textbf{Descrição e operacionalização}                                                                                                                                                                                         \\ \hline
+	\textbf{ID}                & \textbf{Dimensão do desempenho}                                                                                                                                     & \textbf{Métrica}                    & \textbf{Descrição e operacionalização}                                                                                        \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:metricas-avaliacao} (continuação)}}                                                                                                                                                                                                                                                                                                        \\
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:metricas-avaliacao} (continuação)}}                                                                                                                                                                                                                                                                            \\
 	\hline
-	\textbf{ID}                & \textbf{Dimensão do desempenho}                                       & \textbf{Métrica}                                             & \textbf{Descrição e operacionalização}                                                                                                                                                                                         \\ \hline
+	\textbf{ID}                & \textbf{Dimensão do desempenho}                                                                                                                                     & \textbf{Métrica}                    & \textbf{Descrição e operacionalização}                                                                                        \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                               \\
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                   \\
 	\endfoot
 	\endlastfoot
-	\hypertarget{met:M1}{M1}   & Classificação                                                         & \textbf{Sensibilidade (SEN)}
+	\hypertarget{met:M1}{M1}   & Classificação                                                                                                                                                       & \textbf{Sensibilidade (SEN)}
 	                           & Proporção de positivos corretamente identificados: \textbf{SEN = TP /
-	(TP + FN)}.                                                                                                                                                                                                                                                                                                                                                                                        \\ \hline
-	\hypertarget{met:M2}{M2}   & Classificação                                                         & \textbf{Especificidade (SPE)}                                &
+	(TP + FN)}.                                                                                                                                                                                                                                                                                                                                                            \\ \hline
+	\hypertarget{met:M2}{M2}   & Classificação                                                                                                                                                       & \textbf{Especificidade (SPE)}       &
 	Proporção de negativos corretamente identificados: \textbf{SPE = TN /
-	(TN + FP)}.                                                                                                                                                                                                                                                                                                                                                                                        \\ \hline
-	\hypertarget{met:M3}{M3}   & Classificação                                                         & \textbf{Precisão (PRE)}                                      & Proporção
+	(TN + FP)}.                                                                                                                                                                                                                                                                                                                                                            \\ \hline
+	\hypertarget{met:M3}{M3}   & Classificação                                                                                                                                                       & \textbf{Precisão (PRE)}             & Proporção
 	de predições positivas que são positivos de referência:
-	\textbf{PRE = TP / (TP + FP)}.                                                                                                                                                                                                                                                                                                                                                                     \\ \hline
-	\hypertarget{met:M4}{M4}   & Classificação                                                         & \textbf{F1-score}                                            & Média harmônica entre precisão
-	e sensibilidade: \textbf{F1 = 2 $\times$ PRE $\times$ SEN / (PRE + SEN)}.                                                                                                                                                                                                                                                                                                                          \\ \hline
-	\hypertarget{met:M5}{M5}   & Classificação geral                                                   & \textbf{Acurácia (ACC)}                                      &
+	\textbf{PRE = TP / (TP + FP)}.                                                                                                                                                                                                                                                                                                                                         \\ \hline
+	\hypertarget{met:M4}{M4}   & Classificação                                                                                                                                                       & \textbf{F1-score}                   & Média harmônica entre precisão
+	e sensibilidade: \textbf{F1 = 2 $\times$ PRE $\times$ SEN / (PRE + SEN)}.                                                                                                                                                                                                                                                                                              \\ \hline
+	\hypertarget{met:M5}{M5}   & Classificação geral                                                                                                                                                 & \textbf{Acurácia (ACC)}             &
 	Proporção de classificações corretas: \textbf{ACC = (TP + TN) /
-		(TP + TN + FP + FN)}; em multiclasse, acertos totais / unidades totais.                                                                                                                                                                                                                                                                                                                            \\ \hline
-	\hypertarget{met:M6}{M6}   & Equidade do desempenho                                                & \textbf{Diferença entre grupos}                                            & Diferença da mesma métrica entre grupos de tons de pele, quando
-	disponível: \textbf{$\Delta$ = métrica(A) $-$ métrica(B)}.                                                                                                                                                                                                                                                                                                                                                             \\ \hline
-	\hypertarget{met:M7}{M7}   & Generalização                                                         & \textbf{Variação entre datasets}                            &
+	(TP + TN + FP + FN)}; em multiclasse, acertos totais / unidades totais.                                                                                                                                                                                                                                                                                                \\ \hline
+	\hypertarget{met:M6}{M6}   & Equidade do desempenho                                                                                                                                              & \textbf{Diferença entre grupos}     & Diferença da mesma métrica entre grupos de tons de pele, quando
+	disponível: \textbf{$\Delta$ = métrica(A) $-$ métrica(B)}.                                                                                                                                                                                                                                                                                                             \\ \hline
+	\hypertarget{met:M7}{M7}   & Generalização                                                                                                                                                       & \textbf{Variação entre datasets}    &
 	Diferença da mesma métrica entre dados semelhantes aos do treinamento e
-	dados de outra distribuição: \textbf{gap = métrica(ID) $-$ métrica(OOD)}.                                                                                                                                                                                                                                                                                                                                    \\ \hline
-	\hypertarget{met:M8}{M8}   & Segmentação                                                          & \textbf{Intersection over
+	dados de outra distribuição: \textbf{gap = métrica(ID) $-$ métrica(OOD)}.                                                                                                                                                                                                                                                                                              \\ \hline
+	\hypertarget{met:M8}{M8}   & Segmentação                                                                                                                                                         & \textbf{Intersection over
 	Union (IoU)}               & Interseção dividida pela união das regiões prevista (P) e de referência (G):
-	\textbf{IoU = área(P $\cap$ G) / área(P $\cup$ G)}. Também mede a sobreposição de caixas na detecção.                                                                                                                                                                                                                                                                                              \\ \hline
-	\hypertarget{met:M9}{M9}   & Detecção e instâncias                                                & \textbf{Mean Average
-	Precision (mAP)}           & Média, entre as classes, da precisão média (AP) da curva precisão--recall, com o limiar de IoU registrado (\textbf{mAP@0,50}), para caixas ou máscaras \cite{coco}.                                                                                                                                                                              \\ \hline
-	\hypertarget{met:M10}{M10} & Classificação (sem limiar)                                           & \textbf{Área sob a curva ROC (AUC)}                          & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, considerando todos os limiares.                                                                                                                                                                                                                                                                      \\ \hline
-	\hypertarget{met:M11}{M11} & Classes desequilibradas                                              & \textbf{Acurácia balanceada (BACC)}                          & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária.                                                                                                                                                                                                                                                                                \\ \hline
+	\textbf{IoU = área(P $\cap$ G) / área(P $\cup$ G)}. Também mede a sobreposição de caixas na detecção.                                                                                                                                                                                                                                                                  \\ \hline
+	\hypertarget{met:M9}{M9}   & Detecção e instâncias                                                                                                                                               & \textbf{Mean Average
+	Precision (mAP)}           & Média, entre as classes, da precisão média (AP) da curva precisão--recall, com o limiar de IoU registrado (\textbf{mAP@0,50}), para caixas ou máscaras \cite{coco}.                                                                                                                                                                       \\ \hline
+	\hypertarget{met:M10}{M10} & Classificação (sem limiar)                                                                                                                                          & \textbf{Área sob a curva ROC (AUC)} & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, considerando todos os limiares. \\ \hline
+	\hypertarget{met:M11}{M11} & Classes desequilibradas                                                                                                                                             & \textbf{Acurácia balanceada (BACC)} & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária.           \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
