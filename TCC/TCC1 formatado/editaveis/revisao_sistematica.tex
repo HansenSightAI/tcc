@@ -138,14 +138,17 @@ listas obtidas foram preservadas.
 \subsection{Busca e identificação dos registros}
 
 Das 100 referências do Consensus, 98 tinham DOI. As duas listas somam 130
-referências. Uma delas, a dissertação de Lima (2023), retornada pelo
-Claude, foi excluída antes da carga no Evidentia por não ser publicação em
-periódico ou em anais de conferência, o que explica os 129 registros
-carregados. A remoção de 11 duplicatas, todas com DOI idêntico, deixou 118
-registros para triagem. O capítulo de \citeonline{lima2024skin}, publicado em livro, relata o mesmo experimento e é a versão incluída nesta revisão, identificada como E24. Por ter sido identificado a
-partir da dissertação, e não pela busca, esse registro é contado como
-identificado por outro método e não passou pela triagem por título e resumo
-nem recebeu sugestão do Jev Reviewer. A Figura~\ref{fig:fluxo-triagem} resume
+referências, das quais foram removidas 11 duplicatas com DOI idêntico.
+A dissertação de Lima (2023), retornada pelo Claude, foi consultada como
+fonte complementar e não foi encaminhada à triagem. Assim, 118 registros
+seguiram para a triagem por título e resumo.
+
+A partir da dissertação, foi localizado o capítulo de livro \citeonline{lima2024skin},
+que relata o mesmo experimento e foi incluído na revisão como \estudo{E24}.
+O capítulo foi contabilizado como identificado por outro método, sem passar
+pela triagem por título e resumo nem receber sugestão do Jev Reviewer.
+A dissertação \cite{lima2023dissertacao} forneceu detalhes metodológicos
+complementares sobre esse estudo, sem ser contabilizada como outro estudo. A Figura~\ref{fig:fluxo-triagem} resume
 as quantidades, e a Tabela~\ref{tab:registros-busca}
 (Apêndice~\ref{apend:registros}) lista os 119 registros (118 triados e o E24)
 e sua situação. A regra de elegibilidade e os motivos das exclusões em texto
@@ -176,7 +179,7 @@ Dos 27 registros lidos na íntegra, 24 foram incluídos e três foram excluídos
 		]
 		\node[wide] (identified) {Registros identificados: 130\\(Consensus: 100; Claude: 30)};
 		\node[wide,below=2.1cm of identified] (screened) {Registros triados por título e resumo: 118};
-		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {1 excluído pelo tipo de fonte\\(dissertação de Lima, 2023)\\11 duplicatas removidas\\(DOI idêntico)} (screened);
+		\draw[arrow] (identified) -- node[right=3mm,align=left,font=\scriptsize,text width=4.2cm] {11 duplicatas (DOI idêntico)\\1 dissertação não triada\\(Lima, 2023; fonte\\complementar)} (screened);
 
 		\node[box,text width=4.6cm,below=1.2cm of screened,xshift=-4.9cm] (excluded) {Não selecionados: 92};
 		\node[box,text width=3.6cm,below=1.2cm of screened] (included) {Selecionados na triagem\\26 registros};
@@ -296,7 +299,8 @@ caem no treino e no teste, o desempenho pode ficar inflado por vazamento
 (Subseção~\ref{subsec:ciencia-de-dados}) \cite{kapoor2023}, risco que não se
 descarta nesses 13 estudos. No estudo \estudo{E24}, o
 \textit{SMOTE} foi aplicado antes da validação cruzada, conforme o capítulo e
-os fluxogramas da dissertação de Lima (2023) que o originou; isso
+os fluxogramas da dissertação de Lima (2023) \cite{lima2023dissertacao},
+consultada como fonte complementar; isso
 pode inflar os 95\% a 97\% da validação cruzada, embora o teste de 20\% tenha
 sido reservado. Fora desses 15, \citeonline{deps2026} fizeram a única validação
 externa independente (423 de 439 imagens, 208 casos).

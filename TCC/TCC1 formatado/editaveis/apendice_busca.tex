@@ -194,14 +194,14 @@ Cadastro do protocolo, do formulário de extração e das decisões do processo.
 \footnotesize Busca assistida por IA com um \textit{prompt} estruturado em inglês.};
 \node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 ref., 98 com DOI)\\
 \textbf{Claude} (30 ref. complementares)\\
-1 excluído antes da carga: dissertação\\ de Lima (2023), pelo tipo de fonte\\
-\textbf{Carregados no Evidentia: 129 registros}};
+\textbf{Identificados: 130}\\
+1 dissertação não triada:\\ Lima (2023), fonte complementar};
 % 3. Deduplicação
 \node[stage, below=1.15cm of s2] (s3) {\textbf{3. Deduplicação}\\
 \footnotesize Remoção de registros com DOI idêntico.};
 \node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
-\textit{Aplicação do critério \criterio{CE01} (Duplicatas)}\\
-$\rightarrow$ Restam \textbf{118 registros} para triagem.};
+\textit{\criterio{CE01}: DOI idêntico}\\
+\textbf{118 registros para triagem}};
 % 4. Triagem Título/Resumo
 \node[stage, below=0.85cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
 \footnotesize Sugestão automática por IA e julgamento dos pesquisadores (um revisor por registro).};
@@ -451,10 +451,12 @@ idioma do texto completo (\criterio{CI01} e \criterio{CE03}) pode exigir consult
 e do resumo, e a data e a duplicidade (\criterio{CE02} e \criterio{CE01}) dependem também dos
 metadados.
 
-Os registros~\estudo{9}, \estudo{90}, \estudo{114} e \estudo{38} foram excluídos. A dissertação de Lima (2023), retornada pelo Claude, foi excluída antes da carga no Evidentia por não ser publicação em
-periódico ou em anais de conferência, o que explica a diferença entre as
-130 referências das listas e os 129 registros carregados. O capítulo de Lima et al. (2024) relata
-o mesmo experimento e entra na revisão como E24.
+Os registros~\estudo{9}, \estudo{90}, \estudo{114} e \estudo{38} foram excluídos. Das 130 referências identificadas nas listas, foram removidas 11 duplicatas,
+e a dissertação de Lima (2023) não foi encaminhada à triagem, restando 118 registros.
+O estudo \estudo{E24} é representado pelo capítulo de Lima et al. (2024).
+A dissertação \cite{lima2023dissertacao}, que descreve o mesmo experimento,
+foi consultada como fonte complementar para esclarecer procedimentos
+metodológicos, sem ser contabilizada como estudo adicional.
 
 Na leitura integral, três registros foram excluídos. O registro~\estudo{38}
 não aborda hanseníase (\criterio{CE05}), motivo registrado no relatório PRISMA do
