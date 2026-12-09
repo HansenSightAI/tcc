@@ -72,7 +72,7 @@ O preparo terá quatro etapas, aplicadas às três fontes e viáveis com o que e
 \begin{enumerate}
 	\item \textbf{Selecionar as fotografias clínicas.} Os autores inspecionarão as imagens e excluirão arquivos corrompidos, imagens do ISIC, de dermatoscopia, de histopatologia e ilustrações, registrando as exclusões.
 	\item \textbf{Organizar os rótulos.} A hanseníase do 31 CSD e do Derm1M formará a classe positiva; as demais condições do 31 CSD e o \textit{Our Normal Skin}, a negativa.
-	\item \textbf{Agrupar fotografias relacionadas.} Versões de uma mesma imagem e fotografias da mesma lesão ou pessoa ficarão em um grupo, que vai inteiro a uma partição. Serão usadas três regras: o \textit{hash} exato, que identifica cópias idênticas do arquivo; o \textit{hash} perceptual, código calculado do aspecto visual que identifica quase cópias, como versões redimensionadas; e a numeração sequencial do Atlas, pois no 31 CSD fotografias do mesmo caso tendem a ter numeração consecutiva, o que se justifica pelo vazamento da divisão publicada (arquivos 3318 e 3319 de \textit{Leprosy Borderline} em \texttt{train} e \texttt{test}). Os limites de similaridade e de numeração serão definidos pela inspeção de uma amostra de pares e registrados no inventário. Os pares apontados pelas regras serão inspecionados visualmente, e recortes de uma mesma fotografia encontrados nessa inspeção entrarão no mesmo grupo. Cópias exatas com rótulos compatíveis serão reduzidas a um representante, e conflitos de rótulo sem resolução serão excluídos.
+	\item \textbf{Agrupar fotografias relacionadas.} Cópias idênticas serão identificadas por \textit{hash} exato. O \textit{hash} perceptual, código calculado do aspecto visual, indicará imagens semelhantes para inspeção dos autores. Cópias, recortes e versões reconhecidos como derivados da mesma fotografia serão reunidos em um grupo, que permanecerá inteiro em uma partição. Os limites de similaridade serão definidos pela inspeção de uma amostra de pares, e as decisões serão registradas no inventário. Cópias exatas com rótulos compatíveis serão reduzidas a um representante, e conflitos de rótulo sem resolução serão excluídos.
 	\item \textbf{Aplicar a máscara da marca d'água.} Em reunião de orientação, após a inspeção das imagens, decidiu-se cobrir a marca do Atlas (a sigla ``SFS'' e o endereço do site), presente nos cantos inferiores das imagens de doenças e ausente na pele normal, o que serviria de pista para a classe. Dois retângulos pretos, em coordenadas relativas, cobrirão os cantos inferiores de todas as fotografias, antes do redimensionamento; as coordenadas, fixadas na inspeção, serão registradas na configuração versionada.
 \end{enumerate}
 
@@ -83,9 +83,8 @@ Uma auditoria de formato e de resolução por classe e fonte será feita porque,
 
 A base principal será dividida em treino (70\%), validação (10\%) e teste (20\%), por grupos de fotografias relacionadas, com estratificação por classe e semente fixa; as listas serão salvas antes do treino. A validação cruzada por grupos ocorre dentro do treino e escolhe a configuração de cada modelo; a validação escolhe o limiar de decisão de cada modelo; o teste só é aberto ao final. Separar essas escolhas da avaliação final evita estimativas otimistas \cite{varoquaux2023}.
 
-A divisão publicada do 31 CSD será refeita, pois contém fotografias do
-mesmo caso no treino e no teste. O agrupamento reduz esse risco de vazamento
-\cite{kapoor2023,roberts2017,varoquaux2023}.
+A divisão publicada do 31 CSD será refeita por grupos de fotografias
+relacionadas \cite{kapoor2023,roberts2017,varoquaux2023}.
 
 A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes do agrupamento e da deduplicação; as contagens finais, em grupos e em imagens por classe, serão registradas após a curadoria.
 
@@ -110,7 +109,7 @@ A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes d
 	\fonte{Autores. Proporções aplicadas às contagens por classe, com arredondamento que preserva os totais.}
 \end{table}
 
-As imagens do Derm1M que correspondam a fotografias da validação ou do teste serão retiradas, para evitar vazamento; na validação cruzada, saem também as relacionadas à dobra deixada de fora. Quanto à precisão do teste, pela aproximação normal \cite{hajiantilaki2014}, para sensibilidade de 0,80, o IC de 95\% tem semiamplitude de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; o teste terá, no máximo, cerca de 134 fotografias positivas, e o número de grupos será menor.
+As imagens do Derm1M que correspondam a fotografias da validação ou do teste serão retiradas; na validação cruzada, saem também as relacionadas à dobra deixada de fora. Quanto à precisão do teste, pela aproximação normal \cite{hajiantilaki2014}, para sensibilidade de 0,80, o IC de 95\% tem semiamplitude de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; o teste terá, no máximo, cerca de 134 fotografias positivas, e o número de grupos será menor.
 
 \section{Configuração do estudo e modelagem}
 \label{sec:configuracao-avaliacao-empirica}
@@ -157,7 +156,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 		\node[terminal] (ini) {INÍCIO};
 		\node[card, text width=4.2cm, below=of ini] (a1) {Reunir 31 CSD, \textit{Our Normal Skin}\\e Derm1M-Leprosy};
 		\node[card, text width=4.2cm, below=of a1] (a2) {Manter as fotografias clínicas e rotular\\(hanseníase ou não hanseníase)};
-		\node[card, text width=4.2cm, below=of a2] (a3) {Agrupar cópias, recortes\\e fotos da mesma lesão};
+		\node[card, text width=4.2cm, below=of a2] (a3) {Agrupar cópias e recortes\\da mesma fotografia};
 		\node[card, text width=4.2cm, below=of a3] (a4) {Aplicar a máscara da marca d'água\\em todas as fotografias};
 		\node[card, text width=4.2cm, below=of a4] (a5) {Dividir os grupos da base principal\\em treino, validação e teste (70/10/20)};
 
@@ -184,7 +183,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 		\draw[fluxo] (a4) -- (a5);
 		% desenvolvimento
 		\draw[fluxo] (a5.east) -- ++(5mm,0) |- (b1.west);
-		\node[rot, rotate=90] at ($(a5.east)+(5mm,12mm)$) {DESENVOLVIMENTO};
+		\node[rot, rotate=90] at ($(a5.east)+(5mm,24mm)$) {DESENVOLVIMENTO};
 		\draw[fluxo] (b1) -- (d1);
 		\draw[fluxo] (d1) -- node[rot, right=1pt] {SIM} (b2);
 		\draw[fluxo] (d1) -- node[rot, above] {NÃO} (nc);
@@ -409,13 +408,11 @@ A validade segue a classificação de \citeonline{wohlin2024} (construto, intern
 	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                       \\
 	\endfoot
 	\endlastfoot
-	\textbf{Vazamento por fotografias relacionadas} (interna): cópias e fotos da mesma lesão em partições diferentes inflariam o desempenho \cite{kapoor2023}.
-	                & Agrupamento por \textit{hash}, \textit{hash} perceptual e numeração do Atlas, e divisão por grupos; fotos da mesma pessoa não detectadas podem cair em grupos distintos. \\ \hline
 	\textbf{Pistas espúrias} (interna): marca d'água, formato ou resolução associados à fonte permitem prever a classe sem olhar a lesão \cite{geirhos2020}.
 	                & Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas.                                              \\ \hline
 	\textbf{Classe negativa parcial e rótulos sem confirmação clínica} (construto): a classe negativa cobre parte do diagnóstico diferencial, falta a forma indeterminada, e os rótulos do Derm1M vêm de legendas.
 	                & Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino.                                                  \\ \hline
-	\textbf{Ausência de validação externa} (externa): o teste é interno à base composta; o pré-treino do DINOv3 e do PanDerm-Base pode incluir imagens do Atlas ou do Derm1M.
+	\textbf{Ausência de validação externa} (externa): o teste é interno à base composta; o pré-treino do DINOv3 e do PanDerm-Base pode incluir imagens do Derm1M.
 	                & Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido.                               \\ \hline
 	\textbf{Tamanho do teste} (conclusão): com poucos grupos de hanseníase, os intervalos ficam largos e diferenças pequenas não se distinguem.
 	                & Semiamplitude esperada de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; denominadores sempre relatados.                                      \\ \hline
