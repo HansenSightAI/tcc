@@ -15,7 +15,8 @@
 	validação cruzada no desenvolvimento; apenas 2 declaram separar as imagens
 	por paciente, e só 1 testa em outra base, sem informar as classes testadas
 	nem demonstrar a presença da hanseníase. A acurácia e a sensibilidade são as
-	métricas mais relatadas, nenhum estudo reporta o desempenho por tom de pele,
+	métricas mais relatadas; não foram localizados resultados por tom de pele
+	nos textos principais analisados,
 	e as diferenças entre bases, classes e procedimentos impedem a comparação
 	numérica. Com base nessas lacunas, planejou-se, segundo o método empírico
 	\textit{Data Science} da \textit{Association for Computing Machinery Special
@@ -26,7 +27,7 @@
 	treino. As demais condições de pele e a pele normal compõem a classe
 	negativa. Serão incluídos um classificador trivial e a reimplementação adaptada de uma
 	abordagem da literatura, com partições por grupos de fotografias
-	relacionadas (70\% para treino, com validação cruzada em 5 dobras, 10\% para
+	relacionadas (70\% para treino, com validação cruzada por grupos, 10\% para
 	validação e 20\% para teste), acurácia balanceada como medida principal e
 	intervalos de confiança por \textit{bootstrap}. O estudo, retrospectivo e em
 	coleções públicas, será executado na segunda etapa da monografia.

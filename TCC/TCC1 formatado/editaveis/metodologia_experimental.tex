@@ -5,7 +5,7 @@
 % Mantém o espaçamento natural quando uma tabela passa para a página seguinte.
 \raggedbottom
 
-Neste capítulo é apresentado o planejamento de um estudo observacional, conduzido com o método empírico de ciência de dados, para avaliar o desempenho de modelos de fundação na identificação de hanseníase em fotografias de pele. O foco é a hanseníase: as fotografias de outras condições de pele e de pele normal entram apenas como classe negativa, necessária para ensinar o modelo a reconhecer a doença. Serão avaliados o DINOv3 (versões ViT-S, ViT-B e ConvNeXt-B) \cite{simeoni2025dinov3} e o PanDerm-Base, versão menor de um modelo de fundação dermatológico \cite{yan2025panderm}, comparados a duas linhas de base: um classificador trivial e a reimplementação adaptada da abordagem de \citeonline{lima2023dissertacao}.
+Neste capítulo é apresentado o planejamento de um estudo observacional, conduzido com o método empírico de ciência de dados, para avaliar o desempenho de modelos de fundação na identificação de hanseníase em fotografias de pele. Imagens de hanseníase compõem a classe positiva, enquanto outras condições e pele normal compõem a classe negativa. O protocolo compara os modelos com um classificador trivial e a reimplementação adaptada da abordagem de \citeonline{lima2023dissertacao}.
 
 \section{Oportunidade e aplicabilidade do método empírico}
 \label{sec:oportunidade-aplicabilidade}
@@ -29,7 +29,7 @@ Visando responder à questão principal de pesquisa do trabalho, apresentada na 
 \footnotesize
 \SingleSpacing
 \begin{longtable}{|>{\raggedright\arraybackslash}p{6.2cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
-	\caption{Questões do estudo e métricas que as respondem}\label{tab:gqm-questoes-metricas}                                                                                                                       \\
+	\caption[Questões e métricas do estudo]{Questões do estudo e métricas que as respondem}\label{tab:gqm-questoes-metricas}                                                                                        \\
 	\hline
 	\textbf{Questão} & \textbf{Métricas}                                                                                                                                                                            \\ \hline
 	\endfirsthead
@@ -81,15 +81,17 @@ Uma auditoria de formato e de resolução por classe e fonte será feita porque,
 \subsection{Partições e unidade de agrupamento}
 \label{subsec:particoes}
 
-A base principal será dividida em treino (70\%), validação (10\%) e teste (20\%), por grupos de fotografias relacionadas, com estratificação por classe e semente fixa; as listas serão salvas antes do treino. A validação cruzada, com cinco dobras, ocorre dentro do treino e escolhe a configuração de cada modelo; a validação escolhe o limiar de decisão de cada modelo; o teste só é aberto ao final. Separar essas escolhas da avaliação final evita estimativas otimistas \cite{varoquaux2023}.
+A base principal será dividida em treino (70\%), validação (10\%) e teste (20\%), por grupos de fotografias relacionadas, com estratificação por classe e semente fixa; as listas serão salvas antes do treino. A validação cruzada por grupos ocorre dentro do treino e escolhe a configuração de cada modelo; a validação escolhe o limiar de decisão de cada modelo; o teste só é aberto ao final. Separar essas escolhas da avaliação final evita estimativas otimistas \cite{varoquaux2023}.
 
-A divisão é por grupos, e não por fotografia, por causa do vazamento observado na divisão publicada do 31 CSD, com fotografias do mesmo caso nos dois lados. Quando fotografias relacionadas ficam em partições diferentes, o modelo é avaliado em imagens quase iguais às do treino, e o desempenho é superestimado \cite{kapoor2023,roberts2017,varoquaux2023}.
+A divisão publicada do 31 CSD será refeita, pois contém fotografias do
+mesmo caso no treino e no teste. O agrupamento reduz esse risco de vazamento
+\cite{kapoor2023,roberts2017,varoquaux2023}.
 
 A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes do agrupamento e da deduplicação; as contagens finais, em grupos e em imagens por classe, serão registradas após a curadoria.
 
 \begin{table}[H]
 	\centering
-	\caption{Estimativa de imagens por partição, antes do agrupamento e da deduplicação}
+	\caption[Estimativa de imagens por partição]{Estimativa de imagens por partição, antes do agrupamento e da deduplicação}
 	\label{tab:particoes-estudo}
 	\begingroup
 	\footnotesize
@@ -212,7 +214,7 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 
 \begin{table}[!htbp]
 	\centering
-	\caption{Modelos previstos e suas abordagens de adaptação}
+	\caption[Modelos e adaptação]{Modelos previstos e suas abordagens de adaptação}
 	\label{tab:modelos-avaliados}
 	\footnotesize
 	\SingleSpacing
@@ -244,7 +246,14 @@ O aumento de dados (\textit{data augmentation}), prática usual em classificaç�
 \subsection{Procedimento do estudo e validação cruzada}
 \label{subsec:procedimento-validacao}
 
-A validação cruzada escolhe a configuração de cada modelo dentro do treino \cite{raschka2018,varoquaux2023}. O treino é dividido em cinco dobras; o modelo é treinado em quatro e avaliado na quinta, e a rodada se repete até que cada dobra tenha sido deixada de fora uma vez; vence a configuração de maior AUC média nas dobras. As dobras são por grupos: cada uma recebe grupos inteiros de fotografias relacionadas, para que a mesma pessoa ou lesão não esteja no treino e na avaliação da mesma rodada, enquanto \citeonline{lima2023dissertacao} não declara separação por paciente. Somente o treino de cada rodada recebe o Derm1M elegível e, nos modelos de fundação, o aumento de dados. Lima passa pelas mesmas dobras apenas para registrar a AUC, pois sua configuração é fixa. Se alguma dobra tiver menos de 20 grupos positivos, serão usadas três dobras para todas as abordagens, para que cada dobra tenha casos positivos suficientes para estimar a AUC. Após a seleção, cada modelo é retreinado com a configuração escolhida (Algoritmo~\ref{alg:procedimento-experimental}).
+A configuração de cada modelo será escolhida pela maior AUC média na
+validação cruzada dentro do treino \cite{raschka2018,varoquaux2023}. Cada grupo
+identificado permanece em uma única dobra. Serão cinco dobras; se alguma
+tiver menos de 20 grupos positivos, serão usadas três para todas as abordagens.
+Somente o treino de cada rodada recebe o Derm1M elegível e, nos modelos de
+fundação, o aumento de dados. Lima passa pelas mesmas dobras apenas para
+registrar a AUC, pois sua configuração é fixa. O Algoritmo~\ref{alg:procedimento-experimental}
+detalha a seleção, o retreino e a avaliação.
 
 \begin{algorithm}[!t]
 	\caption{Treinamento, seleção e avaliação dos classificadores}
@@ -298,6 +307,7 @@ A validação cruzada escolhe a configuração de cada modelo dentro do treino \
 		\State \var{escore}[Lima] $\gets$ \Call{Lima}{\var{treino\_final}, \var{sementes}} \Comment{SMOTE só no treino; sem aumento}
 		\State \var{limiares}[Lima] $\gets$ \Call{EscolherLimiar}{\var{escore}[Lima], \var{validacao}}
 		\State \var{escore}[trivial] $\gets$ prevalência de hanseníase em \var{treino\_final} \Comment{classe majoritária}
+		\State \var{limiares}[trivial] $\gets$ 0,5 \Comment{predição constante da classe majoritária}
 		\State \Call{Registrar}{modelos, escores e limiares} \Comment{antes de abrir o teste}
 		\Statex \textit{Avaliação única no teste reservado}
 		\ForAll{\var{abordagem} entre os modelos de fundação, Lima e o trivial}
@@ -317,7 +327,7 @@ Os hiperparâmetros serão escolhidos por busca em grade, uma das formas de sele
 
 \begin{table}[!htbp]
 	\centering
-	\caption{Hiperparâmetros buscados e fixados nos modelos de fundação}
+	\caption[Hiperparâmetros dos modelos]{Hiperparâmetros buscados e fixados nos modelos de fundação}
 	\label{tab:grade-hiperparametros}
 	\begingroup
 	\footnotesize
@@ -336,7 +346,14 @@ Os hiperparâmetros serão escolhidos por busca em grade, uma das formas de sele
 	\fonte{Autores. Blocos numerados da entrada para a saída. A linha de base de Lima mantém a configuração original (Tabela~\ref{tab:modelos-avaliados}).}
 \end{table}
 
-Na busca, que usa uma semente (180 execuções), a AUC é medida na dobra deixada de fora após cada época. O treino para após cinco épocas sem melhora ou ao atingir 30, e se registra a primeira época com a melhor AUC em cada dobra; empates são desfeitos pela menor taxa de aprendizado e, persistindo, por menos blocos descongelados. O retreino parte dos pesos pré-treinados, usa todo o treino acrescido do Derm1M elegível, dura a mediana dessas épocas e se repete com três sementes, para mostrar e reduzir a variação do treinamento \cite{bouthillier2021}. O escore final é a média das três execuções, e a variação é relatada como média $\pm$ desvio padrão das execuções individuais.
+A busca usa uma semente e exige 180 execuções com cinco dobras ou 108 com
+três. A AUC é medida na dobra deixada de fora após cada época. O treino para
+após cinco épocas sem melhora ou ao atingir 30; registra-se a primeira época
+de melhor AUC. Empates entre configurações são desfeitos pela menor taxa de
+aprendizado e, depois, por menos blocos descongelados. O retreino parte dos
+pesos pré-treinados e dura a mediana das melhores épocas. As três sementes e
+a média dos escores reduzem a variação do treinamento \cite{bouthillier2021};
+as métricas individuais serão relatadas como média $\pm$ desvio padrão.
 
 Em seguida, a validação (10\%) definirá um limiar por modelo: o de maior especificidade entre os pontos com sensibilidade de pelo menos 0,90. O valor de 0,90 é uma meta adotada neste protocolo, coerente com o uso em triagem, que privilegia a detecção dos casos ao custo de mais falsos positivos, e corresponde ao uso pretendido (Seção~\ref{sec:oportunidade-aplicabilidade}); como o limiar é escolhido em outra partição, a sensibilidade no teste pode ficar abaixo de 0,90. Se nenhum ponto atingir 0,90, será usado o de maior sensibilidade, com o registro da meta não alcançada.
 
@@ -351,7 +368,7 @@ Seguindo \citeonline{wohlin2024}, os instrumentos são o inventário (Subseção
 \subsection{Infraestrutura de hardware e software}
 \label{subsec:infraestrutura}
 
-O treinamento e a inferência serão executados no Google Colab Pro, com placa gráfica NVIDIA A100 e 51 GB de memória RAM; versões e equipamento serão relatados com os resultados. As ferramentas são Python 3, PyTorch e timm, scikit-learn e imbalanced-learn, ImageHash e OpenCV (\textit{hashes} perceptuais), NumPy, pandas, Pillow, Matplotlib, Git e GitHub. As sementes serão fixadas e as opções determinísticas do PyTorch ativadas quando disponíveis. O volume previsto é de 180 execuções de validação cruzada, 12 retreinos e a linha de base de Lima, ou 10 a 30 horas de A100, a confirmar no piloto.
+O treinamento e a inferência serão executados no Google Colab Pro, com placa gráfica NVIDIA A100 e 51 GB de memória RAM; versões e equipamento serão relatados com os resultados. As ferramentas são Python 3, PyTorch e timm, scikit-learn e imbalanced-learn, ImageHash e OpenCV (\textit{hashes} perceptuais), NumPy, pandas, Pillow, Matplotlib, Git e GitHub. As sementes serão fixadas e as opções determinísticas do PyTorch ativadas quando disponíveis. O volume previsto é de 180 execuções de validação cruzada (108 se forem três dobras), 12 retreinos e a linha de base de Lima, ou 10 a 30 horas de A100, a confirmar no piloto.
 
 \section{Medidas de desempenho e análise dos resultados}
 \label{sec:medidas-avaliacao-empirica}
@@ -365,7 +382,10 @@ A medida principal será a acurácia balanceada (\metrica{M11}), média entre a 
 \label{subsec:justificativa-estatisticas}
 \label{subsec:alem-valores-unicos}
 
-Os IC de 95\% das métricas e do $\Delta$ virão de \textit{bootstrap} por grupos, com 2.000 reamostragens estratificadas por classe e percentis, que preserva os grupos de fotografias relacionadas \cite{pang2023clusterbootstrap}. O limiar parte da meta de sensibilidade de pelo menos 0,90 adotada no protocolo, que prioriza não perder casos, e escolhe entre os pontos que a atingem o de maior especificidade. A meta e a regra de seleção do limiar são escolhas deste protocolo.
+Os IC de 95\% das métricas e do $\Delta$ serão calculados por \textit{bootstrap}
+por grupos, com 2.000 reamostragens estratificadas por classe e percentis,
+preservando a dependência entre fotografias relacionadas \cite{pang2023clusterbootstrap}.
+As comparações com Lima usarão as mesmas reamostragens, conforme a Q2.
 
 \subsection{Ameaças à validade}
 \label{sec:validade-avaliacao-empirica}
@@ -378,7 +398,7 @@ A validade segue a classificação de \citeonline{wohlin2024} (construto, intern
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{7.4cm}|}
-	\caption{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                                                                                             \\
+	\caption[Ameaças à validade e medidas previstas]{Principais ameaças à validade e medidas previstas}\label{tab:ameacas}                                                                     \\
 	\hline
 	\textbf{Ameaça} & \textbf{Mitigação ou limite}                                                                                                                                             \\ \hline
 	\endfirsthead

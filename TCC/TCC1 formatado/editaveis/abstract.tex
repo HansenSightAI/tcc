@@ -15,8 +15,8 @@
 		them with cross-validation during development; only 2 report separating
 		images by patient, and only 1 tests on another dataset, without reporting
 		the classes tested or demonstrating the presence of leprosy. Accuracy and
-		sensitivity are the most reported metrics, no study reports performance by
-		skin tone, and differences in datasets, classes, and procedures prevent
+		sensitivity are the most reported metrics; no skin-tone-stratified results
+		were found in the main texts analyzed, and differences in datasets, classes, and procedures prevent
 		numerical comparison. Based on these gaps, a study was planned following
 		the empirical method \textit{Data Science} of the Association for Computing
 		Machinery Special Interest Group on Software Engineering (ACM SIGSOFT),
@@ -26,7 +26,7 @@
 		used only for training. The other skin conditions and normal skin form the
 		negative class. A trivial classifier and an adapted reimplementation of an approach from
 		the literature will be included, with partitions by groups of related
-		photographs (70\% for training, with 5-fold cross-validation, 10\% for
+		photographs (70\% for training, with group cross-validation, 10\% for
 		validation, and 20\% for testing), balanced accuracy as the primary
 		measure, and bootstrap confidence intervals. The study, retrospective and
 		on public collections, will be carried out in the second stage of this monograph.

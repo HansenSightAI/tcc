@@ -61,8 +61,8 @@ termos usados na busca.
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{2.0cm}|>{\footnotesize\raggedright\arraybackslash}p{4.5cm}|>{\footnotesize\raggedright\arraybackslash}p{5.8cm}|}
-	\caption{Componentes do modelo PICOC adaptado e termos de busca}\label{tab:picoc-termos}                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \\
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{2.0cm}|>{\footnotesize\raggedright\arraybackslash}p{3.0cm}|>{\footnotesize\raggedright\arraybackslash}p{7.3cm}|}
+	\caption[Componentes e termos do PICOC]{Componentes do modelo PICOC adaptado e termos de busca}\label{tab:picoc-termos}                                                                                                                                                                                                                                                                                                                                                                                                                                                                        \\
 	\hline
 	\textbf{Componente}                          & \textbf{Termo central}        & \textbf{O que abrange}                                                                           & \textbf{Sinônimos e termos relacionados}                                                                                                                                                                                                                                                                                                                                      \\ \hline
 	\endfirsthead
@@ -73,32 +73,26 @@ termos usados na busca.
 	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            \\
 	\endfoot
 	\endlastfoot
-	\textbf{População} (\textit{Population})     & \textit{Computer Vision} / IA & Técnicas investigadas: visão computacional, IA, redes neurais, aprendizado de máquina e profundo & \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*}                                                                                                                                                                                                           \\ \hline
-	\textbf{Intervenção} (\textit{Intervention}) & Modelos de aprendizado        & Arquiteturas, algoritmos e estratégias de aprendizado aplicados às imagens                       &
+	\textbf{População} (\textit{Population})     & \textit{Computer Vision} / IA & Técnicas de análise de imagens & \textit{artificial intelligence}, \textit{CNN}, \textit{convolutional neural network*}, \textit{deep learning}, \textit{machine learning}, \textit{neural network*}                                                                                                                                                                                                           \\ \hline
+	\textbf{Intervenção} (\textit{Intervention}) & Modelos de aprendizado        & Arquiteturas e estratégias de aprendizado                       &
 	\textit{Machine Learning Models}, \textit{Attention U-Net}, \textit{capsule network*}, \textit{ConvNeXt*}, \textit{DenseNet*}, \textit{EfficientNet*}, \textit{MedSAM}, \textit{multi-task learning}, \textit{ResNet*}, \textit{ResUNet}, \textit{SAM3}, \textit{Segment Anything Model}, \textit{self-supervised learning}, \textit{semi-supervised learning}, \textit{supervised learning}, \textit{Swin Transformer*}, \textit{transfer learning}, \textit{U-Net}, \textit{UNet}, \textit{unsupervised learning}, \textit{Vision Transformer*}, \textit{ViT} \\ \hline
-	\textbf{Comparação} (\textit{Comparison})    & Não aplicável                 & Revisão exploratória, sem grupo de controle nem modelo de referência                             & ---                                                                                                                                                                                                                                                                                                                                                                           \\ \hline
-	\textbf{Resultado} (\textit{Outcome})        & Desempenho e métricas         & Métricas de desempenho e tarefas de detecção, classificação ou segmentação                       &
+	\textbf{Comparação} (\textit{Comparison})    & Não aplicável                 & Sem comparador fixado na revisão                             & ---                                                                                                                                                                                                                                                                                                                                                                           \\ \hline
+	\textbf{Resultado} (\textit{Outcome})        & Desempenho e métricas         & Medidas e tarefas de avaliação                       &
 	\textit{Performance}, \textit{accuracy}, \textit{AUC}, \textit{classification}, \textit{detection}, \textit{diagnosis}, \textit{evaluation}, \textit{F1 score}, \textit{F1-score}, \textit{identification}, \textit{precision}, \textit{recall}, \textit{recognition}, \textit{ROC-AUC}, \textit{segmentation}, \textit{sensitivity}, \textit{specificity}                                                                                                                                                                                                      \\ \hline
-	\textbf{Contexto} (\textit{Context})         & Hanseníase                    & Hanseníase e análise de lesões cutâneas                                                          & \textit{Leprosy}, \textit{Hansen disease}, \textit{hanseniasis}, \textit{Hansen's disease}, \textit{skin lesion classification}, \textit{skin lesion segmentation}                                                                                                                                                                                                            \\ \hline
+	\textbf{Contexto} (\textit{Context})         & Hanseníase                    & Doença e manifestações cutâneas                                                          & \textit{Leprosy}, \textit{Hansen disease}, \textit{hanseniasis}, \textit{Hansen's disease}, \textit{skin lesion classification}, \textit{skin lesion segmentation}                                                                                                                                                                                                            \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
 Os termos de cada componente foram unidos por \texttt{OR}, e os quatro
-componentes aplicáveis, por \texttt{AND}. A Tabela~\ref{tab:picoc-termos}
-reproduz os termos do \textit{prompt} enviado ao Consensus
-(Quadro~\ref{qua:prompt-consensus}); a \textit{string} executada na Scopus,
-com os campos e filtros registrados no relatório PRISMA do Evidentia,
-acrescenta ao bloco de intervenção os termos \textit{active learning},
-\textit{CapsNet}, \textit{contrastive learning}, \textit{ensemble learning},
-\textit{Faster R-CNN}, \textit{federated learning}, \textit{LSTM},
-\textit{Mask R-CNN}, \textit{MobileNet*}, \textit{RNN} e \textit{YOLO*}:
+componentes aplicáveis, por \texttt{AND}. A string abaixo é derivada
+da Tabela~\ref{tab:picoc-termos}, com a sintaxe e os filtros da Scopus.
 
 \begin{lstlisting}[frame=single,basicstyle=\scriptsize\ttfamily,columns=fullflexible,upquote=true,xleftmargin=0.03\linewidth,xrightmargin=0.03\linewidth]
 TITLE-ABS-KEY(
 ("Computer Vision" OR "artificial intelligence" OR "CNN" OR "convolutional neural network*" OR "deep learning" OR "machine learning" OR "neural network*")
 AND
-("Machine Learning Models" OR "active learning" OR "Attention U-Net" OR "CapsNet" OR "capsule network*" OR "contrastive learning" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "ensemble learning" OR "Faster R-CNN" OR "federated learning" OR "LSTM" OR "Mask R-CNN" OR "MedSAM" OR "MobileNet*" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "RNN" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT" OR "YOLO*")
+("Machine Learning Models" OR "Attention U-Net" OR "capsule network*" OR "ConvNeXt*" OR "DenseNet*" OR "EfficientNet*" OR "MedSAM" OR "multi-task learning" OR "ResNet*" OR "ResUNet" OR "SAM3" OR "Segment Anything Model" OR "self-supervised learning" OR "semi-supervised learning" OR "supervised learning" OR "Swin Transformer*" OR "transfer learning" OR "U-Net" OR "UNet" OR "unsupervised learning" OR "Vision Transformer*" OR "ViT")
 AND
 ("performance" OR "accuracy" OR "AUC" OR "classification" OR "detection" OR "diagnosis" OR "evaluation" OR "F1 score" OR "F1-score" OR "identification" OR "precision" OR "recall" OR "recognition" OR "ROC-AUC" OR "segmentation" OR "sensitivity" OR "specificity")
 AND
@@ -110,22 +104,15 @@ AND ( LIMIT-TO ( SUBJAREA,"COMP" ) OR LIMIT-TO ( SUBJAREA,"ENGI" ) )
 AND ( LIMIT-TO ( LANGUAGE,"English" ) OR LIMIT-TO ( LANGUAGE,"Portuguese" ) )
 \end{lstlisting}
 
-A \textit{string} retornou 1.342 artigos na Scopus. Esse volume não decorre
-da escassez de estudos sobre hanseníase, e sim da própria formulação: o
-bloco de contexto inclui \textit{skin lesion classification} e
-\textit{skin lesion segmentation}, que recuperam a literatura geral de
-lesões de pele, em sua maioria sem hanseníase, e o bloco de intervenção
-reúne termos genéricos de aprendizado de máquina. Os filtros de área
-(\textit{Computer Science} e \textit{Engineering}) e de tipo de fonte (só
-periódicos) restringiram o retorno de forma enviesada, pois tendem a excluir
-periódicos de saúde e as conferências, onde estão vários dos estudos incluídos. Diante desse retorno, a busca na Scopus foi substituída pela
-busca assistida, e seus resultados não alimentaram a triagem. Os filtros
-(Tabela~\ref{tab:protocolo-busca}) valeram para a busca na Scopus; o
-\textit{prompt} enviado ao Consensus e ao Claude não os continha. O limite
-inicial de 2020 (\criterio{CE02}) se justifica porque as técnicas de aprendizado profundo
-usadas hoje em imagens médicas são recentes, porque o \textit{Vision
-	Transformer} foi publicado em 2020 \cite{dosovitskiy2020} e porque a revisão
-busca o estado da arte.
+A busca na Scopus retornou 1.342 registros, muitos deles sobre lesões de
+pele sem relação com hanseníase, dificultando a identificação dos trabalhos
+pertinentes. Optou-se pela busca assistida com Consensus e Claude; os
+resultados da Scopus não alimentaram a triagem. Os termos gerais do bloco de
+contexto ampliaram o retorno, enquanto os filtros de área e de periódico
+limitaram a cobertura de publicações de saúde e conferências. Esses filtros
+valeram apenas para a Scopus, não para o prompt. O limite inicial de 2020
+(\criterio{CE02}) delimita a literatura recente; o Vision Transformer, por exemplo,
+foi publicado nesse ano \cite{dosovitskiy2020}.
 
 No Consensus, buscador de literatura científica baseado em IA, o
 \textit{prompt} reuniu em inglês a questão principal, as questões secundárias e
@@ -208,6 +195,7 @@ Dos 27 registros lidos na íntegra, 24 foram incluídos e três foram excluídos
 	\fonte{Autores.}
 \end{figure}
 
+\FloatBarrier
 \section{Resultados da revisão}
 \label{sec:resultados-revisao}
 
@@ -228,52 +216,52 @@ das contagens desta seção.
 \SingleSpacing
 \setlength{\tabcolsep}{1.5pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{longtable}{|l|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}p{3.45cm}|>{\raggedright\arraybackslash}p{1.5cm}|l|>{\raggedright\arraybackslash}p{2.3cm}|}
+\begin{longtable}{|l|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{8.0cm}|>{\raggedright\arraybackslash}p{2.1cm}|l|}
 	\caption[Estudos inclu\'idos na revis\~ao, com identificador (ID)]{Estudos inclu\'idos na revis\~ao (n = 24), com identificador (ID). Grupos: A, estudo prim\'ario; B, estudo secund\'ario}\label{tab:estudos-incluidos}                                                                                                                                                                                                                                                                                                                   \\ \hline
-	\textbf{ID}                   & \textbf{Publicação}                & \textbf{T\'itulo}                                                                                                                                                                                                   & \textbf{Ve\'iculo}                                                                                 & \textbf{Tipo}     & \textbf{Gr.} & \textbf{DOI}                                                                                            \\ \hline
+	\textbf{ID} & \textbf{Publicação} & \textbf{T\'itulo} & \textbf{Tipo} & \textbf{Gr.} \\ \hline
 	\endfirsthead
-	\multicolumn{7}{l}{\scriptsize\textit{Tabela~\ref{tab:estudos-incluidos} (continua\c{c}\~ao)}}                                                                                                                                                                                                                                                                                                                                                                                                                                             \\ \hline
-	\textbf{ID}                   & \textbf{Publicação}                & \textbf{T\'itulo}                                                                                                                                                                                                   & \textbf{Ve\'iculo}                                                                                 & \textbf{Tipo}     & \textbf{Gr.} & \textbf{DOI}                                                                                            \\ \hline
+	\multicolumn{5}{l}{\scriptsize\textit{Tabela~\ref{tab:estudos-incluidos} (continua\c{c}\~ao)}}                                                                                                                                                                                                                                                                                                                                                                                                                                             \\ \hline
+	\textbf{ID} & \textbf{Publicação} & \textbf{T\'itulo} & \textbf{Tipo} & \textbf{Gr.} \\ \hline
 	\endhead
 
-	\multicolumn{7}{r}{\scriptsize\textit{continua na pr\'oxima p\'agina}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \\
+	\multicolumn{5}{r}{\scriptsize\textit{continua na pr\'oxima p\'agina}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                     \\
 	\endfoot
 
 	\endlastfoot
-	\hypertarget{estudo:E01}{}E01 & \citeonline{fernandes2024}         & Artificial Intelligence on Diagnostic Aid of Leprosy: A Systematic Literature Review                                                                                                                                & Journal of Clinical Medicine                                                                       & Revista           & B            & \href{https://doi.org/10.3390/jcm13010180}{\nolinkurl{10.3390/jcm13010180}}                             \\ \hline
-	\hypertarget{estudo:E02}{}E02 & \citeonline{andrade2025}           & On the usage of artificial intelligence in leprosy care: A systematic literature review                                                                                                                             & PLOS Computational Biology                                                                         & Revista           & B            & \href{https://doi.org/10.1371/journal.pcbi.1012550}{\nolinkurl{10.1371/journal.pcbi.1012550}}           \\ \hline
-	\hypertarget{estudo:E03}{}E03 & \citeonline{deps2024}              & The potential role of artificial intelligence in the clinical management of Hansen's disease (leprosy)                                                                                                              & Frontiers in Medicine                                                                              & Revista           & B            & \href{https://doi.org/10.3389/fmed.2024.1338598}{\nolinkurl{10.3389/fmed.2024.1338598}}                 \\ \hline
-	\hypertarget{estudo:E04}{}E04 & \citeonline{deps2026}              & Independent assessment of the WHO Skin Neglected Tropical Diseases application for leprosy detection                                                                                                                & Revista Panamericana de Salud Pública                                                              & Revista           & A            & \href{https://doi.org/10.26633/RPSP.2026.40}{\nolinkurl{10.26633/RPSP.2026.40}}                         \\ \hline
-	\hypertarget{estudo:E05}{}E05 & \citeonline{yotsu2023}             & Deep learning for AI-based diagnosis of skin-related neglected tropical diseases: A pilot study                                                                                                                     & PLOS Neglected Tropical Diseases                                                                   & Revista           & A            & \href{https://doi.org/10.1371/journal.pntd.0011230}{\nolinkurl{10.1371/journal.pntd.0011230}}           \\ \hline
-	\hypertarget{estudo:E06}{}E06 & \citeonline{jitendra2024deep}      & Deep Semantic Segmentation Assisted Region-of-Interest Sensitive Deep Spatio-Textural Feature Learning Framework for Leprosy Detection and Classification                                                           & SN Computer Science                                                                                & Revista           & A            & \href{https://doi.org/10.1007/s42979-024-03054-2}{\nolinkurl{10.1007/s42979-024-03054-2}}               \\ \hline
-	\hypertarget{estudo:E07}{}E07 & \citeonline{nyatte2022}            & Optimized real-time diagnosis of neglected tropical diseases by automatic recognition of skin lesions                                                                                                               & Informatics in Medicine Unlocked                                                                   & Revista           & A            & \href{https://doi.org/10.1016/j.imu.2022.101078}{\nolinkurl{10.1016/j.imu.2022.101078}}                 \\ \hline
-	\hypertarget{estudo:E08}{}E08 & \citeonline{goswami2026}           & Unveiling leprosy through machines: a review of artificial intelligence in a neglected tropical disease                                                                                                             & Portuguese Journal of Dermatology and Venereology                                                  & Revista           & B            & \href{https://doi.org/10.24875/PJDV.25000080}{\nolinkurl{10.24875/PJDV.25000080}}                       \\ \hline
-	\hypertarget{estudo:E09}{}E09 & \citeonline{prayitno2026}          & Utilization of digital health in the screening, diagnosis, and management of Morbus Hansen                                                                                                                          & Malahayati International Journal of Nursing and Health Science                                     & Revista           & B            & \href{https://doi.org/10.33024/minh.v9i4.3415}{\nolinkurl{10.33024/minh.v9i4.3415}}                     \\ \hline
-	\hypertarget{estudo:E10}{}E10 & \citeonline{ahikpa2025}            & A Machine Learning-Based Diagnosis of Leprosy: Study                                                                                                                                                                & 2025 IEEE International Conference on Emerging Trends in Computing and Communication (ETCOM)       & Conferência       & B            & \href{https://doi.org/10.1109/ETCOM66606.2025.11436464}{\nolinkurl{10.1109/ETCOM66606.2025.11436464}}   \\ \hline
-	\hypertarget{estudo:E11}{}E11 & \citeonline{barbieri2022}          & Reimagining leprosy elimination with AI analysis of a combination of skin lesion images with demographic and clinical data                                                                                          & The Lancet Regional Health -- Americas                                                             & Revista           & A            & \href{https://doi.org/10.1016/j.lana.2022.100192}{\nolinkurl{10.1016/j.lana.2022.100192}}               \\ \hline
-	\hypertarget{estudo:E12}{}E12 & \citeonline{baweja2023}            & Leprosy Diagnosis using Explainable Artificial Intelligence Techniques                                                                                                                                              & 2023 International Conference on Sustainable Computing and Data Communication Systems (ICSCDS)     & Conferência       & A            & \href{https://doi.org/10.1109/ICSCDS56580.2023.10104958}{\nolinkurl{10.1109/ICSCDS56580.2023.10104958}} \\ \hline
-	\hypertarget{estudo:E13}{}E13 & \citeonline{pons2026}              & The World Health Organization skin neglected tropical diseases app: A dynamic capacity-building training tool enhanced with artificial intelligence                                                                 & Journal of Investigative Dermatology                                                               & Revista           & A            & \href{https://doi.org/10.1016/j.jid.2026.03.043}{\nolinkurl{10.1016/j.jid.2026.03.043}}                 \\ \hline
-	\hypertarget{estudo:E14}{}E14 & \citeonline{innocent2026}          & Explainable AI for differential diagnosis of skin-manifesting neglected tropical diseases (NTDS) in darker skin tones                                                                                               & BMC Artificial Intelligence                                                                        & Revista           & B            & \href{https://doi.org/10.1186/s44398-026-00033-w}{\nolinkurl{10.1186/s44398-026-00033-w}}               \\ \hline
-	\hypertarget{estudo:E15}{}E15 & \citeonline{beesetty2023}          & Leprosy Skin Lesion Detection: An AI Approach Using Few Shot Learning in a Small Clinical Dataset                                                                                                                   & Indian Journal of Leprosy                                                                          & Revista           & A            & não informado na fonte                                                                                  \\ \hline
-	\hypertarget{estudo:E16}{}E16 & \citeonline{jitendra2024heuristic} & Heuristic Segmentation Assisted Deep-Spatial Feature Learning Model for Leprosy Detection                                                                                                                           & SN Computer Science                                                                                & Revista           & A            & \href{https://doi.org/10.1007/s42979-024-03053-3}{\nolinkurl{10.1007/s42979-024-03053-3}}               \\ \hline
-	\hypertarget{estudo:E17}{}E17 & \citeonline{gawali2024}            & Enhancing Diagnosis of Infectious Skin Disease: A Professional Approach using Deep Learning for Leprosy Detection                                                                                                   & 2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT) & Conferência       & A            & \href{https://doi.org/10.1109/ICCCNT61001.2024.10725616}{\nolinkurl{10.1109/ICCCNT61001.2024.10725616}} \\ \hline
-	\hypertarget{estudo:E18}{}E18 & \citeonline{yotsu2025}             & Harnessing artificial intelligence for skin-related neglected tropical diseases (skin NTDs): opportunities, challenges and future directions                                                                        & International Health                                                                               & Revista           & B            & \href{https://doi.org/10.1093/inthealth/ihaf068}{\nolinkurl{10.1093/inthealth/ihaf068}}                 \\ \hline
-	\hypertarget{estudo:E19}{}E19 & \citeonline{sanchez2024}           & CO2Wounds-V2: Extended Chronic Wounds Dataset from Leprosy Patients                                                                                                                                                 & 2024 IEEE International Conference on Image Processing (ICIP)                                      & Conferência       & A            & \href{https://doi.org/10.1109/ICIP51287.2024.10647641}{\nolinkurl{10.1109/ICIP51287.2024.10647641}}     \\ \hline
-	\hypertarget{estudo:E20}{}E20 & \citeonline{mehta2026}             & Integrative Image Processing Framework for Enhanced Detection of Leprosy-Associated Chronic Wounds                                                                                                                  & The International Journal of Lower Extremity Wounds                                                & Revista           & A            & \href{https://doi.org/10.1177/15347346251412645}{\nolinkurl{10.1177/15347346251412645}}                 \\ \hline
-	\hypertarget{estudo:E21}{}E21 & \citeonline{eita2025}              & A trustworthy and explainable deep learning framework for skin lesion detection in smart dermatology                                                                                                                & Engineering Applications of Artificial Intelligence                                                & Revista           & A            & \href{https://doi.org/10.1016/j.engappai.2025.111594}{\nolinkurl{10.1016/j.engappai.2025.111594}}       \\ \hline
-	\hypertarget{estudo:E22}{}E22 & \citeonline{jaikishore2021}        & AI Driven Edge Device for Screening Skin Lesion and Its Severity in Peripheral Communities                                                                                                                          & 2021 IEEE 18th India Council International Conference (INDICON)                                    & Conferência       & A            & \href{https://doi.org/10.1109/INDICON52576.2021.9691666}{\nolinkurl{10.1109/INDICON52576.2021.9691666}} \\ \hline
-	\hypertarget{estudo:E23}{}E23 & \citeonline{banerjee2023}          & Skin Diseases Detection Using LBP and WLD: An Ensembling Approach                                                                                                                                                   & SN Computer Science                                                                                & Revista           & A            & \href{https://doi.org/10.1007/s42979-023-02395-8}{\nolinkurl{10.1007/s42979-023-02395-8}}               \\ \hline
-	\hypertarget{estudo:E24}{}E24 & \citeonline{lima2024skin}          & Skin Cancer and Hansen's Disease Diagnosis                                                                                                                                                                          & \textit{Biomedical Imaging: Principles and Advancements} (CRC Press)                               & Capítulo de livro & A            & \href{https://doi.org/10.1201/9781003359418-12}{\nolinkurl{10.1201/9781003359418-12}}                   \\ \hline
+	\hypertarget{estudo:E01}{}E01 & \citeonline{fernandes2024} & Artificial Intelligence on Diagnostic Aid of Leprosy: A Systematic Literature Review & Revista & B \\ \hline
+	\hypertarget{estudo:E02}{}E02 & \citeonline{andrade2025} & On the usage of artificial intelligence in leprosy care: A systematic literature review & Revista & B \\ \hline
+	\hypertarget{estudo:E03}{}E03 & \citeonline{deps2024} & The potential role of artificial intelligence in the clinical management of Hansen's disease (leprosy) & Revista & B \\ \hline
+	\hypertarget{estudo:E04}{}E04 & \citeonline{deps2026} & Independent assessment of the WHO Skin Neglected Tropical Diseases application for leprosy detection & Revista & A \\ \hline
+	\hypertarget{estudo:E05}{}E05 & \citeonline{yotsu2023} & Deep learning for AI-based diagnosis of skin-related neglected tropical diseases: A pilot study & Revista & A \\ \hline
+	\hypertarget{estudo:E06}{}E06 & \citeonline{jitendra2024deep} & Deep Semantic Segmentation Assisted Region-of-Interest Sensitive Deep Spatio-Textural Feature Learning Framework for Leprosy Detection and Classification & Revista & A \\ \hline
+	\hypertarget{estudo:E07}{}E07 & \citeonline{nyatte2022} & Optimized real-time diagnosis of neglected tropical diseases by automatic recognition of skin lesions & Revista & A \\ \hline
+	\hypertarget{estudo:E08}{}E08 & \citeonline{goswami2026} & Unveiling leprosy through machines: a review of artificial intelligence in a neglected tropical disease & Revista & B \\ \hline
+	\hypertarget{estudo:E09}{}E09 & \citeonline{prayitno2026} & Utilization of digital health in the screening, diagnosis, and management of Morbus Hansen & Revista & B \\ \hline
+	\hypertarget{estudo:E10}{}E10 & \citeonline{ahikpa2025} & A Machine Learning-Based Diagnosis of Leprosy: Study & Conferência & B \\ \hline
+	\hypertarget{estudo:E11}{}E11 & \citeonline{barbieri2022} & Reimagining leprosy elimination with AI analysis of a combination of skin lesion images with demographic and clinical data & Revista & A \\ \hline
+	\hypertarget{estudo:E12}{}E12 & \citeonline{baweja2023} & Leprosy Diagnosis using Explainable Artificial Intelligence Techniques & Conferência & A \\ \hline
+	\hypertarget{estudo:E13}{}E13 & \citeonline{pons2026} & The World Health Organization skin neglected tropical diseases app: A dynamic capacity-building training tool enhanced with artificial intelligence & Revista & A \\ \hline
+	\hypertarget{estudo:E14}{}E14 & \citeonline{innocent2026} & Explainable AI for differential diagnosis of skin-manifesting neglected tropical diseases (NTDS) in darker skin tones & Revista & B \\ \hline
+	\hypertarget{estudo:E15}{}E15 & \citeonline{beesetty2023} & Leprosy Skin Lesion Detection: An AI Approach Using Few Shot Learning in a Small Clinical Dataset & Revista & A \\ \hline
+	\hypertarget{estudo:E16}{}E16 & \citeonline{jitendra2024heuristic} & Heuristic Segmentation Assisted Deep-Spatial Feature Learning Model for Leprosy Detection & Revista & A \\ \hline
+	\hypertarget{estudo:E17}{}E17 & \citeonline{gawali2024} & Enhancing Diagnosis of Infectious Skin Disease: A Professional Approach using Deep Learning for Leprosy Detection & Conferência & A \\ \hline
+	\hypertarget{estudo:E18}{}E18 & \citeonline{yotsu2025} & Harnessing artificial intelligence for skin-related neglected tropical diseases (skin NTDs): opportunities, challenges and future directions & Revista & B \\ \hline
+	\hypertarget{estudo:E19}{}E19 & \citeonline{sanchez2024} & CO2Wounds-V2: Extended Chronic Wounds Dataset from Leprosy Patients & Conferência & A \\ \hline
+	\hypertarget{estudo:E20}{}E20 & \citeonline{mehta2026} & Integrative Image Processing Framework for Enhanced Detection of Leprosy-Associated Chronic Wounds & Revista & A \\ \hline
+	\hypertarget{estudo:E21}{}E21 & \citeonline{eita2025} & A trustworthy and explainable deep learning framework for skin lesion detection in smart dermatology & Revista & A \\ \hline
+	\hypertarget{estudo:E22}{}E22 & \citeonline{jaikishore2021} & AI Driven Edge Device for Screening Skin Lesion and Its Severity in Peripheral Communities & Conferência & A \\ \hline
+	\hypertarget{estudo:E23}{}E23 & \citeonline{banerjee2023} & Skin Diseases Detection Using LBP and WLD: An Ensembling Approach & Revista & A \\ \hline
+	\hypertarget{estudo:E24}{}E24 & \citeonline{lima2024skin} & Skin Cancer and Hansen's Disease Diagnosis & Capítulo de livro & A \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
 
-\subsection{Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?}
+\subsection[RQ1: Técnicas de visão computacional]{Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?}
 \label{subsec:rq1-tecnicas}\label{rq:1}
 
 \input{editaveis/tecnicas_visao}
 
-\subsection{Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?}
+\subsection[RQ2: Dados e populações]{Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?}
 \label{subsec:rq2-datasets}\label{rq:2}
 
 A Tabela~\ref{tab:inventario-datasets} (Apêndice~\ref{apend:inventario-datasets})
@@ -292,7 +280,7 @@ descrevem o tom de pele da base (Subseção~\ref{subsec:rq5-rq6-tom-pele}), e s�
 \citeonline{deps2026} registram sexo e faixa etária, o que limita a auditoria
 de vieses para a população atendida pelo SUS.
 
-\subsection{Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?}
+\subsection[RQ3: Procedimentos de avaliação]{Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?}
 \label{subsec:rq3-metodos}\label{rq:3}
 
 Entre os 15 estudos que desenvolvem e avaliam modelos
@@ -313,7 +301,7 @@ pode inflar os 95\% a 97\% da validação cruzada, embora o teste de 20\% tenha
 sido reservado. Fora desses 15, \citeonline{deps2026} fizeram a única validação
 externa independente (423 de 439 imagens, 208 casos).
 
-\subsection{Quais métricas são usadas na avaliação e quais resultados são relatados?}
+\subsection[RQ4: Métricas e resultados]{Quais métricas são usadas na avaliação e quais resultados são relatados?}
 \label{subsec:rq4-metricas}\label{rq:4}
 
 Na classificação, predomina a acurácia, acompanhada, conforme o estudo, de
@@ -335,7 +323,7 @@ sub-representadas.
 
 \begingroup
 \begin{longtable}{|>{\scriptsize}l|>{\scriptsize\raggedright\arraybackslash}p{4.6cm}|>{\scriptsize}c|>{\scriptsize\raggedright\arraybackslash}p{7.0cm}|}
-	\caption{Uso das métricas definidas no referencial nos 16 estudos com dados, com o \textit{recall} separado por unidade}\label{tab:metricas-codigos}              \\
+	\caption[Uso das métricas nos estudos]{Uso das métricas definidas no referencial nos 16 estudos com dados, com o \textit{recall} separado por unidade}\label{tab:metricas-codigos}              \\
 	\hline
 	\textbf{Código} & \textbf{Métrica}                                         & \textbf{n/16} & \textbf{Estudos}                                                     \\ \hline
 	\endfirsthead
@@ -370,7 +358,7 @@ o indicador global ou o Top-5 pode esconder o desempenho para a doença, e, na
 atenção primária, sensibilidade abaixo de 50\% significaria perder casos e
 atrasar a poliquimioterapia. Esses casos não permitem generalizar.
 
-\subsection{Como o desempenho varia entre diferentes grupos ou tons de pele?}
+\subsection[RQ5: Desempenho por tom de pele]{Como o desempenho varia entre diferentes grupos ou tons de pele?}
 \label{subsec:rq5-rq6-tom-pele}\label{rq:5}
 
 A \rq{5}, dimensão complementar da avaliação neste trabalho, foi examinada em
@@ -404,7 +392,7 @@ os que não tratam do tema.
 
 \begin{table}[H]
 	\centering
-	\caption{Distribuição de fototipos na escala de Fitzpatrick (\% das imagens)}
+	\caption[Fototipos na escala de Fitzpatrick]{Distribuição de fototipos na escala de Fitzpatrick (\% das imagens)}
 	\label{tab:tom-pele-fototipos}
 	\begingroup
 	\footnotesize
@@ -467,9 +455,9 @@ os que não tratam do tema.
 Mesmo os três que caracterizam o tom não estratificam o desempenho:
 \citeonline{pons2026} reportam por doença, com 96\% das imagens de tom
 moderado ou escuro, e \citeonline{deps2026} por tipo de lesão, de modo que tom
-e tipo de lesão ficam confundidos. Como figuras e suplementos, como o de
-\citeonline{barbieri2022}, não foram examinados, conclui-se apenas que a
-evidência não está nos textos principais. \citeonline{innocent2026} relatam,
+e tipo de lesão ficam confundidos. Para a caracterização do tom de pele, não houve exame complementar de
+figuras e suplementos, como o de \citeonline{barbieri2022}; a ausência de
+evidência se restringe aos textos principais analisados. \citeonline{innocent2026} relatam,
 sobre outros estudos de dermatologia, desempenho até 20\% menor em pele escura,
 o que não é resultado dos estudos incluídos. O contraste de lesões hipocrômicas
 ou eritematosas pode depender da pigmentação, hipótese que esses estudos não
@@ -479,7 +467,7 @@ funcionem de forma equitativa no SUS (Figura~\ref{fig:vazio-tom-pele}).\par
 
 
 
-\subsection{Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?}
+\subsection[RQ6: Modelos e abordagens]{Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?}
 \label{subsec:rq6-modelos}\label{rq:6}
 \label{subsec:rq-modelos-abordagens}
 
@@ -492,7 +480,7 @@ aprendizado profundo só é contado com evidência da profundidade da rede.
 
 \begingroup
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.8cm}|>{\footnotesize\raggedright\arraybackslash}p{6.3cm}|>{\footnotesize}c|>{\footnotesize\raggedright\arraybackslash}p{4.4cm}|}
-	\caption{Abordagens de IA identificadas nos 16 estudos primários com resultados}\label{tab:abordagens-ia}                                                                                                                   \\
+	\caption[Abordagens de inteligência artificial]{Abordagens de IA identificadas nos 16 estudos primários com resultados}\label{tab:abordagens-ia}                                                                                                                   \\
 	\hline
 	\textbf{Abordagem}      & \textbf{Definição nesta análise}                                                                           & \textbf{n/16} & \textbf{Estudos}                                                     \\ \hline
 	\endfirsthead
@@ -568,17 +556,15 @@ estudo pode somar em várias colunas, e a frequência não indica desempenho.
 	\fonte{Autores.}
 \end{figure}
 
-\subsection{Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?}
+\subsection[RQ7: Generalização]{Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?}
 \label{subsec:rq7-generalizacao}\label{rq:7}
 
 A generalização é pouco avaliada nos estudos recuperados
 (Figura~\ref{fig:tipos-validacao}). No único teste em outra base, de
 \citeonline{eita2025}, o mAP@50 caiu de 91,2 para 82,4, mas as classes
 avaliadas não foram informadas, de modo que não há prova de que a
-hanseníase estivesse nesse teste. Em 13 dos 15 estudos que desenvolvem modelos,
-a separação por paciente não é declarada, de modo que não se descarta vazamento
-entre imagens do mesmo paciente
-(Subseção~\ref{subsec:rq3-metodos}). Nenhum estudo
+hanseníase estivesse nesse teste. A separação por paciente e suas limitações são discutidas na
+Subseção~\ref{subsec:rq3-metodos}. Nenhum estudo
 relata uso em serviço de saúde.
 
 \begin{figure}[htbp]
@@ -619,7 +605,7 @@ relata uso em serviço de saúde.
 	\fonte{Autores.}
 \end{figure}
 
-\subsection{Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro?}
+\subsection[RQ8: Veículos de publicação]{Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro?}
 \label{subsec:rq8-veiculos}\label{rq:8}
 
 A Figura~\ref{fig:veiculos-evolucao} mostra a distribuição dos 24 estudos
@@ -681,6 +667,7 @@ veículo de cada estudo.
 \subsection{Rigor da avaliação e desempenho relatado}
 \label{subsec:rigor-desempenho}
 
+\Needspace{12\baselineskip}
 A Tabela~\ref{tab:rigor-desempenho} cruza o rigor da avaliação com o
 desempenho na classificação diagnóstica em fotografia clínica (12 estudos e a
 validação externa de \estudo{E04}).
@@ -691,7 +678,7 @@ validação externa de \estudo{E04}).
 \renewcommand{\arraystretch}{0.92}
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{3.7cm}|}
-	\caption{Rigor da avaliação e desempenho relatado na classificação diagnóstica em fotografia clínica (valores literais dos artigos; não comparáveis entre linhas)}
+	\caption[Rigor e desempenho dos estudos]{Rigor da avaliação e desempenho relatado na classificação diagnóstica em fotografia clínica (valores literais dos artigos; não comparáveis entre linhas)}
 	\label{tab:rigor-desempenho}                                                                                                                                                                                                                                                                                                                                 \\ \hline
 	\textbf{Estudo} & \textbf{Unidade da divisão e teste externo}                        & \textbf{Origem dos rótulos}                                                                                         & \textbf{Hanseníase no teste}                    & \textbf{Desempenho reportado}                                                                 \\ \hline
 	\endfirsthead

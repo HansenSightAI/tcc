@@ -12,34 +12,12 @@ públicas, que não substitui a validação externa e prospectiva.
 \section{Atividades realizadas}
 \label{sec:atividades-realizadas}
 
-Os objetivos específicos 1 a 5 (Seção~\ref{objetivos}) foram atendidos pela
-revisão, e o 6, pelo planejamento do estudo (Tabela~\ref{tab:situacao-objetivos}).
-
-\begingroup
-\footnotesize
-\SingleSpacing
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
-	\caption{Situação dos objetivos específicos}\label{tab:situacao-objetivos}                                                                                                              \\
-	\hline
-	\textbf{Objetivo específico}                        & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
-	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:situacao-objetivos} (continuação)}}                                                                                             \\
-	\hline
-	\textbf{Objetivo específico}                        & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
-	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                    \\
-	\endfoot
-	\endlastfoot
-	1. Tarefas, modelos e abordagens                    & Concluído         & Subseções~\ref{subsec:rq1-tecnicas} e~\ref{subsec:rq6-modelos}; Apêndice~\ref{apend:inventario-modelos}       \\ \hline
-	2. Dados, populações e tons de pele                 & Concluído         & Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq5-rq6-tom-pele}; Apêndice~\ref{apend:inventario-datasets} \\ \hline
-	3. Avaliação, métricas e resultados                 & Concluído         & Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq4-metricas}                                                \\ \hline
-	4. Generalização e tom de pele                      & Concluído         & Subseções~\ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}                                      \\ \hline
-	5. Limitações e lacunas                             & Concluído         & Seção~\ref{sec:resultados-revisao} e Capítulo~\ref{cap:metodologia-experimental}                              \\ \hline
-	6. Planejar o estudo (método \textit{Data Science}) & Planejado         & Capítulo~\ref{cap:metodologia-experimental}; execução na segunda etapa                                        \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
+Os seis objetivos específicos (Seção~\ref{objetivos}) foram cumpridos:
+as \rq{1} e \rq{6} caracterizaram técnicas e modelos; \rq{2} e \rq{5}, dados e populações;
+\rq{3} e \rq{4}, avaliação e resultados; \rq{5} e \rq{7}, tom de pele e generalização.
+As lacunas identificadas fundamentaram o planejamento apresentado no
+Capítulo~\ref{cap:metodologia-experimental}, atendendo ao sexto objetivo.
+A execução do estudo ocorrerá na segunda etapa.
 
 \section{Resultados obtidos}
 \label{sec:conclusoes}
@@ -77,22 +55,18 @@ atendê-los não demonstra utilidade em serviços de saúde. O estudo planejado
 cobre (ii) e (iii), cobre (i) em parte e não cobre (iv) nem (v) nesta
 etapa (Tabela~\ref{tab:lacunas-decisoes}).
 
-O planejamento do Capítulo~\ref{cap:metodologia-experimental} mantém
-fotografias relacionadas no mesmo grupo em todas as partições (70\% para
-treino, com validação cruzada de 5 dobras; 10\% para validação, em que se
-escolhe o limiar de decisão; e 20\% para teste), adota a acurácia balanceada como
-medida principal, relata intervalos por \textit{bootstrap} de grupos, avalia
-modelos de fundação ainda não testados em hanseníase entre os estudos revisados
-e inclui como linhas de base um classificador trivial e a reimplementação adaptada de uma
-abordagem da literatura. As demais condições de pele e a pele normal compõem a
-classe negativa.
+O planejamento do Capítulo~\ref{cap:metodologia-experimental} operacionaliza
+essa avaliação com grupos de fotografias relacionadas, teste reservado,
+acurácia balanceada e IC por \textit{bootstrap}. Compara modelos de fundação
+com um classificador trivial e uma abordagem da literatura, adaptada ao
+mesmo conjunto de dados.
 
 \begingroup
 \footnotesize
 \SingleSpacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-	\caption{Lacunas da revisão, decisões do planejamento e cobertura}\label{tab:lacunas-decisoes}                                                                                                             \\
+	\caption[Lacunas e cobertura do planejamento]{Lacunas da revisão, decisões do planejamento e cobertura}\label{tab:lacunas-decisoes}                                                                                                             \\
 	\hline
 	\textbf{Lacuna da revisão}                                                & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}}                 & \textbf{Cobertura}                           \\ \hline
 	\endfirsthead
@@ -107,7 +81,7 @@ classe negativa.
 	Medidas globais podem esconder o desempenho na hanseníase                 & Sensibilidade, especificidade e AUC, com intervalos de 95\%                     & Total                                        \\ \hline
 	Acurácia balanceada não aparece nos estudos                               & Acurácia balanceada como medida principal                                       & Total                                        \\ \hline
 	Teste em outra base raro e sem hanseníase demonstrada & Teste interno; sem base externa disponível & Não \\ \hline
-	Nenhum estudo reporta desempenho por tom de pele                          & Não tratado                                                                     & Não                                          \\ \hline
+	Desempenho por tom de pele não localizado nos textos principais                          & Não tratado                                                                     & Não                                          \\ \hline
 	Resultados não comparáveis numericamente entre estudos                    & Mesmo teste para todas as abordagens; reimplementação adaptada de uma abordagem da literatura & Parcial: comparação direta impraticável      \\ \hline
 \end{longtable}
 \endgroup
@@ -116,24 +90,15 @@ classe negativa.
 \section{Limitações}
 \label{sec:limitacoes}
 
-Na revisão, a busca booleana na Scopus retornou 1.342 artigos, em boa parte
-alheios à hanseníase (Seção~\ref{subsec:picoc-string-busca}), e foi
-substituída pela busca assistida com o Consensus e o Claude, que não expõem
-integralmente seus critérios internos. A cobertura da busca não foi estimada
-(Apêndice~\ref{apend:registro-busca}). A triagem foi feita por um revisor, sem
-avaliação independente (Seção~\ref{sec:execucao-busca-selecao}), e não houve
-avaliação formal de qualidade nem de risco de viés, nem busca nas referências e
-citações dos incluídos.
+A revisão tem cobertura limitada pela busca assistida, cujos critérios
+internos não são integralmente expostos, pela triagem por um revisor e pela
+ausência de avaliação formal de qualidade e de busca sistemática nas
+referências e citações dos incluídos (Seção~\ref{sec:limitacoes-revisao}).
 
-A cobertura incompleta foi verificada comparando, pelo título, os estudos
-listados nas tabelas de estudos primários de \citeonline{fernandes2024} e
-\citeonline{andrade2025} com os registros recuperados pela busca: dos 14 que
-analisam imagens e foram publicados a partir de 2020, 7 não estavam entre os
-registros, entre eles o de \citeonline{rafay2023efficientskindis}, origem do
-31 CSD (Seção~\ref{sec:cobertura-revisoes}). A heterogeneidade das tarefas,
-das bases e das métricas permitiu apenas uma síntese descritiva, e não uma
-metanálise, que combina estatisticamente os resultados de estudos comparáveis
-em uma estimativa única, com seu intervalo de confiança.
+A comparação com revisões anteriores identificou sete estudos de imagens
+não recuperados entre os 14 examinados, incluindo a origem do 31 CSD
+\cite{rafay2023efficientskindis} (Seção~\ref{sec:cobertura-revisoes}). A
+heterogeneidade de tarefas, bases e métricas limitou a análise à síntese descritiva.
 
 No planejamento, o estudo usará o 31 CSD e o \textit{Our Normal Skin} como base
 principal, com o subconjunto de hanseníase do Derm1M apenas no treino, mas as
@@ -151,8 +116,6 @@ Subseção~\ref{sec:validade-avaliacao-empirica}.
 \section{Próximos passos}
 \label{sec:proximos-passos}
 
-Na segunda etapa, serão executados a curadoria e o agrupamento das três
-fontes, a divisão em treino, validação e teste, a busca de hiperparâmetros por
-validação cruzada em cinco dobras, o retreino com a configuração escolhida, a
-escolha do limiar na validação e a avaliação única de todas as abordagens no
-teste reservado.
+Na segunda etapa será executado o protocolo do
+Capítulo~\ref{cap:metodologia-experimental}, conforme o cronograma da
+Subseção~\ref{subsec:atividades-segunda-etapa}.
