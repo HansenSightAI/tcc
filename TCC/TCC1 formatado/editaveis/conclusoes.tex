@@ -3,8 +3,8 @@
 \label{cap:conclusoes}
 
 Este trabalho reuniu evidências sobre a \textbf{avaliação de modelos de visão
-	computacional aplicados à identificação de manifestações cutâneas
-	associadas à hanseníase} (Subseção~\ref{subsec:questao-norteadora}) e
+	computacional aplicados à identificação de padrões associados à
+	hanseníase em imagens de pele} (Subseção~\ref{subsec:questao-norteadora}) e
 planejou, com base nas lacunas encontradas, um estudo de ciência de dados com
 modelos de fundação e duas linhas de base, retrospectivo e em coleções
 públicas, que não substitui a validação externa e prospectiva.
@@ -80,7 +80,7 @@ etapa (Tabela~\ref{tab:lacunas-decisoes}).
 O planejamento do Capítulo~\ref{cap:metodologia-experimental} mantém
 fotografias relacionadas no mesmo grupo em todas as partições (70\% para
 treino, com validação cruzada de 5 dobras; 10\% para validação, em que se
-escolhem os limiares; e 20\% para teste), adota a acurácia balanceada como
+escolhe o limiar de decisão; e 20\% para teste), adota a acurácia balanceada como
 medida principal, relata intervalos por \textit{bootstrap} de grupos, avalia
 modelos de fundação ainda não testados em hanseníase entre os estudos revisados
 e inclui como linhas de base um classificador trivial e a reprodução de uma
@@ -125,14 +125,15 @@ avaliação independente (Seção~\ref{sec:execucao-busca-selecao}), e não houv
 avaliação formal de qualidade nem de risco de viés, nem busca nas referências e
 citações dos incluídos.
 
-A cobertura incompleta foi verificada comparando os estudos listados nas
-tabelas de estudos primários de \citeonline{fernandes2024} e
-\citeonline{andrade2025} com os registros recuperados pela busca. Alguns
-desses estudos, como Rafay e Hussain (2023), origem do 31 CSD, não estavam
-entre eles. A heterogeneidade das tarefas, das bases e das métricas permitiu
-apenas uma síntese descritiva, e não uma metanálise, que combina
-estatisticamente os resultados de estudos comparáveis em uma estimativa única,
-ponderada pelo tamanho de cada estudo.
+A cobertura incompleta foi verificada comparando, pelo título, os estudos
+listados nas tabelas de estudos primários de \citeonline{fernandes2024} e
+\citeonline{andrade2025} com os registros recuperados pela busca: dos 14 que
+analisam imagens e foram publicados a partir de 2020, 7 não estavam entre os
+registros, entre eles o de \citeonline{rafay2023efficientskindis}, origem do
+31 CSD (Seção~\ref{sec:cobertura-revisoes}). A heterogeneidade das tarefas,
+das bases e das métricas permitiu apenas uma síntese descritiva, e não uma
+metanálise, que combina estatisticamente os resultados de estudos comparáveis
+em uma estimativa única, com seu intervalo de confiança.
 
 No planejamento, o estudo usará o 31 CSD e o \textit{Our Normal Skin} como base
 principal, com o subconjunto de hanseníase do Derm1M apenas no treino, mas as
@@ -150,7 +151,9 @@ Subseção~\ref{sec:validade-avaliacao-empirica}.
 \section{Próximos passos}
 \label{sec:proximos-passos}
 
-Na segunda etapa, serão executados a curadoria das três fontes, o congelamento
-dos modelos e dos limiares antes do teste e a avaliação única de todas as
-abordagens no teste reservado. Se o acesso ao AI4Leprosy for concedido, a
+Na segunda etapa, serão executados a curadoria e o agrupamento das três
+fontes, a divisão em treino, validação e teste, a busca de hiperparâmetros por
+validação cruzada em cinco dobras, o retreino com a configuração escolhida, a
+escolha do limiar na validação e a avaliação única de todas as abordagens no
+teste reservado. Se o acesso ao AI4Leprosy for concedido, a
 avaliação será repetida nessa coleção.
