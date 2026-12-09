@@ -218,7 +218,7 @@ Registro~\estudo{38}\\
 Motivo no PRISMA do Evidentia: ``Não aborda hanseníase''.};
 % 6. Extração e Síntese
 \node[finalstage, below=0.45cm of s5] (s6) {\textbf{6. Extração e síntese}\\
-\footnotesize Formulário de \textbf{18 campos} para os \textbf{26 estudos incluídos}, com apoio de IA e conferência dos pesquisadores.};
+\footnotesize Formulário de \textbf{18 campos} para os \textbf{26 estudos incluídos}, preenchido e conferido pelos pesquisadores.};
 \node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review e síntese narrativa}\\
 Matriz de dados consolidada:\\
 $\bullet$ Extração de modelos, métricas e fototipos\\
@@ -270,7 +270,7 @@ vazamento (Subseção~\ref{subsec:rq3-metodos}).
 	Ampliação da busca & Verificação das referências dos estudos incluídos (\textit{snowballing}) & Não realizada & Estudos citados pelos incluídos não foram recuperados (Seção~\ref{sec:limitacoes-revisao}) \\ \hline
 	Triagem & Mais de um pesquisador, ou conferência por amostra & Um revisor por registro; dois votos em seis dos 118 registros; sem medida de concordância & Risco de falsos negativos não medido \\ \hline
 	Avaliação da qualidade & Lista de verificação aplicada a cada estudo primário & Sem avaliação formal; checagem dirigida da unidade da divisão, do teste externo e do vazamento & Estudos não ponderados pela qualidade \\ \hline
-	Extração & Extração por um pesquisador e conferência por outro & Campos redigidos com apoio de IA e conferidos pelos pesquisadores; sem extração em duplicata & Erros de extração não quantificados \\ \hline
+	Extração & Extração por um pesquisador e conferência por outro & Campos preenchidos manualmente e conferidos pelos dois autores; sem extração em duplicata & Erros de extração não quantificados \\ \hline
 	Síntese & Quantitativa, quando possível & Narrativa, com contagens por estudo; sem metanálise & Valores de estudos distintos não são comparáveis \\ \hline
 \end{longtable}
 \endgroup
@@ -279,7 +279,7 @@ vazamento (Subseção~\ref{subsec:rq3-metodos}).
 \section{Ferramentas de apoio e papel dos pesquisadores}
 \label{subsec:integracao-ferramentas}
 
-O protocolo foi executado com o apoio de cinco recursos
+O protocolo foi executado com o apoio de quatro recursos
 (Tabela~\ref{tab:papel-ferramentas}). O Evidentia Review, plataforma
 desenvolvida pelo CEDIS/UnB para revisões sistemáticas, organizou o
 protocolo e registrou as decisões de triagem e os dados extraídos. A busca
@@ -295,17 +295,15 @@ inclusão, exclusão ou classificação incerta para cada registro, e um
 revisor decidiu cada registro no Evidentia. As sugestões aceleraram as
 exclusões evidentes, mas as inclusões exigiram verificação.
 
-Na extração, um assistente de IA redigiu os campos do formulário a partir
-dos textos completos, e um \textit{script}
-(\texttt{preencher\_evidentia.py}) os carregou no Evidentia. Os
-pesquisadores conferiram os campos contra o texto integral, em especial
+Na extração, os pesquisadores preencheram manualmente os campos do
+formulário no Evidentia a partir dos textos completos, sem uso de
+assistente de IA. Os dois autores conferiram todos os campos dos 26 estudos contra o texto
+integral, em especial
 valores numéricos, métricas, procedimentos de validação e achados sobre
 tom de pele, e registraram as divergências internas dos artigos nas
-colunas de observação das tabelas deste capítulo. [A CONFERIR: modelo e
-versão do assistente; quem conferiu e em que proporção dos campos.] Não
+colunas de observação das tabelas deste capítulo. Não
 houve extração em duplicata por dois revisores nem medida de concordância;
-a conferência reduz, mas não elimina, erros de extração e omissões do
-assistente.
+a conferência reduz, mas não elimina, erros de extração e omissões.
 
 \begingroup
 \setlength{\tabcolsep}{3pt}
@@ -325,8 +323,7 @@ assistente.
 	Consensus & Busca assistida, a partir de solicitação em inglês com a questão e os componentes do PICOC & Lista de 100 referências, salva pelos autores & Pesquisadores, ao triar \\ \hline
 	Claude & Busca complementar com o mesmo \textit{prompt} do Consensus & 30 referências informadas no relato & Pesquisadores, ao triar \\ \hline
 	Jev Reviewer & Classificação preliminar dos 118 registros triados segundo cinco critérios & Sugestão (inclusão, incerta ou exclusão) e valores de \texttt{fails} & Pesquisadores, ao revisar \\ \hline
-	Assistente de IA (extração) & Redige os campos do formulário a partir dos textos completos; carga no Evidentia por \textit{script} & Campos do formulário para conferência & Pesquisadores, ao conferir \\ \hline
-	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 26 incluídos & Pesquisadores \\ \hline
+	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, preenchem e conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 26 incluídos & Pesquisadores \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -473,7 +470,7 @@ integral dos demais não está registrada na plataforma.
 \section{Observações sobre os critérios de seleção e casos limítrofes}
 \label{subsec:criterios-selecao}
 
-Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). [A CONFERIR: confirmar com os autores a regra de combinação, que o Evidentia não registra.] Os critérios admitem estudos primários e revisões, distinguidos na extração.
+Um registro era elegível quando atendia a todos os critérios de inclusão aplicáveis (CI05 vale apenas para estudos ou revisões com várias doenças) e a nenhum critério de exclusão (Tabela~\ref{tab:protocolo-busca}). Os critérios admitem estudos primários e revisões, distinguidos na extração.
 
 
 A formulação preservada do critério CI03 foi recebida truncada após

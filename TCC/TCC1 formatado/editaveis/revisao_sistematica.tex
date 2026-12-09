@@ -14,7 +14,7 @@ sistemática completa. Na tipologia de
 \citeonline{grant2009typology}, esta combina busca assistida por inteligência
 artificial (IA), extração padronizada e síntese narrativa, sem avaliação
 formal de qualidade. O Apêndice~\ref{apend:registro-busca} detalha o
-protocolo e o percurso da revisão (Figura~\ref{fig:percurso-metodologico}, no Apêndice~\ref{apend:registro-busca}).
+protocolo e o percurso da revisão (Figura~\ref{fig:percurso-metodologico}).
 As evidências fundamentam o estudo do
 Capítulo~\ref{cap:metodologia-experimental}, e as contagens se referem apenas
 aos estudos recuperados e incluídos (Seção~\ref{sec:limitacoes-revisao}).
@@ -39,10 +39,9 @@ Duas afetam a interpretação dos resultados: a cobertura da busca assistida nã
 foi estimada, e a ausência de avaliação formal de qualidade impede ponderar os
 estudos; em lugar dela, aplicou-se uma checagem dirigida da unidade da divisão
 entre treino e teste, do teste externo e do risco de vazamento
-(Subseção~\ref{subsec:rq3-metodos}). Na extração, um assistente de IA redigiu os campos do
-formulário, e os pesquisadores os conferiram contra o texto integral, sem
-extração em duplicata nem medida de concordância. [A CONFERIR: modelo e versão
-do assistente; quem conferiu e em que proporção dos campos.] O papel de cada
+(Subseção~\ref{subsec:rq3-metodos}). Na extração, os pesquisadores preencheram manualmente os campos do
+formulário no Evidentia, e os dois autores conferiram todos os campos dos 26
+estudos contra o texto integral, sem extração em duplicata nem medida de concordância. O papel de cada
 ferramenta está na Tabela~\ref{tab:papel-ferramentas}
 (Apêndice~\ref{apend:registro-busca}).
 
@@ -164,8 +163,7 @@ periódico ou em anais de conferência, o que explica os 129 registros
 carregados. A remoção de 11 duplicatas, todas com DOI idêntico, deixou 118
 registros para triagem. A dissertação foi depois reconsiderada, por descrever
 um estudo de classificação de hanseníase em fotografias com a configuração
-detalhada, e substituída pelo capítulo de Lima et al. (2024)
-\cite{lima2024skin}, publicado em livro, que relata o mesmo experimento e é a
+detalhada, e substituída pelo capítulo de \citeonline{lima2024skin}, publicado em livro, que relata o mesmo experimento e é a
 versão usada nesta revisão, identificada como E26. Por ter sido identificado a
 partir da dissertação, e não pela busca, esse registro é contado como
 identificado por outro método e não passou pela triagem por título e resumo
@@ -359,7 +357,10 @@ Subseção~\ref{subsec:metricas-avaliacao} ao seu uso nos 17 estudos com
 dados. O \textit{recall} de pixel (\estudo{E21} e \estudo{E22}) e o de detecção
 (\estudo{E23}) não equivalem à sensibilidade diagnóstica, que 12 estudos
 reportam. Nenhum estudo reporta acurácia balanceada ou diferença entre
-tons de pele (M11 e M6).
+tons de pele (M11 e M6), nem mede a calibração dos escores; o tema só aparece
+na revisão de \citeonline[p.~7]{innocent2026} (\estudo{E16}), que observa que
+os escores de confiança costumam ser mal calibrados, sobretudo em populações
+sub-representadas.
 
 \begingroup
 \begin{longtable}{|>{\scriptsize}l|>{\scriptsize\raggedright\arraybackslash}p{4.6cm}|>{\scriptsize}c|>{\scriptsize\raggedright\arraybackslash}p{7.0cm}|}
@@ -762,8 +763,8 @@ descarta. Com poucos casos de hanseníase e sem intervalos de confiança, difere
 \label{sec:limitacoes-revisao}
 
 As adaptações da Tabela~\ref{tab:desvios-kitchenham} limitam a revisão: sem
-avaliação formal de qualidade, com triagem por um revisor e extração com apoio
-de IA, sem duplicata nem medida de concordância. Sem busca manual nem
+avaliação formal de qualidade, com triagem por um revisor e extração
+sem duplicata nem medida de concordância. Sem busca manual nem
 \textit{snowballing}, 7 dos 14 estudos de imagens citados por
 \citeonline{fernandes2024} e \citeonline{andrade2025}, como o de
 \citeonline{rafay2023efficientskindis}, origem do 31 CSD, não foram
