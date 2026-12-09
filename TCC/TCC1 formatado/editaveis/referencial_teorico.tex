@@ -80,7 +80,7 @@ estruturada adotada neste trabalho está no Capítulo~\ref{cap:revisao-literatur
 
 \subsection{Caracterização e contexto}
 
-A hanseníase é uma infecção crônica que afeta principalmente a pele e os
+A hanseníase é uma infecção crônica que afeta sobretudo a pele e os
 nervos periféricos, causada principalmente por \textit{Mycobacterium leprae}
 e, em algumas regiões, por \textit{Mycobacterium lepromatosis} \cite{brasil2022pcdt,deps2024}.
 A transmissão ocorre sobretudo pela inalação de gotículas no contato próximo
@@ -201,11 +201,6 @@ incerteza das métricas recalculando-as em amostras de grupos sorteados com
 reposição, o que preserva a dependência dentro de cada grupo
 \cite{pang2023clusterbootstrap}.
 
-Para converter os escores em classes, define-se um limiar em dados separados
-do teste. Em aplicações de triagem, pode-se escolher o limiar de maior
-especificidade entre aqueles que atingem uma sensibilidade mínima
-\cite{unal2017}.
-
 O aprendizado por atalho ocorre quando o modelo explora características
 associadas à classe na base, como o fundo ou a marca d'água de uma fotografia, que pouco informam sobre a doença \cite{geirhos2020}. A interpretação do
 desempenho por tom de pele depende também da forma de anotação: a escala de
@@ -229,14 +224,13 @@ discutir as ameaças à validade \cite{acmSigsoftDataScience,wohlin2024}.
 
 \subsection{Resultados de classificação}\label{resultados-de-classificauxe7uxe3o}
 
-Em uma classificação binária compara-se as predições com os rótulos de referência. Considerando
+Em uma classificação binária, comparam-se as predições com os rótulos de referência. Considerando
 a hanseníase como classe positiva e as demais como negativas, os acertos são
 verdadeiros positivos (TP) ou verdadeiros negativos (TN). Os erros são falsos positivos
 (FP), quando o modelo indica hanseníase em um exemplo negativo, ou falsos
 negativos (FN), quando não identifica um exemplo positivo. Essa análise
 também se aplica a modelos multiclasse, pela comparação de uma classe com as
-demais.
-(Seção~\ref{sec:ia-visao-computacional}).
+demais (Seção~\ref{sec:ia-visao-computacional}).
 
 \subsection{Métricas relacionadas à avaliação de modelos}\label{muxe9tricas-relacionadas-uxe0-questuxe3o-de-pesquisa}\label{subsec:metricas-avaliacao}
 

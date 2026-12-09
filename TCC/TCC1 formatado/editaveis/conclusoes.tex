@@ -47,7 +47,7 @@ revisão, e o 6, pelo planejamento do estudo (Tabela~\ref{tab:situacao-objetivos
 A revisão estruturada incluiu 26 estudos, 17 deles primários com resultados
 (Capítulo~\ref{cap:revisao-literatura}), a partir de 130 referências
 identificadas. Predomina o uso de redes profundas (15 de 16 estudos com
-aplicação direta). Dos 16 estudos que
+aplicação direta em imagens cutâneas). Dos 16 estudos que
 desenvolvem e avaliam modelos, 14 usam um teste reservado da própria coleção, 4
 deles com validação cruzada, e 1 também testa em outra base (HAM10000), sem
 informar as classes testadas nem demonstrar a presença da hanseníase nela.
@@ -83,7 +83,7 @@ treino, com validação cruzada de 5 dobras; 10\% para validação, em que se
 escolhe o limiar de decisão; e 20\% para teste), adota a acurácia balanceada como
 medida principal, relata intervalos por \textit{bootstrap} de grupos, avalia
 modelos de fundação ainda não testados em hanseníase entre os estudos revisados
-e inclui como linhas de base um classificador trivial e a reprodução de uma
+e inclui como linhas de base um classificador trivial e a reimplementação adaptada de uma
 abordagem da literatura. As demais condições de pele e a pele normal compõem a
 classe negativa.
 
@@ -103,12 +103,12 @@ classe negativa.
 	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                       \\
 	\endfoot
 	\endlastfoot
-	Unidade da divisão não informada em 14 dos 16 estudos; risco de vazamento & Grupos de fotografias relacionadas em todas as partições (70/10/20\%)           & Parcial: as fontes não identificam pacientes \\ \hline
+	Separação por paciente não declarada em 14 dos 16 estudos que desenvolvem modelos; risco de vazamento & Grupos de fotografias relacionadas em todas as partições (70/10/20\%)           & Parcial: as fontes não identificam pacientes \\ \hline
 	Medidas globais podem esconder o desempenho na hanseníase                 & Sensibilidade, especificidade e AUC, com intervalos de 95\%                     & Total                                        \\ \hline
 	Acurácia balanceada não aparece nos estudos                               & Acurácia balanceada como medida principal                                       & Total                                        \\ \hline
 	Teste em outra base raro e sem hanseníase demonstrada & Teste interno; sem base externa disponível & Não \\ \hline
 	Nenhum estudo reporta desempenho por tom de pele                          & Não tratado                                                                     & Não                                          \\ \hline
-	Resultados não comparáveis numericamente entre estudos                    & Mesmo teste para todas as abordagens; reprodução de uma abordagem da literatura & Parcial: comparação direta impraticável      \\ \hline
+	Resultados não comparáveis numericamente entre estudos                    & Mesmo teste para todas as abordagens; reimplementação adaptada de uma abordagem da literatura & Parcial: comparação direta impraticável      \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
