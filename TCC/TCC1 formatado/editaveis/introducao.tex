@@ -77,20 +77,21 @@ interesse \cite{deps2026}.
 	\fonte{Elaborada pelos autores com dados da \citeonline{oms2026gho}.}
 \end{figure}
 
-A análise automatizada de imagens dermatológicas tem sido investigada
-por meio de aprendizado de máquina e aprendizado profundo.
-\citeonline{fernandes2024} identificaram 21 estudos sobre inteligência
-artificial no apoio ao diagnóstico da hanseníase e observaram que a
-maior parte utilizava imagens de lesões cutâneas e tarefas de
-classificação multiclasse. Entre os estudos experimentais,
-\citeonline{jaikishore2021} desenvolveram uma abordagem baseada em
-MobileNetV2 para classificar imagens de eczema, sarampo, hanseníase e pele
-saudável, incorporada a um protótipo Android; \citeonline{yotsu2023}
-avaliaram ResNet-50 e VGG-16 na classificação de cinco doenças tropicais
-negligenciadas com manifestações cutâneas; e \citeonline{eita2025} propuseram
-um sistema baseado em YOLOv8 para localizar e classificar lesões de diferentes
-condições, incluindo hanseníase. \citeonline{sanchez2024} apresentaram o
-CO2Wounds-V2, conjunto de fotografias de feridas crônicas de pacientes com hanseníase, com experimentos de segmentação semântica, tarefa que delimita regiões de ferida e não determina se o paciente tem hanseníase.
+A análise automatizada de imagens dermatológicas emprega aprendizado de
+máquina e aprendizado profundo. No aprendizado de máquina, os modelos são
+ajustados a partir de exemplos para reconhecer padrões; no aprendizado
+profundo, redes neurais com múltiplas camadas aprendem representações das
+imagens \cite{lecun2015deep}. \citeonline{fernandes2024} identificaram 21
+estudos sobre IA no apoio ao diagnóstico da hanseníase, com predomínio de
+imagens de lesões cutâneas e classificação multiclasse.
+
+Entre as aplicações, \citeonline{jaikishore2021} utilizaram MobileNetV2 para
+classificar eczema, sarampo, hanseníase e pele saudável;
+\citeonline{yotsu2023} avaliaram ResNet-50 e VGG-16 na classificação de cinco
+doenças tropicais negligenciadas; e \citeonline{eita2025} empregaram YOLOv8
+para localizar e classificar lesões. Outra tarefa é a segmentação de feridas
+em pessoas com hanseníase, investigada com o CO2Wounds-V2
+\cite{sanchez2024}: ela delimita a região da ferida e não determina o diagnóstico.
 
 A caracterização das populações representadas nos dados também integra a
 avaliação dos modelos. \citeonline{yotsu2023} utilizaram fotografias
