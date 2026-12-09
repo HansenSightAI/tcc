@@ -190,34 +190,35 @@ Cadastro do protocolo, do formulário de extração e das decisões do processo.
 \node[font=\bfseries\small, align=center, anchor=south] (h1) at ([yshift=0.25cm]s1.north) {Etapas metodológicas\\da revisão estruturada};
 \node[font=\bfseries\small, align=center, anchor=south] (h2) at (h1.south -| t1) {Ferramentas\\e registros};
 % 2. Busca e Identificação
-\node[stage, below=0.45cm of s1] (s2) {\textbf{2. Busca e identificação}\\
+\node[stage, below=0.85cm of s1] (s2) {\textbf{2. Busca e identificação}\\
 \footnotesize Busca assistida por IA com um \textit{prompt} estruturado em inglês.};
 \node[tool] (t2) at (s2 -| t1) {\textbf{Consensus} (100 ref., 98 com DOI)\\
 \textbf{Claude} (30 ref. complementares)\\
 1 excluído antes da carga: dissertação\\ de Lima (2023), pelo tipo de fonte\\
 \textbf{Carregados no Evidentia: 129 registros}};
 % 3. Deduplicação
-\node[stage, below=0.45cm of s2] (s3) {\textbf{3. Deduplicação}\\
+\node[stage, below=1.15cm of s2] (s3) {\textbf{3. Deduplicação}\\
 \footnotesize Remoção de registros com DOI idêntico.};
 \node[excl] (t3) at (s3 -| t1) {\textbf{11 duplicatas removidas}\\
 \textit{Aplicação do critério CE01 (Duplicatas)}\\
 $\rightarrow$ Restam \textbf{118 registros} para triagem.};
 % 4. Triagem Título/Resumo
-\node[stage, below=0.45cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
+\node[stage, below=0.85cm of s3] (s4) {\textbf{4. Triagem por título e resumo}\\
 \footnotesize Sugestão automática por IA e julgamento dos pesquisadores (um revisor por registro).};
 \node[tool] (t4) at (s4 -| t1) {\textbf{Jev Reviewer}: sugestão e 5 \textit{fail scores}\\
 \textbf{Evidentia Review} (registro de decisões):\\
 $\bullet$ 92 não selecionados\\
 $\bullet$ \textbf{26 selecionados para texto integral}};
 % 5. Leitura na Íntegra
-\node[stage, below=0.45cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
-\footnotesize Leitura de 27 textos completos (26 da triagem e o E26, identificado por outro método) e checagem dos critérios.};
-\node[excl] (t5) at (s5 -| t1) {\textbf{1 registro excluído em texto completo}\\
-Registro~\estudo{38}\\
-Motivo no PRISMA do Evidentia: ``Não aborda hanseníase''.};
+\node[stage, below=0.85cm of s4] (s5) {\textbf{5. Avaliação de elegibilidade}\\
+\footnotesize Leitura de 27 textos completos (26 da triagem e o E24, identificado por outro método) e checagem dos critérios.};
+\node[excl] (t5) at (s5 -| t1) {\textbf{3 registros excluídos em texto completo}\\
+Registro~\estudo{38}: não aborda hanseníase (CE05)\\
+Registro~\estudo{22}: histopatologia (CI04)\\
+Registro~\estudo{42}: protocolo sem resultados (CI03)};
 % 6. Extração e Síntese
-\node[finalstage, below=0.45cm of s5] (s6) {\textbf{6. Extração e síntese}\\
-\footnotesize Formulário de \textbf{18 campos} para os \textbf{26 estudos incluídos}, preenchido e conferido pelos pesquisadores.};
+\node[finalstage, below=0.85cm of s5] (s6) {\textbf{6. Extração e síntese}\\
+\footnotesize Formulário de \textbf{18 campos} para os \textbf{24 estudos incluídos}, preenchido e conferido pelos pesquisadores.};
 \node[tool, draw=green!60!black, fill=green!6] (t6) at (s6 -| t1) {\textbf{Evidentia Review e síntese narrativa}\\
 Matriz de dados consolidada:\\
 $\bullet$ Extração de modelos, métricas e fototipos\\
@@ -296,7 +297,7 @@ exclusões evidentes, mas as inclusões exigiram verificação.
 
 Na extração, os pesquisadores preencheram manualmente os campos do
 formulário no Evidentia a partir dos textos completos, sem uso de
-assistente de IA. Os dois autores conferiram todos os campos dos 26 estudos contra o texto
+assistente de IA. Os dois autores conferiram todos os campos dos 24 estudos contra o texto
 integral, em especial
 valores numéricos, métricas, procedimentos de validação e achados sobre
 tom de pele, e registraram as divergências internas dos artigos nas
@@ -322,7 +323,7 @@ a conferência reduz, mas não elimina, erros de extração e omissões.
 	Consensus & Busca assistida, a partir de solicitação em inglês com a questão e os componentes do PICOC & Lista de 100 referências, salva pelos autores & Pesquisadores, ao triar \\ \hline
 	Claude & Busca complementar com o mesmo \textit{prompt} do Consensus & 30 referências informadas no relato & Pesquisadores, ao triar \\ \hline
 	Jev Reviewer & Classificação preliminar dos 118 registros triados segundo cinco critérios & Sugestão (inclusão, incerta ou exclusão) e valores de \texttt{fails} & Pesquisadores, ao revisar \\ \hline
-	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, preenchem e conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 26 incluídos & Pesquisadores \\ \hline
+	Pesquisadores & Reúnem as listas, removem duplicatas, triam título e resumo (um revisor por registro), leem os textos completos, preenchem e conferem a extração e redigem a síntese & Decisões registradas no Evidentia; 26 registros selecionados na triagem, 27 lidos na íntegra e 24 incluídos & Pesquisadores \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -423,7 +424,7 @@ critérios de inclusão e exclusão da revisão
 
 O cruzamento por título entre as sugestões do Jev Reviewer e as decisões
 do Evidentia encontrou correspondência para os 118 registros triados; a
-sugestão não se aplicou ao E26, identificado por outro método. Entre os 26
+sugestão não se aplicou ao E24, identificado por outro método. Entre os 26
 selecionados na triagem, dois tinham sugestão de inclusão, 11 sugestão
 incerta e 13 sugestão de exclusão. Entre os 91 excluídos, 87 tinham
 sugestão de exclusão e quatro sugestão incerta. O registro adicional não selecionado também tinha sugestão de exclusão. No total, as sugestões foram duas inclusões, 15
@@ -453,20 +454,16 @@ metadados.
 Os registros~\estudo{9}, \estudo{90}, \estudo{114} e \estudo{38} foram excluídos. A dissertação de Lima (2023), retornada pelo Claude, foi excluída antes da carga no Evidentia por não ser publicação em
 periódico ou em anais de conferência, o que explica a diferença entre as
 130 referências das listas e os 129 registros carregados. O capítulo de Lima et al. (2024) relata
-o mesmo experimento e entra na revisão como E26, e as exceções aos critérios (E08, E11 e E26) estão justificadas na
-Seção~\ref{subsec:criterios-selecao}.
+o mesmo experimento e entra na revisão como E24.
 
-Três inclusões são exceções aos critérios de inclusão. O estudo \estudo{E08}
-analisa microfotografias histopatológicas, e não fotografias clínicas ou
-dermatoscopia (CI04); foi mantido porque avalia modelos de aprendizado de
-máquina para o diagnóstico da hanseníase com métricas de desempenho, que
-alimentam as RQ3 e RQ4, e fica fora das contagens de técnicas de visão
-computacional e da frequência de modelos do
-Apêndice~\ref{apend:inventario-modelos}, mas entra nas contagens de métricas,
-procedimentos e abordagens. O estudo \estudo{E11} é um protocolo, sem
-resultados de avaliação (CI03); foi mantido porque descreve a avaliação
-prospectiva do aplicativo da OMS discutida na RQ7, e não entra nas contagens
-com resultados. O estudo \estudo{E26} é um capítulo de livro; o protocolo
+Na leitura integral, três registros foram excluídos. O registro~\estudo{38}
+não aborda hanseníase (CE05), motivo registrado no relatório PRISMA do
+Evidentia. O registro~\estudo{22} \cite{vargasclavijo2025} avalia modelos de
+aprendizado de máquina em microfotografias histopatológicas, e não em
+fotografias clínicas ou imagens dermatoscópicas, e não atende ao CI04. O
+registro~\estudo{42} \cite{sall2025} é o protocolo de uma avaliação
+prospectiva do aplicativo da OMS, ainda sem resultados de avaliação, e não
+atende ao CI03. O estudo \estudo{E24} é um capítulo de livro; o protocolo
 prevê esse tipo de veículo na RQ8, e o filtro por periódicos valeu para a
 busca na Scopus.
 
@@ -576,11 +573,11 @@ comparação, pois estariam fora do escopo de qualquer forma.
 	\endlastfoot
 	Yotsu et al. (2023) & F, A & Registro \estudo{5} & Incluído (\estudo{E05}) \\ \hline
 	Steyve et al. (2022) & F, A & Registro \estudo{21} & Incluído (\estudo{E07}) \\ \hline
-	Barbieri et al. (2022) & F, A & Registro \estudo{64} & Incluído (\estudo{E13}) \\ \hline
-	Baweja, Aditya e Kanchana (2023) & F, A & Registro \estudo{67} & Incluído (\estudo{E14}) \\ \hline
-	Beesetty et al. (2023) & F, A & Registro \estudo{86} & Incluído (\estudo{E17}) \\ \hline
-	Jaikishore, Udutalapally e Das (2021) & F, A & Registro \estudo{103} & Incluído (\estudo{E24}) \\ \hline
-	\citeonline{banerjee2023} (LBP e WLD) & F, A & Registro \estudo{104} & Incluído (\estudo{E25}); F cita a versão de 2020 (arXiv), A, a de 2023 (publicação on-line); o volume do estudo incluído é de 2024 \\ \hline
+	Barbieri et al. (2022) & F, A & Registro \estudo{64} & Incluído (\estudo{E11}) \\ \hline
+	Baweja, Aditya e Kanchana (2023) & F, A & Registro \estudo{67} & Incluído (\estudo{E12}) \\ \hline
+	Beesetty et al. (2023) & F, A & Registro \estudo{86} & Incluído (\estudo{E15}) \\ \hline
+	Jaikishore, Udutalapally e Das (2021) & F, A & Registro \estudo{103} & Incluído (\estudo{E22}) \\ \hline
+	\citeonline{banerjee2023} (LBP e WLD) & F, A & Registro \estudo{104} & Incluído (\estudo{E23}); F cita a versão de 2020 (arXiv), A, a de 2023 (publicação on-line); o volume do estudo incluído é de 2024 \\ \hline
 	\citeonline{rafay2023efficientskindis} & F, A & Não recuperado & Origem do 31 CSD \\ \hline
 	Jin, Cruz e Gonçalves (2020) & F, A & Não recuperado & Diagnóstico facial por transferência de aprendizado \\ \hline
 	Mondal et al. (2020) & F, A & Não recuperado & Classificação com redes adversariais generativas \\ \hline
