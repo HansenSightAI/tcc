@@ -95,7 +95,7 @@
 \input{fixos/setup}
 \setsecnumdepth{subsubsection}
 \settocdepth{subsubsection}
-\bibliographystyle{abntex2-alf}
+\bibliographystyle{tcc-abntex2-alf}
 % Lista de trechos de código (quadros com código ou prompt e algoritmos),
 % no formato das demais listas do abnTeX2.
 \newlistof{listofcodigos}{loc}{Lista de trechos de código}
@@ -109,9 +109,10 @@
 \input{fixos/fichaCatalografica}
 \input{editaveis/errata}
 \input{fixos/folhaDeAprovacao}
-\input{editaveis/dedicatoria}
-\input{editaveis/agradecimentos}
-\input{editaveis/epigrafe}
+% \input{editaveis/dedicatoria}
+
+% \input{editaveis/agradecimentos}
+% \input{editaveis/epigrafe}
 \input{editaveis/resumo}
 \input{editaveis/abstract}
 \input{fixos/listasAutomaticas}
@@ -131,13 +132,13 @@
 \postextual
 \bibliography{referencias_tcc}
 \begin{apendicesenv}
-\partapendices
-\input{editaveis/apendice_busca}
-\input{editaveis/apendices}
-\input{editaveis/inventario_datasets}
-\input{editaveis/inventario_modelos}
-\input{editaveis/apendice_cronograma}
-% Notas de trabalho para os orientadores (15/10/2026), fora do texto do TCC.
-% \input{editaveis/notas}
+	\partapendices
+	\input{editaveis/apendice_busca}
+	\input{editaveis/apendices}
+	\input{editaveis/inventario_datasets}
+	\input{editaveis/inventario_modelos}
+	\input{editaveis/apendice_cronograma}
+	% Notas de trabalho para os orientadores (15/10/2026), fora do texto do TCC.
+	% \input{editaveis/notas}
 \end{apendicesenv}
 \end{document}
