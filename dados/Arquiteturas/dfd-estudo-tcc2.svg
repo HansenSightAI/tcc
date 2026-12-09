@@ -11,7 +11,7 @@
 <g id="faixa-3-plataforma">
 <rect x="20" y="900" width="1660" height="190" rx="14" fill="#f7f9fb" stroke="#c9d4de" stroke-width="2"/>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#5a6b7a" text-anchor="start"><tspan x="40" y="927">PLATAFORMA E REPRODUTIBILIDADE</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#7a8896" text-anchor="start"><tspan x="324.0" y="927">· transversal a todas as etapas</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#7a8896" text-anchor="start"><tspan x="430" y="927">· transversal a todas as etapas</tspan></text>
 </g>
 <g id="fluxos">
 <path d="M260.0 117.0 L290.0 117.0" fill="none" stroke="#34424c" stroke-width="2.6" stroke-linejoin="round"/>
@@ -123,7 +123,7 @@
 <path d="M9 10v28c0 3 6.7 5.5 15 5.5S39 41 39 38V10"/>
 <path d="M9 24c0 3 6.7 5.5 15 5.5S39 27 39 24"/>
 </g>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="714" y="90">D1 · Inventário curado</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="714" y="90">D1 · Inventário curado</tspan></text>
 <rect x="682" y="114" width="120" height="24" rx="12.0" fill="#b42318"/>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle"><tspan x="742.0" y="131.0">Hanseníase</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="start"><tspan x="812" y="132">31 CSD + Derm1M</tspan></text>
@@ -267,8 +267,8 @@
 <path d="M24 34l9-12"/>
 <path d="M11 22l2.5 2M24 17v3M37 22l-2.5 2"/>
 </g>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1016" y="660">principal:</tspan><tspan x="1016" y="678">Youden</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="960" y="718">secundário: sensibilidade</tspan><tspan x="960" y="738">≥ 0,90</tspan><tspan x="960" y="758">média das 3 sementes</tspan><tspan x="960" y="778">fixados antes do teste</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1016" y="660">1 limiar</tspan><tspan x="1016" y="678">por modelo</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="960" y="710">maior especificidade</tspan><tspan x="960" y="730">com sensibilidade ≥ 0,90</tspan><tspan x="960" y="752">escore médio de</tspan><tspan x="960" y="770">3 sementes</tspan><tspan x="960" y="798">fixado antes do teste</tspan></text>
 </g>
 <g id="etapa-5-avaliacao">
 <rect x="1200" y="540" width="250" height="325" rx="18" fill="#e8f5ee" stroke="#1a904d" stroke-width="3"/>
@@ -280,11 +280,11 @@
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="678">•</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="678">sensibilidade e</tspan><tspan x="1230" y="699">especificidade</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="720">•</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="720">AUC-ROC e F1</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="741">•</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="741">Brier e calibração</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="720">AUC, acurácia, precisão</tspan><tspan x="1230" y="738">e F1</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="762">•</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="762">IC 95% por bootstrap</tspan><tspan x="1230" y="783">de grupos</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="762">Brier e diagrama</tspan><tspan x="1230" y="780">de confiabilidade</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="807">•</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="807">IC 95% por bootstrap</tspan><tspan x="1230" y="825">de grupos</tspan></text>
 </g>
 <g id="d4-resultados">
 <rect x="1490" y="634" width="170" height="146" rx="6" fill="#f3f7fd" stroke="#2f6db3" stroke-width="3"/>
@@ -294,7 +294,7 @@
 <path d="M9 10v28c0 3 6.7 5.5 15 5.5S39 41 39 38V10"/>
 <path d="M9 24c0 3 6.7 5.5 15 5.5S39 27 39 24"/>
 </g>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="1534" y="624">D4 · Resultados</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="1526" y="624">D4 · Resultados</tspan></text>
 <g id="icone-graf" transform="translate(1500 650) scale(1.0000)" fill="none" stroke="#1a904d" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round">
 <path d="M6 42h36"/>
 <path d="M10 27h5a1 1 0 0 1 1 1v14h-7v-14a1 1 0 0 1 1-1z"/>

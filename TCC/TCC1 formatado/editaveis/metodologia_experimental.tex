@@ -89,7 +89,7 @@ A divisão é por grupos, e não por fotografia, por causa do vazamento observad
 
 A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes do agrupamento e da deduplicação; as contagens finais, em grupos e em imagens, serão registradas após a curadoria.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Estimativa de imagens por partição, antes do agrupamento e da deduplicação}
 	\label{tab:particoes-estudo}
@@ -97,14 +97,14 @@ A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes d
 	\footnotesize
 	\SingleSpacing
 	\setlength{\tabcolsep}{4pt}
-	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.9cm}|r|r|r|r|}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{4.25cm}|>{\raggedleft\arraybackslash}p{1.9cm}|>{\raggedleft\arraybackslash}p{1.95cm}|>{\raggedleft\arraybackslash}p{1.45cm}|>{\raggedleft\arraybackslash}p{1.2cm}|}
 		\hline
-		\textbf{Partição} & \textbf{Função}                                                & \textbf{Hanseníase} & \textbf{Outras condições} & \textbf{Pele normal} & \textbf{Total} \\ \hline
-		Treino (70\%)     & Ajustar os modelos; a validação cruzada escolhe a configuração & 471                 & 1.908                     & 87                   & 2.466          \\ \hline
-		Validação (10\%)  & Escolher os limiares de decisão                                & 67                  & 273                       & 12                   & 352            \\ \hline
-		Teste (20\%)      & Estimar o desempenho, aberto uma única vez                     & 134                 & 545                       & 25                   & 704            \\ \hline
-		Total             &                                                                & 672                 & 2.726                     & 124                  & 3.522          \\ \hline
-		Derm1M            & Somente treino                                                 & +343                & ---                       & ---                  & +343           \\ \hline
+		\textbf{Partição} & \textbf{Função}                                                & \textbf{Hanseníase} & \shortstack[r]{\textbf{Outras}               \\\textbf{condições}} & \shortstack[r]{\textbf{Pele}\\\textbf{normal}} & \textbf{Total} \\ \hline
+		Treino (70\%)     & Ajustar os modelos; a validação cruzada escolhe a configuração & 471                 & 1.908                          & 87  & 2.466 \\ \hline
+		Validação (10\%)  & Escolher os limiares de decisão                                & 67                  & 273                            & 12  & 352   \\ \hline
+		Teste (20\%)      & Estimar o desempenho, aberto uma única vez                     & 134                 & 545                            & 25  & 704   \\ \hline
+		Total             &                                                                & 672                 & 2.726                          & 124 & 3.522 \\ \hline
+		Derm1M            & Somente treino                                                 & +343                & ---                            & --- & +343  \\ \hline
 	\end{tabular}
 	\endgroup
 	\fonte{Autores. Proporções aplicadas às contagens por classe, com arredondamento que preserva os totais.}
@@ -125,7 +125,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 	\caption{Arquitetura do \textit{pipeline} de aprendizado de máquina do estudo}
 	\label{fig:dfd-estudo}
 	% Fonte editável: dados/Arquiteturas/dfd-estudo-tcc2.svg;
-	% o PNG foi exportado do SVG com: inkscape dfd-estudo-tcc2.svg --export-type=png --export-dpi=300
+	% PNG exportado do SVG em 300 dpi com librsvg.
 	\includegraphics[width=0.94\textwidth]{figuras/dfd-estudo-tcc2.png}
 	\fonte{Autores, com fotografias do 31 CSD \cite{kelixo31CSD2025}, licença CC BY-SA 4.0, e do Derm1M \cite{yan2025derm1m}, licença CC BY-NC 4.0.}
 \end{figure}
