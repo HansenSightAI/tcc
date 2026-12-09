@@ -200,19 +200,14 @@ incerteza das métricas recalculando-as em amostras de grupos sorteados com
 reposição, o que preserva a dependência dentro de cada grupo
 \cite{pang2023clusterbootstrap}.
 
-A avaliação dos escores envolve discriminação, desempenho no limiar e
-calibração. A área sob a curva ROC (\metrica{M10}) mede a capacidade de
+A avaliação dos escores envolve discriminação e desempenho no limiar. A área sob a curva ROC (\metrica{M10}) mede a capacidade de
 atribuir escores maiores aos casos positivos, considerando todos os limiares.
 Para converter os escores em decisões, define-se um limiar em dados separados
 do teste, por exemplo maximizando o índice de Youden (sensibilidade mais
 especificidade menos um), que atribui o mesmo peso a \metrica{M1} e
 \metrica{M2} \cite{unal2017}. Em triagem, pode-se priorizar a detecção de casos
 escolhendo a maior especificidade entre os limiares que atingem uma
-sensibilidade mínima. A calibração avalia a correspondência entre as
-probabilidades previstas e as frequências observadas, pelo escore de Brier
-\cite{brier1950} e pelo erro esperado de calibração (\metrica{M12})
-\cite{guo2017calibration}, e pode divergir da discriminação
-\cite{vandengoorbergh2022}.
+sensibilidade mínima.
 
 O aprendizado por atalho ocorre quando o modelo explora características
 associadas à classe na base, como o fundo ou a marca d'água de uma fotografia,
@@ -249,7 +244,7 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 \begingroup
 \SingleSpacing
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5400}}|}
-	\caption{Métricas de avaliação (M1 a M12)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                                                           \\
+	\caption{Métricas de avaliação (M1 a M11)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                                                           \\
 	\hline
 	\textbf{ID}                & \textbf{Dimensão do desempenho}                                       & \textbf{Métrica}                                             & \textbf{Descrição e operacionalização}                                                                                                                                                                                         \\ \hline
 	\endfirsthead
@@ -286,7 +281,6 @@ cujo reconhecimento não equivale ao diagnóstico da doença
 	Precision (mAP)}           & Média, entre as classes, da precisão média (AP) da curva precisão--recall, com o limiar de IoU registrado (\textbf{mAP@0,50}), para caixas ou máscaras \cite{coco}.                                                                                                                                                                              \\ \hline
 	\hypertarget{met:M10}{M10} & Classificação (sem limiar)                                           & \textbf{Área sob a curva ROC (AUC)}                          & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, considerando todos os limiares.                                                                                                                                                                                                                                                                      \\ \hline
 	\hypertarget{met:M11}{M11} & Classes desequilibradas                                              & \textbf{Acurácia balanceada (BACC)}                          & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária.                                                                                                                                                                                                                                                                                \\ \hline
-	\hypertarget{met:M12}{M12} & Calibração dos escores                                                & \textbf{Escore de Brier e erro esperado de calibração (ECE)} & Brier: média do quadrado da diferença entre o escore e o rótulo (0 ou 1). ECE: diferença média, ponderada, entre o escore médio e a proporção observada de positivos por faixa de escore.                                                                                                                                                                      \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}

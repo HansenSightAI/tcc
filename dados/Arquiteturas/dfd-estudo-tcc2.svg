@@ -282,9 +282,7 @@
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="720">•</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="720">AUC, acurácia, precisão</tspan><tspan x="1230" y="738">e F1</tspan></text>
 <text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="762">•</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="762">Brier e diagrama</tspan><tspan x="1230" y="780">de confiabilidade</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#2b3640" text-anchor="start"><tspan x="1218" y="807">•</tspan></text>
-<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="807">IC 95% por bootstrap</tspan><tspan x="1230" y="825">de grupos</tspan></text>
+<text font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#2b3640" text-anchor="start"><tspan x="1230" y="762">IC 95% por bootstrap</tspan><tspan x="1230" y="783">de grupos</tspan></text>
 </g>
 <g id="d4-resultados">
 <rect x="1490" y="634" width="170" height="146" rx="6" fill="#f3f7fd" stroke="#2f6db3" stroke-width="3"/>

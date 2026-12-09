@@ -12,18 +12,18 @@ Neste capítulo é apresentado o planejamento de um estudo observacional, conduz
 \label{subsec:oportunidade}
 \label{subsec:aplicabilidade}
 
-O planejamento responde a parte das lacunas identificadas no Capítulo~\ref{cap:revisao-literatura}. Apenas 2 dos 16 estudos selecionados na revisão desenvolvem modelos que declaram separar os dados por paciente, e nenhum relata acurácia balanceada nem calibração. Também não foram encontrados modelos de fundação aplicados à hanseníase, embora já tenham sido avaliados em outras doenças de pele \cite{yan2025panderm}. Coleções e modelos públicos tornam viável examiná-las com um protocolo reprodutível.
+O planejamento responde a parte das lacunas identificadas no Capítulo~\ref{cap:revisao-literatura}. Apenas 2 dos 16 estudos selecionados na revisão desenvolvem modelos que declaram separar os dados por paciente, e nenhum relata acurácia balanceada. Também não foram encontrados modelos de fundação aplicados à hanseníase, embora já tenham sido avaliados em outras doenças de pele \cite{yan2025panderm}. Coleções e modelos públicos permitem comparar as abordagens em um protocolo reprodutível, com partições por grupos de fotografias relacionadas.
 
 Em uma ferramenta hipotética, o modelo apoiaria a suspeição de hanseníase por profissionais da atenção primária, que encaminhariam à unidade de referência as pessoas com fotografia classificada como suspeita, sem substituir a avaliação clínica. Esse uso justifica a ênfase na sensibilidade e o limiar de sensibilidade de pelo menos 0,90 (Subseção~\ref{subsec:hiperparametros}). O estudo, porém, é retrospectivo, usa fotografias de atlas e de publicações e não valida esse uso, que apenas o motiva.
 
-O método empírico \textit{Data Science} dos \textit{ACM SIGSOFT Empirical Standards} se aplica a estudos que analisam fenômenos existentes por meio de modelagem preditiva \cite{acmSigsoftDataScience}. Os dados já existem e não há intervenção sobre participantes; por isso, o estudo é observacional, e não um experimento. Aplicam-se o suplemento de Amostragem, pelo uso de subconjuntos das coleções (Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}), e o de Visualização de Informação, pelas curvas ROC e diagramas de confiabilidade.
+O método empírico \textit{Data Science} dos \textit{ACM SIGSOFT Empirical Standards} se aplica a estudos que analisam fenômenos existentes por meio de modelagem preditiva \cite{acmSigsoftDataScience}. Os dados já existem e não há intervenção sobre participantes; por isso, o estudo é observacional, e não um experimento. Aplicam-se o suplemento de Amostragem, pelo uso de subconjuntos das coleções (Subseções~\ref{subsec:justificativa-colecao} a~\ref{subsec:particoes}), e o de Visualização de Informação, pelas curvas ROC.
 
 \section{Objetivo e questões específicas}
 \label{sec:objetivo-avaliacao-empirica}
 
 O objetivo deste estudo é avaliar o desempenho de modelos de fundação na identificação de hanseníase em fotografias clínicas de pele, comparando-os com um classificador trivial e com a reimplementação da abordagem de \citeonline{lima2023dissertacao}, em coleções públicas de imagens.
 
-Visando responder à questão principal de pesquisa do trabalho, apresentada na Subseção~\ref{subsec:questao-norteadora} (\textit{Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil?}), a abordagem GQM de \citeonline{basili1994} foi utilizada para desdobrar o objetivo do estudo de ciência de dados em quatro questões específicas, derivadas da questão principal, cada uma associada às respectivas métricas (Tabela~\ref{tab:gqm-questoes-metricas}). Em conjunto, as respostas a essas quatro questões contribuem para responder à questão principal ao operacionalizar a avaliação: mensurar o desempenho das abordagens, comparar seus resultados, contextualizá-los perante a literatura e examinar a calibração dos escores.
+Visando responder à questão principal de pesquisa do trabalho, apresentada na Subseção~\ref{subsec:questao-norteadora} (\textit{Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil?}), a abordagem GQM de \citeonline{basili1994} foi utilizada para desdobrar o objetivo do estudo de ciência de dados em três questões específicas, derivadas da questão principal, cada uma associada às respectivas métricas (Tabela~\ref{tab:gqm-questoes-metricas}). Em conjunto, as respostas a essas três questões contribuem para responder à questão principal ao operacionalizar a avaliação: mensurar o desempenho das abordagens, comparar seus resultados, contextualizá-los perante a literatura.
 
 \begingroup
 \footnotesize
@@ -46,8 +46,6 @@ Visando responder à questão principal de pesquisa do trabalho, apresentada na 
 	                 & Diferença ($\Delta$) de acurácia balanceada (\metrica{M11}) de cada modelo de fundação contra a linha de base de Lima, com IC de 95\%                                                        \\ \hline
 	\hypertarget{questao-q3}{Q3}. Os resultados podem ser situados em relação aos relatados na literatura?
 	                 & Acurácia (\metrica{M5}), precisão (\metrica{M3}) e $F_1$ (\metrica{M4}), para discussão qualitativa                                                                                          \\ \hline
-	\hypertarget{questao-q4}{Q4}. Os escores das abordagens estão calibrados?
-	                 & Escore de Brier (\metrica{M12}) e diagrama de confiabilidade, sem recalibração dos escores                                                                                                   \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -232,7 +230,7 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 
 A linha de base da literatura é a reprodução da abordagem de \citeonline{lima2023dissertacao}, definida na orientação do trabalho. O DINOv3 e o PanDerm-Base foram escolhidos por serem modelos de fundação recentes, um pré-treinado em imagens gerais e o outro em imagens dermatológicas \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). Os contrastes são apenas a lógica dessa escolha: escala (ViT-S $\times$ ViT-B), arquitetura (ViT-B $\times$ ConvNeXt-B) e domínio (DINOv3 ViT-B $\times$ PanDerm-Base).
 
-Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; na linha de base de Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}. Como ambos deslocam os escores para a classe positiva, a calibração (questão \hyperlink{questao-q4}{Q4}) será avaliada nos escores como produzidos \cite{guo2017calibration}.
+Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; na linha de base de Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}.
 
 A reimplementação de Lima segue a configuração da dissertação \cite{lima2023dissertacao}, versão estendida do capítulo de livro incluído na revisão \cite{lima2024skin}, que não informa separação por paciente e usa várias fotografias da mesma lesão, o que pode inflar os resultados publicados. O cenário original opunha hanseníase a câncer de pele; aqui, a classe negativa reúne outras dermatoses e pele normal. Será usado \textit{scikit-learn} (o original usou o Weka), com as mesmas partições, sementes e teste dos modelos de fundação, três Random Forests e média dos escores. A configuração é fixa, sem busca de hiperparâmetros nem aumento de dados, como no original, de modo que a comparação mostra se modelos adaptados superam a abordagem como publicada, e não se o ganho vem só da busca. A segunda linha de base, o classificador trivial, atribui a todas as fotografias a classe mais frequente do treino e é o piso: acurácia balanceada (\metrica{M11}) e AUC de 0,50. Os demais estudos não são comparáveis diretamente, pelas diferenças de coleções, classes e partições; seus resultados contextualizarão os achados (questão \hyperlink{questao-q3}{Q3}).
 
@@ -361,13 +359,13 @@ O treinamento e a inferência serão executados no Google Colab Pro, com placa g
 \subsection{Descrição e justificativa das métricas}
 \label{subsec:descricao-metricas}
 
-A medida principal será a acurácia balanceada (\metrica{M11}), média entre a sensibilidade para hanseníase (\metrica{M1}) e a especificidade para as outras condições (\metrica{M2}); ela atribui o mesmo peso às duas classes e não é inflada pelo desequilíbrio entre elas. A acurácia, a precisão e o $F_1$ (questão \hyperlink{questao-q3}{Q3}) dependem da prevalência das classes no teste. A calibração (questão \hyperlink{questao-q4}{Q4}) será examinada também pelo diagrama de confiabilidade \cite{guo2017calibration}.
+A medida principal será a acurácia balanceada (\metrica{M11}), média entre a sensibilidade para hanseníase (\metrica{M1}) e a especificidade para as outras condições (\metrica{M2}); ela atribui o mesmo peso às duas classes e não é inflada pelo desequilíbrio entre elas. A acurácia, a precisão e o $F_1$ (questão \hyperlink{questao-q3}{Q3}) dependem da prevalência das classes no teste.
 
 \subsection{Justificativa das estatísticas e das heurísticas}
 \label{subsec:justificativa-estatisticas}
 \label{subsec:alem-valores-unicos}
 
-Os IC de 95\% das métricas e do $\Delta$ virão de \textit{bootstrap} por grupos, com 2.000 reamostragens estratificadas por classe e percentis, que preserva os grupos de fotografias relacionadas \cite{pang2023clusterbootstrap}. O limiar de sensibilidade de pelo menos 0,90 segue a convenção de triagem de evitar a perda de casos \cite{unal2017}. O escore de Brier, com o diagrama de confiabilidade, mostra se o escore corresponde à frequência observada \cite{brier1950,guo2017calibration}.
+Os IC de 95\% das métricas e do $\Delta$ virão de \textit{bootstrap} por grupos, com 2.000 reamostragens estratificadas por classe e percentis, que preserva os grupos de fotografias relacionadas \cite{pang2023clusterbootstrap}. O limiar de sensibilidade de pelo menos 0,90 segue a convenção de triagem de evitar a perda de casos \cite{unal2017}.
 
 \subsection{Ameaças à validade}
 \label{sec:validade-avaliacao-empirica}

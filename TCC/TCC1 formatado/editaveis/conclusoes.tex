@@ -20,23 +20,23 @@ revisão, e o 6, pelo planejamento do estudo (Tabela~\ref{tab:situacao-objetivos
 \SingleSpacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
-	\caption{Situação dos objetivos específicos}\label{tab:situacao-objetivos}                                                                                                                                                          \\
+	\caption{Situação dos objetivos específicos}\label{tab:situacao-objetivos}                                                                                                              \\
 	\hline
-	\textbf{Objetivo específico}                                                                    & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
+	\textbf{Objetivo específico}                        & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:situacao-objetivos} (continuação)}}                                                                                                                                         \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:situacao-objetivos} (continuação)}}                                                                                             \\
 	\hline
-	\textbf{Objetivo específico}                                                                    & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
+	\textbf{Objetivo específico}                        & \textbf{Situação} & \textbf{Onde é atendido}                                                                                      \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                    \\
 	\endfoot
 	\endlastfoot
-	1. Tarefas, modelos e abordagens & Concluído         & Subseções~\ref{subsec:rq1-tecnicas} e~\ref{subsec:rq6-modelos}; Apêndice~\ref{apend:inventario-modelos}       \\ \hline
-	2. Dados, populações e tons de pele & Concluído         & Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq5-rq6-tom-pele}; Apêndice~\ref{apend:inventario-datasets} \\ \hline
-	3. Avaliação, métricas e resultados & Concluído         & Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq4-metricas}                                                \\ \hline
-	4. Generalização e tom de pele & Concluído         & Subseções~\ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}                                      \\ \hline
-	5. Limitações e lacunas & Concluído         & Seção~\ref{sec:resultados-revisao} e Capítulo~\ref{cap:metodologia-experimental}                              \\ \hline
-	6. Planejar o estudo (método \textit{Data Science}) & Planejado & Capítulo~\ref{cap:metodologia-experimental}; execução na segunda etapa \\ \hline
+	1. Tarefas, modelos e abordagens                    & Concluído         & Subseções~\ref{subsec:rq1-tecnicas} e~\ref{subsec:rq6-modelos}; Apêndice~\ref{apend:inventario-modelos}       \\ \hline
+	2. Dados, populações e tons de pele                 & Concluído         & Subseções~\ref{subsec:rq2-datasets} e~\ref{subsec:rq5-rq6-tom-pele}; Apêndice~\ref{apend:inventario-datasets} \\ \hline
+	3. Avaliação, métricas e resultados                 & Concluído         & Subseções~\ref{subsec:rq3-metodos} e~\ref{subsec:rq4-metricas}                                                \\ \hline
+	4. Generalização e tom de pele                      & Concluído         & Subseções~\ref{subsec:rq5-rq6-tom-pele} e~\ref{subsec:rq7-generalizacao}                                      \\ \hline
+	5. Limitações e lacunas                             & Concluído         & Seção~\ref{sec:resultados-revisao} e Capítulo~\ref{cap:metodologia-experimental}                              \\ \hline
+	6. Planejar o estudo (método \textit{Data Science}) & Planejado         & Capítulo~\ref{cap:metodologia-experimental}; execução na segunda etapa                                        \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
@@ -53,8 +53,8 @@ deles com validação cruzada, e 1 também testa em outra base (HAM10000), sem
 informar as classes testadas nem demonstrar a presença da hanseníase nela.
 Apenas 2 declaram separar as imagens por paciente, o que não permite descartar
 o vazamento entre fotografias do mesmo paciente \cite{kapoor2023}. A acurácia e
-a sensibilidade são as métricas mais relatadas, e a acurácia balanceada e a
-calibração não aparecem. Os indicadores globais podem esconder o desempenho na
+a sensibilidade são as métricas mais relatadas, e a acurácia balanceada
+não aparece. Os indicadores globais podem esconder o desempenho na
 doença: em um estudo \cite{yotsu2023}, o acerto da hanseníase (12\% e 13\%) foi
 muito inferior ao global (77\% e 80\%).
 Nenhum dos 17 estudos com dados reporta desempenho por tom de pele, e as
@@ -64,19 +64,18 @@ diferenças entre bases, classes e procedimentos impedem a comparação numéric
 \label{sec:resposta-questao}
 
 A questão norteadora (Subseção~\ref{subsec:questao-norteadora}) pergunta como
-avaliar o desempenho desses modelos. As lacunas da revisão indicam seis
+avaliar o desempenho desses modelos. As lacunas da revisão indicam cinco
 requisitos para que o resultado seja interpretável: (i) dividir os dados por
 grupo ou paciente, de modo que fotografias da mesma pessoa ou lesão não
 estejam ao mesmo tempo no treino e no teste; (ii) relatar o resultado
 específico da hanseníase, além das medidas globais; (iii) adotar uma medida
-robusta ao desequilíbrio entre classes; (iv) avaliar a calibração dos
-escores; (v) testar em outra coleção, independente da usada no
-desenvolvimento; e (vi) estratificar o desempenho por tom de pele. Esses
+robusta ao desequilíbrio entre classes; (iv) testar em outra coleção,
+independente da usada no desenvolvimento; e (v) estratificar o desempenho
+por tom de pele. Esses
 requisitos derivam dos estudos revisados, e não de uma norma estabelecida, e
 atendê-los não demonstra utilidade em serviços de saúde. O estudo planejado
-cobre (ii), (iii) e (iv), cobre (i) em parte e não cobre (v) nem (vi) nesta
+cobre (ii) e (iii), cobre (i) em parte e não cobre (iv) nem (v) nesta
 etapa (Tabela~\ref{tab:lacunas-decisoes}).
-
 
 O planejamento do Capítulo~\ref{cap:metodologia-experimental} mantém
 fotografias relacionadas no mesmo grupo em todas as partições (70\% para
@@ -93,24 +92,23 @@ classe negativa.
 \SingleSpacing
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-	\caption{Lacunas da revisão, decisões do planejamento e cobertura}\label{tab:lacunas-decisoes} \\
+	\caption{Lacunas da revisão, decisões do planejamento e cobertura}\label{tab:lacunas-decisoes}                                                                                                             \\
 	\hline
-	\textbf{Lacuna da revisão} & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}} & \textbf{Cobertura} \\ \hline
+	\textbf{Lacuna da revisão}                                                & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}}                 & \textbf{Cobertura}                           \\ \hline
 	\endfirsthead
-	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:lacunas-decisoes} (continuação)}} \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:lacunas-decisoes} (continuação)}}                                                                                                                  \\
 	\hline
-	\textbf{Lacuna da revisão} & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}} & \textbf{Cobertura} \\ \hline
+	\textbf{Lacuna da revisão}                                                & \textbf{Decisão do Capítulo~\ref{cap:metodologia-experimental}}                 & \textbf{Cobertura}                           \\ \hline
 	\endhead
-	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}} \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                       \\
 	\endfoot
 	\endlastfoot
-	Unidade da divisão não informada em 14 dos 16 estudos; risco de vazamento & Grupos de fotografias relacionadas em todas as partições (70/10/20\%) & Parcial: as fontes não identificam pacientes \\ \hline
-	Medidas globais podem esconder o desempenho na hanseníase & Sensibilidade, especificidade e AUC, com intervalos de 95\% & Total \\ \hline
-	Acurácia balanceada não aparece nos estudos & Acurácia balanceada como medida principal & Total \\ \hline
-	Calibração não avaliada & Escore de Brier e diagrama de confiabilidade & Total \\ \hline
-	Teste em outra base raro e sem hanseníase demonstrada & Teste interno; repetição no AI4Leprosy se o acesso for concedido & Não, por ora: depende do acesso \\ \hline
-	Nenhum estudo reporta desempenho por tom de pele & Não tratado & Não \\ \hline
-	Resultados não comparáveis numericamente entre estudos & Mesmo teste para todas as abordagens; reprodução de uma abordagem da literatura & Parcial: comparação direta impraticável \\ \hline
+	Unidade da divisão não informada em 14 dos 16 estudos; risco de vazamento & Grupos de fotografias relacionadas em todas as partições (70/10/20\%)           & Parcial: as fontes não identificam pacientes \\ \hline
+	Medidas globais podem esconder o desempenho na hanseníase                 & Sensibilidade, especificidade e AUC, com intervalos de 95\%                     & Total                                        \\ \hline
+	Acurácia balanceada não aparece nos estudos                               & Acurácia balanceada como medida principal                                       & Total                                        \\ \hline
+	Teste em outra base raro e sem hanseníase demonstrada                     & Teste interno; repetição no AI4Leprosy se o acesso for concedido                & Não, por ora: depende do acesso              \\ \hline
+	Nenhum estudo reporta desempenho por tom de pele                          & Não tratado                                                                     & Não                                          \\ \hline
+	Resultados não comparáveis numericamente entre estudos                    & Mesmo teste para todas as abordagens; reprodução de uma abordagem da literatura & Parcial: comparação direta impraticável      \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Autores.}
