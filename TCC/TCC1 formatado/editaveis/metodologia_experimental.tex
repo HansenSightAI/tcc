@@ -79,7 +79,7 @@ hanseníase do Derm1M complementará apenas o treino
 		\href{https://huggingface.co/datasets/redlessone/Derm1M}{Derm1M}, subconjunto de hanseníase \cite{yan2025derm1m}      & 343 fotografias clínicas                      & Positiva            & Somente treino            \\ \hline
 	\end{tabular}
 	\endgroup
-	\fonte{Autores. Contagens anteriores à seleção final de fotografias clínicas e à deduplicação. Os nomes das fontes contêm os links das coleções.}
+	\fonte{Autores.}
 \end{table}
 
 O 31 CSD reúne imagens do Atlas e do ISIC. Excluídas as sete categorias
@@ -135,7 +135,7 @@ A Tabela~\ref{tab:particoes-estudo} estima as quantidades por partição antes d
 		Derm1M            & Somente treino                                                 & +343                & ---                            & --- & +343  \\ \hline
 	\end{tabular}
 	\endgroup
-	\fonte{Autores. Proporções aplicadas às contagens por classe, com arredondamento que preserva os totais.}
+	\fonte{Autores.}
 \end{table}
 
 As imagens do Derm1M que correspondam a fotografias da validação ou do teste serão retiradas; na validação cruzada, saem também as relacionadas à dobra deixada de fora. Quanto à precisão do teste, pela aproximação normal \cite{hajiantilaki2014}, para sensibilidade de 0,80, o IC de 95\% tem semiamplitude de cerca de 12, 10 e 8 pontos percentuais com 40, 60 e 100 grupos positivos; o teste terá cerca de 134 fotografias positivas, e o número de grupos será menor.
@@ -255,7 +255,7 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 		DINOv3 ViT-S, ViT-B e ConvNeXt-B & ViT-S/16 (21 milhões de parâmetros), ViT-B/16 (86 milhões) e ConvNeXt-B (89 milhões); destilação do DINOv3, pré-treinado em imagens gerais & \multirow{2}{=}{Ajuste parcial dos últimos blocos e camada linear de classificação}                                                                \\ \cline{1-2}
 		PanDerm-Base                     & ViT-B/16 (cerca de 86 milhões de parâmetros); imagens dermatológicas, com composição não detalhada para a variante Base                    &                                                                                                                                                      \\ \hline
 	\end{tabular}
-	\fonte{Autores, com base nas referências indicadas.}
+	\fonte{Autores.}
 \end{table}
 
 A linha de base é a reimplementação adaptada de \citeonline{lima2023dissertacao}, definida em conjunto com os orientadores. DINOv3 e PanDerm-Base foram escolhidos pelo pré-treino em imagens gerais e dermatológicas, respectivamente \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). A escolha cobre dois tamanhos de ViT, uma arquitetura convolucional e dois tipos de pré-treino.
@@ -288,7 +288,21 @@ no Apêndice~\ref{apend:procedimento-experimental}, detalha a seleção, o retre
 
 A busca em grade avaliará 9 combinações de taxa de aprendizado e número de blocos descongelados por modelo de fundação, usando apenas as dobras do treino e mantendo os demais parâmetros fixos (Tabela~\ref{tab:grade-hiperparametros}). Para os quatro modelos, serão 180 execuções com cinco dobras ou 108 com três, além dos 12 retreinos e das execuções da linha de base de Lima. As taxas são escolhas iniciais dos autores; uma verificação inicial do treinamento, com uma configuração em uma dobra, observará se a perda diminui. Compara-se a melhor configuração de cada arquitetura, sem isolar o efeito do número de blocos descongelados \cite{acmSigsoftDataScience}.
 
-\begin{table}[!htbp]
+A busca usará uma semente e registrará a AUC após cada época. O treino
+será interrompido após cinco épocas sem melhora ou ao atingir 30, retendo
+a primeira época de melhor AUC. Empates serão resolvidos pela menor taxa
+de aprendizado e, depois, por menos blocos descongelados. O retreino partirá
+dos pesos pré-treinados e durará a mediana das melhores épocas. Serão usadas
+três sementes, com média dos escores \cite{bouthillier2021}; as métricas
+individuais serão relatadas como média $\pm$ desvio padrão.
+
+A validação (10\%) definirá o limiar de maior especificidade com
+sensibilidade de pelo menos 0,90, meta do protocolo para triagem
+(Seção~\ref{sec:oportunidade-aplicabilidade}), sem garantia de atingi-la no
+teste. Se nenhum ponto atingir a meta, será usado o de maior sensibilidade,
+registrando-se o não atendimento.
+
+\begin{table}[H]
 	\centering
 	\caption[Hiperparâmetros dos modelos]{Hiperparâmetros buscados e fixados nos modelos de fundação}
 	\label{tab:grade-hiperparametros}
@@ -306,22 +320,8 @@ A busca em grade avaliará 9 combinações de taxa de aprendizado e número de b
 		Demais ajustes                                                & Camada linear sempre treinada; demais pesos congelados; AdamW com decaimento de pesos 0,05; aquecimento linear e cosseno; lote de 32 fotografias & Fixo              \\ \hline
 	\end{tabular}
 	\endgroup
-	\fonte{Autores. Blocos numerados da entrada para a saída. A linha de base de Lima mantém a configuração original (Tabela~\ref{tab:modelos-avaliados}).}
+	\fonte{Autores.}
 \end{table}
-
-A busca usará uma semente e registrará a AUC após cada época. O treino
-será interrompido após cinco épocas sem melhora ou ao atingir 30, retendo
-a primeira época de melhor AUC. Empates serão resolvidos pela menor taxa
-de aprendizado e, depois, por menos blocos descongelados. O retreino partirá
-dos pesos pré-treinados e durará a mediana das melhores épocas. Serão usadas
-três sementes, com média dos escores \cite{bouthillier2021}; as métricas
-individuais serão relatadas como média $\pm$ desvio padrão.
-
-A validação (10\%) definirá o limiar de maior especificidade com
-sensibilidade de pelo menos 0,90, meta do protocolo para triagem
-(Seção~\ref{sec:oportunidade-aplicabilidade}), sem garantia de atingi-la no
-teste. Se nenhum ponto atingir a meta, será usado o de maior sensibilidade,
-registrando-se o não atendimento.
 
 \section{Instrumentação}
 \label{sec:instrumentacao}
