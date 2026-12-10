@@ -2,97 +2,35 @@
 \chapter{Referencial teórico}
 \label{cap:referencial-teorico}
 
-Neste capítulo são apresentados os conceitos que fundamentam a investigação.
-Inicialmente, são abordadas a pesquisa empírica em engenharia de software,
-a ciência de dados e as revisões da literatura. Em seguida, são
-apresentados aspectos da hanseníase, da aplicação de aprendizado de máquina
-a imagens de pele e das medidas usadas na avaliação dos modelos.
+Este capítulo apresenta os conceitos que fundamentam a investigação: pesquisa
+empírica, ciência de dados, hanseníase, aprendizado de máquina em imagens de
+pele e medidas de avaliação.
 
 \section{Pesquisa empírica em engenharia de software}
 
-A engenharia de software é uma disciplina transversal, que vai de questões
-técnicas a aspectos sociais e psicológicos, e o desenvolvimento de software
-depende fortemente das pessoas que o realizam. Tratá-la como disciplina
-científica implica usar métodos científicos tanto para pesquisar quanto para
-decidir mudanças na forma de desenvolver software. Nesse sentido,
-\citeonline{wohlin2024} apresentam quatro abordagens gerais de pesquisa: a científica, que constrói um modelo a partir
-da observação do mundo; a de engenharia, que estuda soluções existentes,
-propõe mudanças e as avalia; a empírica, que propõe um modelo e o avalia por
-meio de estudos empíricos; e a analítica, que propõe uma teoria formal e a
-compara com observações. Como o desenvolvimento de software é governado em
-grande parte pelo comportamento humano, raramente se obtêm leis formais, e os
-estudos empíricos ganham papel central na produção de evidências
-\cite{wohlin2024}.
-
 A pesquisa empírica utiliza observações e dados para investigar fenômenos,
-avaliar propostas e fundamentar conclusões. Na engenharia de software, as
-principais estratégias empíricas são os estudos sistemáticos de literatura,
-os levantamentos (\textit{surveys}), os experimentos e os estudos de caso
-\cite{wohlin2024}:
-
-\begin{itemize}
-	\item \textbf{Estudo sistemático de literatura:} resume e organiza o
-	      conhecimento de uma área a partir de publicações existentes. O
-	      pesquisador controla pouco a execução, pois depende do que foi
-	      publicado, mas controla as medidas extraídas.
-	\item \textbf{Levantamento:} coleta, em geral por questionários, opiniões e
-	      percepções de uma população, de forma retrospectiva. Tem baixo custo,
-	      mas não permite controlar a execução nem as medidas.
-	\item \textbf{Experimento:} investigação formal, rigorosa e controlada, em
-	      que os fatores de interesse são manipulados e os demais mantidos
-	      constantes, com foco em dados quantitativos.
-	\item \textbf{Estudo de caso:} examina um fenômeno no contexto real de um
-	      projeto em andamento, com desenho flexível e pouco controle sobre a
-	      execução.
-\end{itemize}
-
-A Tabela~\ref{tab:estrategias-empiricas} compara essas estratégias quanto ao
-controle, ao custo, à facilidade de replicação e ao tipo de dado. Elas não são
-ortogonais: um estudo pode combinar estratégias ou situar-se entre duas
-delas, e a escolha depende das condições da investigação, de seu propósito,
-dos recursos disponíveis e da forma de análise pretendida
-\cite{wohlin2024}.
-
-\begingroup
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.6cm}|>{\footnotesize\raggedright\arraybackslash}p{2.5cm}|>{\footnotesize\raggedright\arraybackslash}p{2.4cm}|>{\footnotesize\raggedright\arraybackslash}p{2.3cm}|>{\footnotesize\raggedright\arraybackslash}p{2.4cm}|}
-	\caption{Comparação das principais estratégias empíricas em engenharia de software}\label{tab:estrategias-empiricas}                                         \\
-	\hline
-	\textbf{Fator}           & \textbf{Estudo sistemático de literatura} & \textbf{Levantamento}        & \textbf{Experimento}    & \textbf{Estudo de caso}      \\ \hline
-	\endfirsthead
-	\multicolumn{5}{l}{\footnotesize\textit{Tabela~\ref{tab:estrategias-empiricas} (continuação)}}                                                               \\
-	\hline
-	\textbf{Fator}           & \textbf{Estudo sistemático de literatura} & \textbf{Levantamento}        & \textbf{Experimento}    & \textbf{Estudo de caso}      \\ \hline
-	\endhead
-	\multicolumn{5}{r}{\footnotesize\textit{continua na próxima página}}                                                                                         \\
-	\endfoot
-	\endlastfoot
-	Controle da execução     & Parcial                                   & Não                          & Sim                     & Não                          \\ \hline
-	Controle das medidas     & Sim                                       & Não                          & Sim                     & Sim                          \\ \hline
-	Custo da investigação    & Médio                                     & Baixo                        & Alto                    & Alto                         \\ \hline
-	Facilidade de replicação & Alta                                      & Alta                         & Alta                    & Média                        \\ \hline
-	Tipo de desenho          & Fixo                                      & Fixo                         & Fixo                    & Flexível                     \\ \hline
-	Dados                    & Qualitativos e quantitativos              & Qualitativos e quantitativos & Sobretudo quantitativos & Qualitativos e quantitativos \\ \hline
-\end{longtable}
-\endgroup
-\fonte{Adaptado de \citeonline{wohlin2024}.}
-
-Além dessas estratégias, \citeonline{wohlin2015} descrevem metodologias que
-combinam métodos, processos e arcabouços, como o estudo de caso, a
+avaliar propostas e fundamentar conclusões. Como o desenvolvimento de software
+é governado em grande parte pelo comportamento humano, raramente se obtêm
+leis formais, e os estudos empíricos ganham papel central na produção de
+evidências \cite{wohlin2024}. As principais estratégias empíricas da engenharia
+de software são os estudos sistemáticos de literatura, os levantamentos
+(\textit{surveys}), os experimentos e os estudos de caso, que diferem quanto
+ao controle da execução e das medidas, ao custo, à facilidade de replicação e
+ao tipo de dado. A escolha depende do propósito, dos recursos disponíveis e da forma de análise
+pretendida \cite{wohlin2024}.
+\citeonline{wohlin2015} descrevem ainda metodologias, como o estudo de caso, a
 pesquisa-ação e a \textit{design science}, e métodos de coleta como a pesquisa
-em arquivo, que analisa dados já registrados por pessoas ou organizações, e a
-simulação. A pesquisa em arquivo é a base dos estudos que analisam dados
-existentes, como repositórios de software ou conjuntos de imagens já
-anotados.
+em arquivo, que analisa dados já registrados, como repositórios de software ou
+conjuntos de imagens já anotados.
 
 É nesse ponto que se situa a ciência de dados. Estudos de ciência de dados em
 engenharia de software analisam fenômenos ou artefatos por meio de métodos
 centrados em dados, como o aprendizado de máquina, e a ACM SIGSOFT mantém, ao
-lado dos padrões para experimentos e estudos de caso, um padrão específico
-para esse tipo de estudo \cite{acmSigsoftDataScience}. No presente trabalho,
-a pesquisa em arquivo fornece os dados secundários do estudo computacional.
-A abordagem de ciência de dados orienta a investigação preditiva a partir
-desses dados. A revisão estruturada da literatura fundamenta a escolha das
-arquiteturas e a discussão dos procedimentos de avaliação.
+lado dos métodos empíricos para experimentos e estudos de caso, o método
+empírico \textit{Data Science} \cite{acmSigsoftDataScience}. No presente
+trabalho, a pesquisa em arquivo fornece os dados secundários do estudo
+computacional, e a ciência de dados orienta a investigação preditiva a partir
+deles.
 
 \subsection{Ciência de dados na avaliação de modelos}
 \label{subsec:ciencia-de-dados}
@@ -100,184 +38,122 @@ arquiteturas e a discussão dos procedimentos de avaliação.
 A ciência de dados reúne métodos para estudar sistematicamente os dados e
 extrair deles padrões que possam ser avaliados em novas observações.
 \citeonline{dhar2013} destaca a capacidade preditiva como critério para
-examinar a robustez desses padrões. Na visão computacional, essa perspectiva
-permite investigar em que medida um modelo identifica os padrões de
-interesse em imagens que não foram usadas para ajustá-lo. A interpretação
-do desempenho se restringe às condições avaliadas. Inferências causais
-exigem pressupostos e evidências sobre como os dados foram gerados
-\cite{dhar2013}.
+examinar a robustez desses padrões. A interpretação do desempenho se restringe
+às condições avaliadas, pois inferências causais exigem pressupostos e
+evidências sobre como os dados foram gerados \cite{dhar2013}.
 
-O padrão \textit{Data Science} da ACM SIGSOFT estabelece critérios para a
-condução e o relato desses estudos, incluindo modelagem preditiva
-\cite{acmSigsoftDataScience}. O protocolo específico do estudo, que define
-como curar as fotografias, adaptar os modelos e avaliá-los no teste
-reservado, é apresentado no
-Capítulo~\ref{cap:metodologia-experimental}.
+O método empírico \textit{Data Science} da ACM SIGSOFT estabelece critérios
+para a condução e o relato desses estudos, incluindo a modelagem preditiva
+\cite{acmSigsoftDataScience}. Entre eles estão a justificativa da seleção dos
+dados, a descrição do pré-processamento, a documentação dos modelos e do
+ambiente computacional, a justificativa das métricas e a discussão dos métodos
+de referência disponíveis ou da impossibilidade de comparação direta. O
+protocolo do estudo é apresentado no Capítulo~\ref{cap:metodologia-experimental}.
 
-Entre os critérios essenciais estão a justificativa da seleção dos dados,
-a descrição do pré-processamento e das transformações aplicadas, a
-documentação dos modelos e do ambiente computacional e a justificativa das
-métricas e dos procedimentos de análise. O padrão orienta a discussão dos
-métodos de referência disponíveis e de suas limitações. Quando esses
-métodos não existem ou a comparação direta é impraticável, cabe justificar
-essa condição \cite{acmSigsoftDataScience}.
+Na avaliação preditiva, a validação serve para escolher configurações e o teste
+reservado estima o desempenho depois que essas decisões foram tomadas. A
+divisão deve considerar a unidade de agrupamento: fotografias da mesma lesão ou
+do mesmo paciente compartilham características, e, se aparecem no treino e no
+teste, as estimativas podem ser infladas, situação classificada como vazamento
+de dados \cite{kapoor2023}.
 
-Na avaliação preditiva, a validação serve para escolher configurações
-e o teste reservado estima o desempenho do modelo depois que essas
-decisões foram tomadas. A divisão deve considerar a unidade de
-agrupamento. Por exemplo, fotografias da mesma lesão podem compartilhar
-características decorrentes do objeto ou da captura. Manter essas
-fotografias na mesma partição reduz a dependência entre os dados
-de desenvolvimento e teste \cite{kapoor2023}. Quando as partições
-pertencem a uma mesma coleção, o resultado caracteriza a avaliação
-interna. A avaliação externa examina o desempenho em novos dados,
-cuja origem e condições de coleta precisam ser caracterizadas
-\cite{muneer2026realfm}.
-
-O relato do desempenho deve informar a variabilidade ou a incerteza das
-estimativas e discutir as ameaças à validade
-\cite{acmSigsoftDataScience,wohlin2024}. Segundo \citeonline{kapoor2023},
-quando imagens de um mesmo paciente aparecem nos dados de treino e de teste,
-as estimativas de desempenho podem ser infladas, sendo essa situação
-classificada como vazamento de dados por falta de independência entre as
-amostras de treino e de teste. Como exemplo, os autores
-citam um estudo de histopatologia que usou observações do mesmo paciente nos
-dois conjuntos. O mesmo risco se aplica a fotografias de pele de um mesmo
-paciente. A origem e a qualidade dos dados
-também afetam a interpretação. Em um estudo sobre defeitos de software,
-\citeonline{ghotra2015} observaram que a conclusão sobre a influência da
-técnica de classificação mudou ao repetir a avaliação com outros conjuntos
-de dados. A inspeção manual de parte dos dados e a disponibilização de
-materiais para replicação são práticas desejáveis. O padrão apresenta a
-triangulação com outras fontes como atributo extraordinário
-\cite{acmSigsoftDataScience}.
+\label{sec:avaliacao-generalizacao}
+A generalização é a capacidade de manter o desempenho em novos dados. A
+avaliação interna usa dados reservados das fontes do desenvolvimento; a
+externa utiliza dados de outra origem, cujas populações e condições de coleta
+precisam ser caracterizadas \cite{muneer2026realfm}. A avaliação externa pode
+ser retrospectiva ou prospectiva, mas investigar o impacto clínico exige
+observar também os efeitos do uso do modelo nas decisões de cuidado ou nos
+desfechos dos pacientes \cite{park2020phases}.
 
 \subsection{Revisões da literatura}
 
-A literatura descreve vários tipos de revisão, que diferem quanto à abrangência
-da busca, à avaliação da qualidade dos estudos, à forma de síntese e à análise
-\cite{grant2009typology}. A revisão sistemática parte de questões de pesquisa
-e de um protocolo que orienta a busca, a seleção, a avaliação e a síntese dos
-estudos. Entre os elementos a registrar estão as fontes e estratégias de
-busca, os critérios de seleção e os procedimentos de extração de dados
-\cite{kitchenham2007,wohlin2024}. A descrição dessas decisões permite examinar
-o alcance e as limitações do conjunto de estudos identificado.
-
-No presente trabalho, a revisão é empregada para compreender como modelos
-aplicados a imagens de pele relacionadas à hanseníase são avaliados. O
-Capítulo~\ref{cap:revisao-literatura} define a revisão estruturada adotada e a
-situa em relação aos tipos descritos acima. Nele também são apresentados o
-protocolo, o papel das ferramentas de apoio na condução da revisão
-(Figura~\ref{fig:fluxo-metodologico-ia}) e os resultados.
+A revisão sistemática parte de questões de pesquisa e de um protocolo que orienta a busca,
+a seleção e a síntese dos estudos e registra as fontes de busca, os critérios de
+seleção e os procedimentos de extração \cite{kitchenham2007,wohlin2024}, o que
+permite examinar o alcance e as limitações do conjunto identificado. A revisão
+estruturada adotada neste trabalho está no Capítulo~\ref{cap:revisao-literatura}.
 
 \section{Hanseníase e identificação de manifestações cutâneas}
 
 \subsection{Caracterização e contexto}
 
-A hanseníase é uma infecção crônica por \textit{Mycobacterium leprae} que
-afeta principalmente a pele e os nervos periféricos \cite{brasil2022pcdt}.
+A hanseníase é uma infecção crônica que afeta sobretudo a pele e os
+nervos periféricos, causada principalmente por \textit{Mycobacterium leprae}
+e, em algumas regiões, por \textit{Mycobacterium lepromatosis} \cite{brasil2022pcdt,deps2024}.
 A transmissão ocorre sobretudo pela inalação de gotículas no contato próximo
 e prolongado com pessoas sem tratamento, especialmente as com alta carga
-bacilar \cite{brasil2022pcdt,oms2018diretrizes}. Estima-se que  poucas pessoas expostas ao bacilo
-desenvolvam a doença \cite{oms2018diretrizes}. A poliquimioterapia, tratamento
-de primeira linha, permite a cura e interrompe a transmissão
-\cite{brasil2022pcdt}. O diagnóstico e o tratamento precoces reduzem o risco
-de incapacidades físicas \cite{brasil2022pcdt,lastoria2014part2}.
+bacilar, e poucas pessoas expostas ao bacilo desenvolvem a doença
+\cite{brasil2022pcdt,oms2018diretrizes}. A poliquimioterapia permite a cura e
+interrompe a transmissão, e o diagnóstico e o tratamento precoces reduzem o
+risco de incapacidades físicas \cite{brasil2022pcdt}.
 
 A hanseníase integra o grupo das doenças tropicais negligenciadas, que
-predominam em comunidades empobrecidas de áreas tropicais e em regiões sem
-serviços de saúde de qualidade. Essas doenças são chamadas negligenciadas por
-estarem quase ausentes da agenda global de saúde e por contarem com recursos
-muito limitados \cite{oms2025dtn}. No Brasil, a hanseníase está entre as cinco
+predominam em comunidades empobrecidas de áreas tropicais e contam com
+recursos muito limitados \cite{oms2025dtn}. No Brasil, está entre as cinco
 doenças negligenciadas definidas como prioritárias pelo Ministério da Saúde
-\cite{lima2024skin}. Como apresentado no Capítulo~\ref{cap:introducao}, o país é o segundo em número de novos casos no mundo. Em 2019,
-a taxa geral de detecção no Brasil foi de 13,23 casos por 100 mil habitantes,
-o Nordeste foi a terceira região em detecção, e a redução observada em
-2020 foi associada à sobrecarga dos serviços durante a pandemia de COVID-19
-\cite{lima2024skin}. Em 2025, o Brasil notificou 22.901 casos novos, dos quais
-82,4\% eram multibacilares (18.873 casos) e 10,8\% apresentavam incapacidade
-de grau 2 (2.469 casos), contra 5,6\% no conjunto dos países
-\cite{oms2026wer}. Os percentuais do Brasil foram calculados a partir da tabela
-por país do relatório. A OMS usa a proporção de casos novos com incapacidade de
-grau 2 como indicador de detecção tardia \cite{oms2026wer}.
-
-Além das consequências clínicas, as pessoas acometidas enfrentam
-discriminação e exclusão social, redução da qualidade de vida e, em muitos
-casos, deformidades permanentes \cite{fernandes2024}. O estigma associado à
-doença contribui também para a subnotificação \cite{lima2024skin}.
+\cite{lima2024skin}. A OMS usa a proporção de casos novos com
+incapacidade de grau 2 como indicador de detecção tardia \cite{oms2026wer}.
+As pessoas acometidas enfrentam ainda discriminação, exclusão social e, em muitos
+casos, deformidades permanentes \cite{fernandes2024}.
 
 \subsection{Diagnóstico e triagem}
 
-O diagnóstico da hanseníase é predominantemente clínico e requer ao menos um
-dos três sinais cardinais. São eles a alteração de sensibilidade em uma área
-da pele, o espessamento de nervo periférico associado a alteração sensitiva,
-motora ou autonômica e a identificação de \textit{M. leprae} em esfregaço
-intradérmico ou biópsia de pele. A baciloscopia permite detectar o bacilo
-no esfregaço, mas o resultado pode ser negativo mesmo na presença da doença,
-sobretudo nas formas paucibacilares. Quando o exame clínico deixa dúvidas,
-o exame histopatológico de uma biópsia da lesão pode auxiliar no diagnóstico
-diferencial \cite{brasil2022pcdt}.
+O diagnóstico da hanseníase é predominantemente clínico e requer
+a identificação de ao menos um sinal cardinal: alteração de sensibilidade
+em uma área da pele; espessamento de nervo periférico com
+alteração sensitiva, motora ou autonômica; ou identificação
+de \textit{M. leprae} em esfregaço intradérmico ou biópsia.
+A baciloscopia busca identificar o bacilo, mas um resultado
+negativo não exclui a doença, sobretudo nas formas
+paucibacilares. A histopatologia auxilia na investigação
+de alterações teciduais e no diagnóstico diferencial
+\cite{brasil2022pcdt}.
 
-Lesões de hanseníase podem se assemelhar às de outras dermatoses
-\cite{fernandes2024}. O apoio à triagem por imagens, aplicação que motiva
-este estudo, consiste em sinalizar lesões cujo aspecto justifique avaliação
-clínica. Se a dúvida diagnóstica persistir na atenção primária, o paciente
-é encaminhado à atenção especializada \cite{brasil2022pcdt}.
-
-Na triagem, um falso negativo pode atrasar a investigação de um caso, e um
-falso positivo pode levar a uma avaliação desnecessária. A sensibilidade
-(\metrica{M1}) indica a proporção de imagens de hanseníase que o modelo
-identifica, e a especificidade (\metrica{M2}), a proporção de imagens das
-demais classes que ele classifica como negativas. Entre as imagens
-sinalizadas, a proporção de casos de hanseníase corresponde à precisão
-(\metrica{M3}), ou valor preditivo positivo, que diminui com a prevalência
-quando a sensibilidade e a especificidade permanecem constantes
-\cite{altman1994predictive}.
+Como as lesões podem se assemelhar às de outras dermatoses
+\cite{fernandes2024}, o apoio à triagem por imagens busca
+sinalizar suspeitas para avaliação clínica e encaminhamento
+\cite{barbieri2022}. A fotografia registra o aspecto cutâneo,
+mas não substitui os testes de sensibilidade nem a avaliação
+dos nervos periféricos. Dúvidas persistentes na atenção
+primária requerem encaminhamento especializado
+\cite{brasil2022pcdt}. Falsos negativos podem atrasar a
+investigação, enquanto falsos positivos podem gerar
+avaliações desnecessárias.
 
 \subsection{Classificação clínica}
 
 A classificação operacional distingue casos paucibacilares (PB) e
 multibacilares (MB) e orienta a duração do tratamento
-\cite{oms2018diretrizes,brasil2022pcdt}. Segundo o protocolo brasileiro,
-casos PB apresentam de uma a cinco lesões de pele e baciloscopia negativa.
-Mais de cinco lesões, baciloscopia positiva ou comprometimento de mais de um
-nervo periférico classificam o caso como MB. Quando apenas um nervo está
-comprometido, a classificação como PB pode ser adotada após avaliação por
-equipe experiente em hanseníase \cite{brasil2022pcdt}.
-
-No Brasil, a classificação de
-Madri descreve quatro formas clínicas da hanseníase, considerando as
+\cite{oms2018diretrizes,brasil2022pcdt}. Segundo o protocolo brasileiro, casos PB apresentam de uma a cinco
+lesões de pele e baciloscopia negativa. Casos com mais de cinco lesões de pele
+ou baciloscopia positiva são classificados como MB \cite{brasil2022pcdt}. A classificação de Madri descreve quatro formas clínicas, considerando as
 características das lesões, as alterações de sensibilidade e o acometimento
-neural \cite{fernandes2024}. A Tabela~\ref{tab:formas-hanseniase} apresenta
-as manifestações cutâneas de cada forma e as dermatoses que podem ter
-aparência semelhante.
+neural \cite{fernandes2024}. A Tabela~\ref{tab:formas-hanseniase} apresenta as
+manifestações cutâneas de cada forma e as dermatoses que podem ter aparência
+semelhante.
 
 \begingroup
-\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.2cm}|>{\footnotesize\raggedright\arraybackslash}p{0.9cm}|>{\footnotesize\raggedright\arraybackslash}p{4.8cm}|>{\footnotesize\raggedright\arraybackslash}p{4.2cm}|}
-	\caption{Formas clínicas da hanseníase segundo a classificação de Madri}\label{tab:formas-hanseniase}                                                                                                                                                                                                                  \\
+\SingleSpacing
+\begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{2.2cm}|>{\footnotesize\raggedright\arraybackslash}p{6.2cm}|>{\footnotesize\raggedright\arraybackslash}p{4.2cm}|}
+	\caption{Formas clínicas da hanseníase segundo a classificação de Madri}\label{tab:formas-hanseniase}                                                                                                                                            \\
 	\hline
-	\textbf{Forma} & \textbf{Grupo} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Diagnóstico diferencial}                                                                               \\ \hline
+	\textbf{Forma} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Exemplos de diagnóstico diferencial}              \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:formas-hanseniase} (continuação)}}                                                                                                                                                                                                                             \\
+	\multicolumn{3}{l}{\footnotesize\textit{Tabela~\ref{tab:formas-hanseniase} (continuação)}}                                                                                                                                                       \\
 	\hline
-	\textbf{Forma} & \textbf{Grupo} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Diagnóstico diferencial}                                                                               \\ \hline
+	\textbf{Forma} & \textbf{Características das lesões}                                                                                                                                 & \textbf{Exemplos de diagnóstico diferencial}              \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                   \\
+	\multicolumn{3}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                             \\
 	\endfoot
 	\endlastfoot
-	Indeterminada  & PB             & Fase inicial; lesão única, mais clara que a pele ao redor, sem relevo, seca e com bordas mal definidas                                                              & Pitiríase alba, dermatite seborreica, nevo acrômico, nevo anêmico, vitiligo                                    \\ \hline
-	Tuberculoide   & PB             & Placa anestésica ou com bordas elevadas, bem definidas e centro claro; acometimento neural assimétrico                                                              & Dermatofitose (\textit{tinea corporis}), granuloma anular, sarcoidose, tuberculose verrucosa cutânea, psoríase \\ \hline
-	Dimorfa        & MB             & Várias manchas avermelhadas ou esbranquiçadas, com bordas elevadas e mal definidas na periferia, ou lesões semelhantes às tuberculoides com borda externa imprecisa & Esclerodermia linear, dermatofitose, parapsoríase em placas, psoríase                                          \\ \hline
-	Virchowiana    & MB             & Lesões difusas e geralmente simétricas, acinzentadas e de limites imprecisos; pele avermelhada, seca, infiltrada e com poros dilatados                              & Neurofibromatose, xantoma tuberoso, condrodermatite nodular crônica da hélice                                  \\ \hline
+	Indeterminada  & Fase inicial; lesão única, mais clara que a pele ao redor, sem relevo, seca e com bordas mal definidas                                                              & Pitiríase alba, vitiligo                                  \\ \hline
+	Tuberculoide   & Placa anestésica ou com bordas elevadas, bem definidas e centro claro; acometimento neural assimétrico                                                              & Dermatofitose (\textit{tinea corporis}), granuloma anular \\ \hline
+	Dimorfa        & Várias manchas avermelhadas ou esbranquiçadas, com bordas elevadas e mal definidas na periferia, ou lesões semelhantes às tuberculoides com borda externa imprecisa & Dermatofitose, psoríase                                   \\ \hline
+	Virchowiana    & Lesões difusas e geralmente simétricas, acinzentadas e de limites imprecisos; pele avermelhada, seca, infiltrada e com poros dilatados                              & Neurofibromatose, xantoma tuberoso                        \\ \hline
 \end{longtable}
 \endgroup
 \fonte{Adaptado de \citeonline{lima2024skin}.}
-
-Essas classificações também aparecem nos rótulos de bases de imagens. Há
-conjuntos que usam as quatro formas de Madri como classes
-\cite{lima2024skin}, e a semelhança entre a hanseníase e as dermatoses do
-diagnóstico diferencial explica por que muitos estudos incluem essas
-condições como classes de comparação.
 
 \section{Inteligência artificial e visão computacional}
 \label{sec:ia-visao-computacional}
@@ -287,236 +163,117 @@ condições como classes de comparação.
 A visão computacional compreende métodos capazes de extrair e analisar
 informações de imagens. No aprendizado de máquina, modelos são ajustados a
 partir de dados para executar uma tarefa; no aprendizado profundo, redes com
-múltiplas camadas aprendem representações em diferentes níveis. Redes
-neurais convolucionais são uma das abordagens empregadas na análise de
-imagens \cite{lecun2015deep}.
+múltiplas camadas aprendem representações em diferentes níveis, e as redes
+neurais convolucionais são uma das abordagens empregadas na análise de imagens
+\cite{lecun2015deep}.
 
 \subsection{Tarefas de análise de imagens}
 
-As aplicações à hanseníase diferem quanto à tarefa e ao resultado produzido.
-Na classificação, o modelo atribui uma categoria à imagem; na detecção,
-identifica e localiza objetos ou lesões; na segmentação, associa regiões ou
-pixels a classes de interesse. Essas saídas respondem a perguntas diferentes
-e devem ser avaliadas com medidas apropriadas à tarefa
-\cite{eita2025,sanchez2024,yotsu2023}.
-
-Por exemplo, \citeonline{yotsu2023} investigaram a classificação de doenças
-tropicais com manifestações cutâneas, enquanto \citeonline{sanchez2024}
-estudaram a segmentação de feridas em imagens de pessoas com hanseníase.
-Delimitar uma ferida e identificar a doença em uma imagem são objetivos
-distintos; assim, um resultado de segmentação não deve ser apresentado como
-medida de diagnóstico da hanseníase.
+As aplicações à hanseníase diferem quanto à tarefa. Na classificação, o modelo
+atribui uma categoria à imagem; na detecção, identifica e localiza objetos ou
+lesões; na segmentação, associa regiões ou pixels a classes de interesse.
+Essas saídas respondem a perguntas diferentes e devem ser avaliadas com medidas
+apropriadas. Delimitar uma ferida e identificar a doença em uma imagem  são
+objetivos distintos, e um resultado de segmentação não deve ser apresentado
+como medida de diagnóstico da hanseníase \cite{eita2025,sanchez2024,yotsu2023}.
 
 \subsection{Modelos de fundação, transferência e avaliação}
 \label{subsec:fundamentos-modelos}
 
-Modelos de fundação são pré-treinados em larga escala e podem ser
-adaptados a diferentes tarefas \cite{bommasani2021foundation}.
-O DINOv3 e o PanDerm foram pré-treinados de forma
-autossupervisionada, com sinais de aprendizagem obtidos a partir das
-próprias imagens. O pré-treino do DINOv3 incluiu cerca de 1,7 bilhão de imagens
-de domínio geral \cite{simeoni2025dinov3}. Já o PanDerm foi treinado em cerca de
-2,1 milhões de imagens dermatológicas \cite{yan2025panderm}.
-
-Entre as arquiteturas avaliadas, o Vision Transformer (ViT) usa
+Modelos de fundação são pré-treinados em larga escala e podem ser adaptados a
+diferentes tarefas \cite{bommasani2021foundation}. O DINOv3 e o PanDerm foram
+pré-treinados de forma autossupervisionada, com sinais de aprendizagem obtidos
+das próprias imagens: o do DINOv3 incluiu cerca de 1,7 bilhão de imagens de
+domínio geral \cite{simeoni2025dinov3}, e o do PanDerm, cerca de 2,1 milhões de
+imagens dermatológicas \cite{yan2025panderm}. O Vision Transformer (ViT) usa
 autoatenção para relacionar trechos da imagem, enquanto a ConvNeXt usa
-convoluções \cite{dosovitskiy2020,liu2022convnext}.
-A transferência reaproveita os pesos pré-treinados em uma nova tarefa.
-Em redes convolucionais, as primeiras camadas tendem a aprender
-características mais gerais, e as últimas, características mais
-específicas da tarefa de origem \cite{yosinski2014transferable}.
-No ajuste parcial adotado no estudo, as camadas iniciais ficam
-congeladas e apenas os blocos finais e a camada de classificação
-são treinados.
+convoluções \cite{dosovitskiy2020,liu2022convnext}. A transferência reaproveita
+os pesos pré-treinados em uma nova tarefa; em redes convolucionais, as
+primeiras camadas tendem a aprender características mais gerais, e as últimas,
+características mais específicas da tarefa de origem
+\cite{yosinski2014transferable}.
 
-A validação cruzada por grupos mantém fotografias relacionadas, como as
-de um mesmo paciente ou lesão, na mesma dobra. Isso reduz o risco de
-vazamento entre treino e validação \cite{roberts2017,kapoor2023}. O
-\textit{bootstrap} por grupos estima a incerteza das métricas
-recalculando-as em amostras de grupos sorteados com reposição. Manter
-juntas as fotografias de cada grupo preserva sua estrutura de
-dependência na reamostragem \cite{pang2023clusterbootstrap}.
-
-A avaliação dos escores envolve discriminação, desempenho no limiar e
-calibração. A área sob a curva ROC (\metrica{M10}) mede a capacidade de
-atribuir escores maiores aos casos positivos, considerando todos os
-limiares. Para converter os escores em decisões, define-se um limiar em
-dados separados do teste. Maximizar o índice de Youden, dado por
-sensibilidade mais especificidade menos um, atribui o mesmo peso às
-duas medidas (\metrica{M1} e \metrica{M2}) \cite{unal2017}.
-Em triagem, pode-se priorizar a detecção de casos escolhendo a maior
-especificidade entre os limiares que atingem uma sensibilidade mínima.
-
-A calibração avalia a correspondência entre as probabilidades previstas
-e as frequências observadas. Por exemplo, entre casos com probabilidade
-prevista de 0,8, espera-se cerca de 80\% de positivos. A avaliação usa o
-escore de Brier \cite{brier1950} e o erro esperado de calibração
-(\metrica{M12}) \cite{guo2017calibration}. Discriminação e calibração
-podem divergir. Em regressão logística, técnicas como o SMOTE levaram à
-superestimação da probabilidade da classe minoritária sem melhorar a AUC
-\cite{vandengoorbergh2022}.
+A validação cruzada por grupos mantém fotografias relacionadas na mesma dobra
+\cite{roberts2017,kapoor2023}, e o \textit{bootstrap} por grupos estima a
+incerteza das métricas recalculando-as em amostras de grupos sorteados com
+reposição, o que preserva a dependência dentro de cada grupo
+\cite{pang2023clusterbootstrap}.
 
 O aprendizado por atalho ocorre quando o modelo explora características
-associadas à classe na base, como o fundo ou a marca d'água de uma
-fotografia, que pouco informam sobre a doença \cite{geirhos2020}.
-A interpretação do desempenho por tom de pele também depende da forma
-de anotação. A escala de Fitzpatrick distingue seis fototipos, de I a VI,
-segundo a reação da pele à exposição solar \cite{fitzpatrick1988}.
-Ela é usada em bases de imagens como o Fitzpatrick 17k
-\cite{grohFitzpatrick2021}, embora a avaliação visual do tom de pele em
-fotografias possa variar com a iluminação e entre anotadores
+associadas à classe na base, como o fundo ou a marca d'água de uma fotografia, que pouco informam sobre a doença \cite{geirhos2020}. A interpretação do
+desempenho por tom de pele depende também da forma de anotação: a escala de
+Fitzpatrick distingue seis fototipos, de I a VI, segundo a reação da pele à
+exposição solar \cite{fitzpatrick1988}, mas a avaliação visual do tom em
+fotografias pode variar com a iluminação e entre anotadores
 \cite{schumann2023}.
 
 \section{Métricas e dimensões de avaliação}\label{muxe9tricas-e-dimensuxf5es-de-avaliauxe7uxe3o-do-gqm}
 
-As métricas desta seção foram usadas na extração dos resultados dos
-estudos da revisão e orientam a avaliação do estudo experimental
-(Capítulo~\ref{cap:metodologia-experimental}). Na revisão, foram extraídas
-conforme a tarefa e o protocolo de cada estudo. Não se exigiu que todos os
-artigos apresentassem todas as medidas. Métricas ausentes foram registradas
-como não reportadas, e cálculos adicionais só foram feitos quando havia dados
-suficientes, com identificação explícita de que foram derivados na revisão.
+As métricas desta seção fundamentam a interpretação dos resultados da revisão
+(Capítulo~\ref{cap:revisao-literatura}) e a avaliação do estudo planejado
+(Capítulo~\ref{cap:metodologia-experimental}).
 
-\subsection{Resultados de
-	classificação}\label{resultados-de-classificauxe7uxe3o}
+A interpretação das métricas depende do conjunto avaliado, da unidade de
+análise e das classes consideradas: resultados globais podem ocultar diferenças
+entre doenças \cite{yotsu2023}. A avaliação por tom de pele requer caracterizar
+os grupos e apresentar seus resultados separadamente
+\cite{eita2025,yotsu2023}. O relato deve informar a incerteza das estimativas e
+discutir as ameaças à validade \cite{acmSigsoftDataScience,wohlin2024}.
 
-Para classificação binária, deve-se definir previamente o que constitui
-a classe positiva e o diagnóstico/rótulo de referência. Em modelos
-multiclasse, a hanseníase pode ser analisada como classe positiva frente
-às demais classes (um contra todos). As definições abaixo se referem à
-unidade avaliada --- por exemplo, imagem --- e não implicam
-automaticamente diagnóstico por paciente.
+\subsection{Resultados de classificação}\label{resultados-de-classificauxe7uxe3o}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3500}}|>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6500}}|}
-	\caption{Resultados possíveis da classificação binária}\label{tab:resultados-possiveis-classificacao}       \\
-	\hline
-	\textbf{Resultado}             & \textbf{Significado}                                                       \\ \hline
-	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:resultados-possiveis-classificacao} (continuação)}} \\
-	\hline
-	\textbf{Resultado}             & \textbf{Significado}                                                       \\ \hline
-	\endhead
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}}                                        \\
-	\endfoot
-	\endlastfoot
-	\textbf{TP --- True Positive}  & A unidade pertence à classe positiva
-	segundo a referência e o modelo a classifica como positiva.                                                 \\ \hline
-	\textbf{TN --- True Negative}  & A unidade pertence à classe negativa
-	segundo a referência e o modelo a classifica como negativa.                                                 \\ \hline
-	\textbf{FP --- False Positive} & A unidade pertence à classe negativa
-	segundo a referência, mas o modelo a classifica como positiva.                                              \\ \hline
-	\textbf{FN --- False Negative} & A unidade pertence à classe positiva
-	segundo a referência, mas o modelo a classifica como negativa.                                              \\ \hline
-\end{longtable}
-\fonte{Autores.}
-
-A classe positiva pode representar hanseníase ou uma manifestação
-definida no protocolo do estudo, como uma ferida em paciente com hanseníase,
-cujo reconhecimento não equivale ao diagnóstico da doença
-(Seção~\ref{sec:ia-visao-computacional}).
+Em uma classificação binária, comparam-se as predições com os rótulos de referência. Considerando
+a hanseníase como classe positiva e as demais como negativas, os acertos são
+verdadeiros positivos (TP) ou verdadeiros negativos (TN). Os erros são falsos positivos
+(FP), quando o modelo indica hanseníase em um exemplo negativo, ou falsos
+negativos (FN), quando não identifica um exemplo positivo. Essa análise
+também se aplica a modelos multiclasse, pela comparação de uma classe com as
+demais (Seção~\ref{sec:ia-visao-computacional}).
 
 \subsection{Métricas relacionadas à avaliação de modelos}\label{muxe9tricas-relacionadas-uxe0-questuxe3o-de-pesquisa}\label{subsec:metricas-avaliacao}
 
+\begingroup
+\SingleSpacing
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{0pt}
 \begin{longtable}{|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0600}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2300}}|>{\footnotesize\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5400}}|}
-	\caption{Métricas de avaliação (M1 a M12)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                                                           \\
+	\caption{Métricas de avaliação (M1 a M11)}\label{tab:metricas-avaliacao}                                                                                                                                                                                                                                                                                               \\
 	\hline
-	\textbf{ID}                & \textbf{Dimensão do desempenho}                                       & \textbf{Métrica}                                             & \textbf{Descrição e operacionalização}                                                                                                                                                                                         \\ \hline
+	\textbf{ID}                & \textbf{Dimensão do desempenho}                                                                                                                                     & \textbf{Métrica}                    & \textbf{Descrição e operacionalização}                                                                                        \\ \hline
 	\endfirsthead
-	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:metricas-avaliacao} (continuação)}}                                                                                                                                                                                                                                                                                                        \\
+	\multicolumn{4}{l}{\footnotesize\textit{Tabela~\ref{tab:metricas-avaliacao} (continuação)}}                                                                                                                                                                                                                                                                            \\
 	\hline
-	\textbf{ID}                & \textbf{Dimensão do desempenho}                                       & \textbf{Métrica}                                             & \textbf{Descrição e operacionalização}                                                                                                                                                                                         \\ \hline
+	\textbf{ID}                & \textbf{Dimensão do desempenho}                                                                                                                                     & \textbf{Métrica}                    & \textbf{Descrição e operacionalização}                                                                                        \\ \hline
 	\endhead
-	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                                               \\
+	\multicolumn{4}{r}{\footnotesize\textit{continua na próxima página}}                                                                                                                                                                                                                                                                                                   \\
 	\endfoot
 	\endlastfoot
-	\hypertarget{met:M1}{M1}   & Classificação                                                         & \textbf{Sensibilidade --- Sensitivity (SEN/Recall)}
+	\hypertarget{met:M1}{M1}   & Classificação                                                                                                                                                       & \textbf{Sensibilidade (SEN)}
 	                           & Proporção de positivos corretamente identificados: \textbf{SEN = TP /
-	(TP + FN)}.                                                                                                                                                                                                                                                                                                                                                                                        \\ \hline
-	\hypertarget{met:M2}{M2}   & Classificação                                                         & \textbf{Especificidade --- Specificity (SPE)}                &
+	(TP + FN)}.                                                                                                                                                                                                                                                                                                                                                            \\ \hline
+	\hypertarget{met:M2}{M2}   & Classificação                                                                                                                                                       & \textbf{Especificidade (SPE)}       &
 	Proporção de negativos corretamente identificados: \textbf{SPE = TN /
-	(TN + FP)}.                                                                                                                                                                                                                                                                                                                                                                                        \\ \hline
-	\hypertarget{met:M3}{M3}   & Classificação                                                         & \textbf{Precisão --- Precision (PRE)}                        & Proporção
-	de predições positivas que correspondem a positivos de referência:
-	\textbf{PRE = TP / (TP + FP)}.                                                                                                                                                                                                                                                                                                                                                                     \\ \hline
-	\hypertarget{met:M4}{M4}   & Classificação                                                         & \textbf{F1-score}                                            & Média harmônica entre precisão
-	e sensibilidade, considerando o efeito de falsos positivos e falsos
-	negativos: \textbf{F1 = 2 $\times$ PRE $\times$ SEN / (PRE + SEN)}, ou \textbf{2TP /
-	(2TP + FP + FN)}.                                                                                                                                                                                                                                                                                                                                                                                  \\ \hline
-	\hypertarget{met:M5}{M5}   & Classificação geral                                                   & \textbf{Acurácia --- Accuracy (ACC)}                         &
-	Proporção total de classificações corretas: \textbf{ACC = (TP + TN) /
-		(TP + TN + FP + FN)}, na formulação binária. Para multiclasse, usar
-	acertos totais / unidades totais.                                                                                                                                                                                                                                                                                                                                                                  \\ \hline
-	\hypertarget{met:M6}{M6}   & Equidade do desempenho                                                & \textbf{Diferença de desempenho entre
-	grupos}                    & Comparação da mesma métrica entre grupos de tons de pele,
-	quando disponível. Para dois grupos A e B: \textbf{$\Delta$ = métrica(A) $-$
-		métrica(B)}, com grupos e direção identificados. Registrar tamanhos dos
-	grupos, condições de avaliação e incerteza, quando reportados.                                                                                                                                                                                                                                                                                                                                     \\ \hline
-	\hypertarget{met:M7}{M7}   & Generalização                                                         & \textbf{Variação de desempenho entre datasets}               &
-	Comparação da mesma métrica entre avaliações em dados de distribuição
-	semelhante à de treinamento e dados de distribuição diferente:
-	\textbf{gap = métrica(ID) $-$ métrica(OOD)}, quando o desenho permitir.
-	Registrar se houve adaptação ou retreinamento e se tarefa/classes são
-	comparáveis.                                                                                                                                                                                                                                                                                                                                                                                       \\ \hline
-	\hypertarget{met:M8}{M8}   & Segmentação / sobreposição espacial                                   & \textbf{Intersection over
-	Union (IoU)}               & Interseção dividida pela união das regiões prevista P e
-	de referência G: \textbf{IoU = área(P $\cap$ G) / área(P $\cup$ G)}. Em máscaras
-	binárias: \textbf{IoU = TP\_pixel / (TP\_pixel + FP\_pixel +
-		FN\_pixel)}. Registrar mIoU separadamente quando houver média entre
-	classes.                                                                                                                                                                                                                                                                                                                                                                                           \\ \hline
-	\hypertarget{met:M9}{M9}   & Detecção / segmentação por instância                                  & \textbf{Mean Average
-	Precision (mAP)}           & Média dos valores de AP das classes consideradas; AP
-	resume a curva precisão--recall segundo a convenção do benchmark.
-	Registrar o critério de correspondência e o limiar de IoU: por exemplo,
-	\textbf{mAP@0,50} ou \textbf{mAP@0,50:0,95}. Distinguir AP de caixas e
-	AP de máscaras.                                                                                                                                                                                                                                                                                                                                                                                    \\ \hline
-	\hypertarget{met:M10}{M10} & Classificação (independente do limiar)                                & \textbf{Área sob a curva ROC (AUC)}                          & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, obtida pela área sob a curva de sensibilidade em função de 1 $-$ especificidade, considerando todos os limiares.                 \\ \hline
-	\hypertarget{met:M11}{M11} & Classificação com classes desequilibradas                             & \textbf{Acurácia balanceada (BACC)}                          & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária.                                                                                                            \\ \hline
-	\hypertarget{met:M12}{M12} & Calibração dos escores                                                & \textbf{Escore de Brier e erro esperado de calibração (ECE)} & Brier: média do quadrado da diferença entre o escore previsto e o rótulo (0 ou 1). ECE: diferença média, ponderada pelo número de unidades, entre o escore médio e a proporção observada de positivos em intervalos de escore. \\ \hline
+	(TN + FP)}.                                                                                                                                                                                                                                                                                                                                                            \\ \hline
+	\hypertarget{met:M3}{M3}   & Classificação                                                                                                                                                       & \textbf{Precisão (PRE)}             & Proporção
+	de predições positivas que são positivos de referência:
+	\textbf{PRE = TP / (TP + FP)}.                                                                                                                                                                                                                                                                                                                                         \\ \hline
+	\hypertarget{met:M4}{M4}   & Classificação                                                                                                                                                       & \textbf{F1-score}                   & Média harmônica entre precisão
+	e sensibilidade: \textbf{F1 = 2 $\times$ PRE $\times$ SEN / (PRE + SEN)}.                                                                                                                                                                                                                                                                                              \\ \hline
+	\hypertarget{met:M5}{M5}   & Classificação geral                                                                                                                                                 & \textbf{Acurácia (ACC)}             &
+	Proporção de classificações corretas: \textbf{ACC = (TP + TN) /
+	(TP + TN + FP + FN)}; em multiclasse, acertos totais / unidades totais.                                                                                                                                                                                                                                                                                                \\ \hline
+	\hypertarget{met:M6}{M6}   & Equidade do desempenho                                                                                                                                              & \textbf{Diferença entre grupos}     & Diferença da mesma métrica entre grupos de tons de pele, quando
+	disponível: \textbf{$\Delta$ = métrica(A) $-$ métrica(B)}.                                                                                                                                                                                                                                                                                                             \\ \hline
+	\hypertarget{met:M7}{M7}   & Generalização                                                                                                                                                       & \textbf{Variação entre datasets}    &
+	Diferença da mesma métrica entre dados semelhantes aos do treinamento e
+	dados de outra distribuição: \textbf{gap = métrica(ID) $-$ métrica(OOD)}.                                                                                                                                                                                                                                                                                              \\ \hline
+	\hypertarget{met:M8}{M8}   & Segmentação                                                                                                                                                         & \textbf{Intersection over
+	Union (IoU)}               & Interseção dividida pela união das regiões prevista (P) e de referência (G):
+	\textbf{IoU = área(P $\cap$ G) / área(P $\cup$ G)}. Também mede a sobreposição de caixas na detecção.                                                                                                                                                                                                                                                                  \\ \hline
+	\hypertarget{met:M9}{M9}   & Detecção e instâncias                                                                                                                                               & \textbf{Mean Average
+	Precision (mAP)}           & Média, entre as classes, da precisão média (AP) da curva precisão--recall, com o limiar de IoU registrado (\textbf{mAP@0,50}), para caixas ou máscaras \cite{coco}.                                                                                                                                                                       \\ \hline
+	\hypertarget{met:M10}{M10} & Classificação (sem limiar)                                                                                                                                          & \textbf{Área sob a curva ROC (AUC)} & Probabilidade de o modelo atribuir escore maior a uma unidade positiva do que a uma negativa, considerando todos os limiares. \\ \hline
+	\hypertarget{met:M11}{M11} & Classes desequilibradas                                                                                                                                             & \textbf{Acurácia balanceada (BACC)} & Média entre sensibilidade e especificidade: \textbf{BACC = (SEN + SPE) / 2}. Não é inflada pela classe majoritária.           \\ \hline
 \end{longtable}
+\endgroup
 \fonte{Autores.}
-
-\textbf{IoU e mAP não são métricas exclusivas de segmentação.} Em
-detecção, IoU mede sobreposição de caixas e pode determinar a
-correspondência entre predição e referência; mAP resume o desempenho das
-detecções. Na segmentação semântica, IoU/mIoU mede sobreposição de
-máscaras por classe. Na segmentação por instância, também se utiliza
-AP/mAP calculada sobre máscaras. A documentação de avaliação COCO
-explicita essa distinção entre caixas e máscaras \cite{coco}.
-
-\textbf{Critérios de interpretação:} na extração, registrou-se se a unidade
-é paciente, imagem, objeto ou pixel; separaram-se os resultados específicos de
-hanseníase das médias globais; identificaram-se as médias macro, micro ou
-ponderadas; e os denominadores nulos foram tratados como indefinidos ou
-conforme a convenção explicitada no estudo. Diferenças entre métricas expressas em porcentagem devem ser
-apresentadas em pontos percentuais. M6 e M7 são dimensões de comparação,
-não métricas únicas universalmente definidas. Desempenhos de modelos
-diferentes em bases diferentes não isolam o efeito da mudança de
-distribuição.
-
-O conjunto de métricas serviu de orientação para a extração, não como lista
-fechada. Medidas adicionais reportadas pelos artigos, como MCC, foram
-registradas com sua definição e contexto. A análise de equidade não foi
-critério de elegibilidade dos artigos e não foi presumida quando não havia
-resultados por grupo.
-
-\section{Avaliação e generalização dos modelos}
-\label{sec:avaliacao-generalizacao}
-
-A interpretação de uma métrica depende do conjunto avaliado, da unidade de
-análise e das classes consideradas. Em um classificador de doenças de pele,
-por exemplo, o desempenho global pode ocultar diferenças de acurácia entre
-doenças \cite{yotsu2023}. Da mesma forma, avaliar o desempenho por tom de
-pele requer caracterizar os grupos representados e apresentar os resultados
-de cada grupo \cite{eita2025,yotsu2023}.
-
-A generalização diz respeito à capacidade do modelo de manter seu desempenho
-em novos dados. O teste interno estima o desempenho em dados reservados das
-fontes usadas no desenvolvimento. Já o teste externo avalia o modelo em
-dados de outra origem, que podem diferir quanto à população representada ou
-às condições de aquisição das imagens.
-
-Uma avaliação externa pode ser retrospectiva, com imagens já disponíveis,
-ou prospectiva, com dados coletados à medida que os pacientes são atendidos.
-Em serviço, é possível avaliar a acurácia nas condições de uso. Investigar
-o impacto clínico exige observar também como o uso do modelo afeta as
-decisões de cuidado ou os desfechos dos pacientes \cite{park2020phases}.

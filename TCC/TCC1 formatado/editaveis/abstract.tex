@@ -8,27 +8,28 @@
 		evaluation of their performance is little examined. This work analyzes that
 		evaluation on skin images and, based on the evidence, plans a data science
 		study. A structured literature review, with a search assisted by artificial
-		intelligence tools, included 26 studies, 17 of which present their own
-		data. Deep networks predominate (15 of 16 studies with direct application),
-		and transfer learning appears in 7. Of the 16 studies that develop and
-		evaluate models, 14 use a held-out test set from their own collection, 4 of
+		intelligence tools, included 24 studies, 16 of which are primary studies.
+		Deep networks predominate (15 of the 16 primary studies),
+		and transfer learning appears in 7. Of the 15 studies that develop and
+		evaluate models, 13 use a held-out test set from their own collection, 4 of
 		them with cross-validation during development; only 2 report separating
 		images by patient, and only 1 tests on another dataset, without reporting
 		the classes tested or demonstrating the presence of leprosy. Accuracy and
-		sensitivity are the most reported metrics, no study reports performance by
-		skin tone, and differences in datasets, classes, and procedures prevent
+		sensitivity are the most reported metrics; no skin-tone-stratified results
+		were found in the main texts analyzed, and differences in datasets, classes, and procedures prevent
 		numerical comparison. Based on these gaps, a study was planned following
-		the Data Science standard of the Association for Computing Machinery
-		Special Interest Group on Software Engineering (ACM SIGSOFT), which will
-		evaluate the foundation models DINOv3 and PanDerm in distinguishing leprosy
-		from other skin conditions in clinical photographs from
-		\textit{31 Classes of Skin Disease} (31 CSD) and \textit{Our Normal Skin},
-		with the leprosy subset of Derm1M used only for training. A trivial
-		classifier and a reproduction of an approach from the literature will be
-		included, with partitions by groups of related photographs, model
-		selection by cross-validation, balanced accuracy as the primary measure,
-		and bootstrap confidence intervals. The study, retrospective and on public
-		collections, will be carried out in the second stage of this monograph.
+		the empirical method \textit{Data Science} of the Association for Computing
+		Machinery Special Interest Group on Software Engineering (ACM SIGSOFT),
+		which will evaluate the foundation models DINOv3 and PanDerm in identifying
+		leprosy in clinical photographs from \textit{31 Classes of Skin Disease}
+		(31 CSD) and \textit{Our Normal Skin}, with the leprosy subset of Derm1M
+		used only for training. The other skin conditions and normal skin form the
+		negative class. A trivial classifier and an adapted reimplementation of an approach from
+		the literature will be included, with partitions by groups of related
+		photographs (70\% for training, with group cross-validation, 10\% for
+		validation, and 20\% for testing), balanced accuracy as the primary
+		measure, and bootstrap confidence intervals. The study, retrospective and
+		on public collections, will be carried out in the second stage of this monograph.
 
 		\vspace{\onelineskip}
 

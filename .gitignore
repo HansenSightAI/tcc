@@ -13,6 +13,7 @@
 *.lof
 *.log
 *.lot
+*.loc
 *.nav
 *.out
 *.snm
@@ -58,3 +59,5 @@ outputs
 TCC/TCC1 formatado/tcc.pdf
 tcc.pdf
 *.pdf
+TCC/TCC1 formatado/tcc.loc
+.cspell.json

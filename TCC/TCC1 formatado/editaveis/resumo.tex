@@ -8,27 +8,29 @@
 	analisa essa avaliação em imagens de pele e, com base nas evidências,
 	planeja um estudo de ciência de dados. Uma revisão estruturada da
 	literatura, com busca assistida por ferramentas de inteligência artificial,
-	incluiu 26 estudos, 17 deles com dados próprios. Predomina o uso de redes
-	profundas (15 de 16 estudos com aplicação direta), e a transferência de
-	aprendizado aparece em 7. Dos 16 estudos que desenvolvem e avaliam modelos,
-	14 usam um conjunto de teste reservado da própria coleção, 4 deles com
+	incluiu 24 estudos, 16 deles primários. Predomina o uso de redes
+	profundas (15 dos 16 estudos primários), e a transferência de
+	aprendizado aparece em 7. Dos 15 estudos que desenvolvem e avaliam modelos,
+	13 usam um conjunto de teste reservado da própria coleção, 4 deles com
 	validação cruzada no desenvolvimento; apenas 2 declaram separar as imagens
 	por paciente, e só 1 testa em outra base, sem informar as classes testadas
 	nem demonstrar a presença da hanseníase. A acurácia e a sensibilidade são as
-	métricas mais relatadas, nenhum estudo reporta o desempenho por tom de pele,
+	métricas mais relatadas; não foram localizados resultados por tom de pele
+	nos textos principais analisados,
 	e as diferenças entre bases, classes e procedimentos impedem a comparação
-	numérica. Com base nessas lacunas, planejou-se, segundo o padrão
+	numérica. Com base nessas lacunas, planejou-se, segundo o método empírico
 	\textit{Data Science} da \textit{Association for Computing Machinery Special
 	Interest Group on Software Engineering} (ACM SIGSOFT), um estudo que avaliará
-	os modelos de fundação DINOv3 e PanDerm na distinção entre hanseníase e
-	outras condições de pele em fotografias clínicas do \textit{31 Classes of
-	Skin Disease} (31 CSD) e do \textit{Our Normal Skin}, com o subconjunto de
-	hanseníase do Derm1M apenas no treino. Serão incluídos um classificador
-	trivial e a reprodução de uma abordagem da literatura, com partições por
-	grupos de fotografias relacionadas, seleção por validação cruzada, acurácia
-	balanceada como medida principal e intervalos de confiança por
-	\textit{bootstrap}. O estudo, retrospectivo e em coleções públicas, será
-	executado na segunda etapa da monografia.
+	os modelos de fundação DINOv3 e PanDerm na identificação da hanseníase em
+	fotografias clínicas do \textit{31 Classes of Skin Disease} (31 CSD) e do
+	\textit{Our Normal Skin}, com o subconjunto de hanseníase do Derm1M apenas no
+	treino. As demais condições de pele e a pele normal compõem a classe
+	negativa. Serão incluídos um classificador trivial e a reimplementação adaptada de uma
+	abordagem da literatura, com partições por grupos de fotografias
+	relacionadas (70\% para treino, com validação cruzada por grupos, 10\% para
+	validação e 20\% para teste), acurácia balanceada como medida principal e
+	intervalos de confiança por \textit{bootstrap}. O estudo, retrospectivo e em
+	coleções públicas, será executado na segunda etapa da monografia.
 
 	\vspace{\onelineskip}
 

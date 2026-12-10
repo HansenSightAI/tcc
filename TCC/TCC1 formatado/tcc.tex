@@ -6,6 +6,7 @@
 \usepackage{fixos/customizacoes}
 \usepackage{longtable,booktabs,array,calc}
 \usepackage{float}
+\usepackage{placeins,needspace}
 % Posicionamento de figuras: permite mais figuras por página e alinha as
 % páginas só de figuras ao topo, reduzindo espaços em branco.
 \renewcommand{\topfraction}{0.9}
@@ -76,6 +77,9 @@
 % Código de métrica com hiperligação para sua definição na Tabela de métricas
 % do Capítulo 2 (\hypertarget{met:ID}{ID}). Uso: \metrica{M11}.
 \newcommand{\metrica}[1]{\hyperlink{met:#1}{#1}}
+\DeclareRobustCommand{\criterio}[1]{\hyperlink{crit:#1}{#1}}
+\DeclareRobustCommand{\rq}[1]{\hyperref[rq:#1]{RQ#1}}
+\pdfstringdefDisableCommands{\def\rq#1{RQ#1}}
 % A lista de referências indica as páginas das chamadas bibliográficas.
 \renewcommand*{\backrefalt}[4]{%
   \ifcase #1 %
@@ -95,7 +99,7 @@
 \input{fixos/setup}
 \setsecnumdepth{subsubsection}
 \settocdepth{subsubsection}
-\bibliographystyle{abntex2-alf}
+\bibliographystyle{tcc-abntex2-alf}
 % Lista de trechos de código (quadros com código ou prompt e algoritmos),
 % no formato das demais listas do abnTeX2.
 \newlistof{listofcodigos}{loc}{Lista de trechos de código}
@@ -109,9 +113,10 @@
 \input{fixos/fichaCatalografica}
 \input{editaveis/errata}
 \input{fixos/folhaDeAprovacao}
-\input{editaveis/dedicatoria}
-\input{editaveis/agradecimentos}
-\input{editaveis/epigrafe}
+% \input{editaveis/dedicatoria}
+
+% \input{editaveis/agradecimentos}
+% \input{editaveis/epigrafe}
 \input{editaveis/resumo}
 \input{editaveis/abstract}
 \input{fixos/listasAutomaticas}
@@ -131,12 +136,14 @@
 \postextual
 \bibliography{referencias_tcc}
 \begin{apendicesenv}
-\partapendices
-\input{editaveis/apendice_busca}
-\input{editaveis/apendices}
-\input{editaveis/inventario_datasets}
-\input{editaveis/inventario_modelos}
-% Notas de trabalho para os orientadores (15/10/2026), fora do texto do TCC.
-% \input{editaveis/notas}
+	\partapendices
+	\input{editaveis/apendice_busca}
+	\input{editaveis/apendices}
+	\input{editaveis/inventario_datasets}
+	\input{editaveis/inventario_modelos}
+	\input{editaveis/apendice_cronograma}
+	\input{editaveis/apendice_procedimento}
+	% Notas de trabalho para os orientadores (15/10/2026), fora do texto do TCC.
+	% \input{editaveis/notas}
 \end{apendicesenv}
 \end{document}
