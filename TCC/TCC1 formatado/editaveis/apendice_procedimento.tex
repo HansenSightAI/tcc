@@ -69,7 +69,7 @@ Capítulo~\ref{cap:metodologia-experimental}.
 		\State \var{previsoes} $\gets$ \Call{Classificar}{\var{escore}[\var{abordagem}], \var{limiares}[\var{abordagem}], \var{teste}} \Comment{escore $\geq$ limiar}
 		\State \var{resultados}[\var{abordagem}] $\gets$ \Call{Metricas}{\var{escore}[\var{abordagem}], \var{previsoes}, \var{teste}} \Comment{IC 95\%, \textit{bootstrap} de grupos}
 		\EndFor
-		\State \var{diferencas} $\gets$ \Call{DiferencasPareadas}{\var{escore}, \var{teste}} \Comment{\textit{bootstrap} pareado, contra Lima}
+		\State \var{diferencas} $\gets$ \Call{DiferencasPareadas}{\var{escore}, \var{previsoes}, \var{teste}} \Comment{\textit{bootstrap} pareado, contra Lima}
 		\State \Return \var{resultados}, \var{diferencas}
 	\end{algorithmic}
 	\fonte{Autores.}
