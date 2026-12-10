@@ -3,91 +3,13 @@
 \chapter{Registro detalhado da busca e da triagem}
 \label{apend:registro-busca}
 
-Este apêndice reúne o protocolo completo da revisão, o percurso metodológico,
+Este apêndice reúne o percurso metodológico,
 as adaptações em relação às diretrizes, o papel das ferramentas e os registros
 da busca assistida e da triagem que sustentam as quantidades apresentadas na
 Seção~\ref{sec:execucao-busca-selecao}: o \textit{prompt} submetido às
 ferramentas, as consultas exibidas pelo Consensus, os critérios avaliados pelo
 Jev Reviewer e a comparação entre as sugestões automáticas e as decisões
 registradas no Evidentia.
-
-\section{Protocolo completo da revisão}
-
-A Tabela~\ref{tab:protocolo-busca} resume o protocolo registrado no
-Evidentia: questões de pesquisa, estratégia e fontes de busca, filtros,
-critérios de seleção e campos do formulário de extração. Como as questões
-de pesquisa orientam os dados a serem extraídos e sintetizados
-\cite{kitchenham2007}, a questão principal foi desdobrada em oito
-questões secundárias (\rq{1} a \rq{8}).
-
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{12.0cm}|}
-	\caption{Protocolo de busca da revisão}\label{tab:protocolo-busca} \\
-	\hline
-	\textbf{Item} & \textbf{Definição} \\
-	\hline
-	\endfirsthead
-	\multicolumn{2}{l}{\footnotesize\textit{Tabela~\ref{tab:protocolo-busca} (continuação)}} \\
-	\hline
-	\textbf{Item} & \textbf{Definição} \\
-	\hline
-	\endhead
-	\hline
-	\multicolumn{2}{r}{\footnotesize\textit{continua na próxima página}} \\
-	\endfoot
-	\hline
-	\endlastfoot
-	Questão principal & Como avaliar o desempenho de modelos de visão computacional aplicados à identificação de padrões associados à hanseníase em imagens de pele, no contexto da rede pública de saúde do Brasil? \\
-	\hline
-	Questões secundárias &
-	\rq{1}. Quais técnicas de visão computacional são usadas para identificar manifestações dermatológicas associadas à hanseníase?\newline
-	\rq{2}. Quais conjuntos de dados e populações são utilizados no desenvolvimento e na avaliação dos modelos?\newline
-	\rq{3}. Quais métodos e procedimentos são usados para avaliar o desempenho e quais resultados são relatados?\newline
-	\rq{4}. Quais métricas são usadas na avaliação e quais resultados são relatados?\newline
-	\rq{5}. Como o desempenho varia entre diferentes grupos ou tons de pele?\newline
-	\rq{6}. Quais modelos e abordagens de inteligência artificial são utilizados para identificar as manifestações dermatológicas associadas à doença?\newline
-	\rq{7}. Como a capacidade de generalização é avaliada, especialmente em conjuntos diferentes dos usados no treinamento?\newline
-	\rq{8}. Em que tipo de veículo o estudo foi publicado, como periódico, conferência ou capítulo de livro? \\
-	\hline
-	Estratégia de busca & Modelo PICOC (Tabela~\ref{tab:picoc-termos}) e \textit{string} booleana executada na Scopus (Seção~\ref{subsec:picoc-string-busca}) \\
-	\hline
-	Fontes de busca & Consensus (busca assistida, modo \textit{Deep}) e Claude (busca complementar), com o mesmo \textit{prompt} (Quadro~\ref{qua:prompt-consensus}), adotados depois que a busca booleana na Scopus retornou volume elevado de registros pouco específicos (Seção~\ref{subsec:picoc-string-busca}) \\
-	\hline
-	Filtros (busca na Scopus) & Publicação de 2020 a 2027; tipo de fonte periódico; áreas \textit{Computer Science} e \textit{Engineering}; inglês ou português \\
-	\hline
-	Critérios de inclusão &
-	\hypertarget{crit:CI01}{CI01}. O texto completo está disponível para análise.\newline
-	\hypertarget{crit:CI02}{CI02}. Aborda o uso de visão computacional, aprendizado de máquina ou aprendizado profundo para detecção, classificação, identificação ou segmentação de manifestações cutâneas humanas associadas à hanseníase.\newline
-	\hypertarget{crit:CI03}{CI03}. Relata ou sintetiza evidências sobre a avaliação de métodos de inteligência artificial aplicados à hanseníase, incluindo experimentos, testes, validação, comparação de desempenho ou resultados de estudos.\newline
-	\hypertarget{crit:CI04}{CI04}. Utiliza, analisa ou revisa estudos que utilizam fotografias clínicas ou imagens dermatoscópicas de lesões cutâneas humanas associadas à hanseníase.\newline
-	\hypertarget{crit:CI05}{CI05}. Em estudos ou revisões que abordam múltiplas doenças, inclui hanseníase como uma das condições avaliadas. \\
-	\hline
-	Critérios de exclusão &
-	\hypertarget{crit:CE01}{CE01}. É um registro duplicado do mesmo artigo já considerado na revisão.\newline
-	\hypertarget{crit:CE02}{CE02}. Foi publicado antes de 2020.\newline
-	\hypertarget{crit:CE03}{CE03}. O texto completo está redigido em idioma diferente de inglês ou português.\newline
-	\hypertarget{crit:CE04}{CE04}. O estudo aborda exclusivamente IA generativa como intervenção.\newline
-	\hypertarget{crit:CE05}{CE05}. Não aborda hanseníase. \\
-	\hline
-	Formulário de extração (18 campos) &
-	\begin{tabular}[t]{@{}p{5.9cm}p{5.9cm}@{}}
-		F1. Título                                      & F10. Quantidade de imagens                     \\
-		F2. Autores                                     & F11. Avaliação de desempenho dos modelos        \\
-		F3. Ano de publicação                           & F12. Métricas utilizadas                        \\
-		F4. Fonte de publicação                         & F13. Informações sobre tom de pele              \\
-		F5. Tipo de estudo                              & F14. Comparação do desempenho entre tons de pele \\
-		F6. Tipo de veículo de publicação               & F15. Modelo ou abordagem                        \\
-		F7. Técnica de visão computacional utilizada    & F16. Avaliação de generalização do modelo       \\
-		F8. \textit{Dataset} utilizado                  & F17. Método de validação                        \\
-		F9. Características da população e manifestação dermatológica & F18. Limitações e conclusões \\
-	\end{tabular} \\
-	\hline
-\end{longtable}
-\endgroup
-\fonte{Autores.}
 
 \section{Percurso e fluxo metodológico}
 
