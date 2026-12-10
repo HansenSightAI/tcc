@@ -148,7 +148,7 @@ As imagens do Derm1M que correspondam a fotografias da validação ou do teste s
 
 A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de aprendizado de máquina do estudo, que serve como diagrama de fluxo de dados do método \textit{Data Science} \cite{acmSigsoftDataScience}. A Figura~\ref{fig:atividades-estudo} mostra a ordem das atividades, e o Algoritmo~\ref{alg:procedimento-experimental} (Apêndice~\ref{apend:procedimento-experimental}) resume o treinamento, a seleção e o teste.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 	\centering
 	\caption{Arquitetura do \textit{pipeline} de aprendizado de máquina do estudo}
 	\label{fig:dfd-estudo}
@@ -158,7 +158,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 	\fonte{Autores, com fotografias do 31 CSD \cite{kelixo31CSD2025}, licença CC BY-SA 4.0, e do Derm1M \cite{yan2025derm1m}, licença CC BY-NC 4.0.}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 	\centering
 	\caption{Diagrama de atividades do estudo}
 	\label{fig:atividades-estudo}
@@ -240,7 +240,7 @@ A Figura~\ref{fig:dfd-estudo} apresenta a arquitetura do \textit{pipeline} de ap
 
 A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e os modelos de fundação previstos para a classificação binária supervisionada com transferência de aprendizado.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption[Modelos e adaptação]{Modelos previstos e suas abordagens de adaptação}
 	\label{tab:modelos-avaliados}
@@ -252,17 +252,17 @@ A Tabela~\ref{tab:modelos-avaliados} apresenta a linha de base da literatura e o
 		\hline
 		\textbf{Modelo}                  & \textbf{Arquitetura e pré-treinamento}                                                                                                     & \textbf{Adaptação e classificação}                                                                                                                   \\ \hline
 		Lima et al.                      & Inception V3 (rede convolucional; 23 milhões de parâmetros), pré-treinada no ImageNet, e Random Forest                                     & Inception V3 congelada, entrada de 256 px, 2.048 atributos; SMOTE ($k = 3$) apenas no treino; 100 árvores e \texttt{max\_features} = 12; sem aumento \\ \hline
-		DINOv3 ViT-S, ViT-B e ConvNeXt-B & ViT-S/16 (21 milhões de parâmetros), ViT-B/16 (86 milhões) e ConvNeXt-B (89 milhões); destilação do DINOv3, pré-treinado em imagens gerais & Ajuste parcial dos últimos blocos e camada linear de classificação                                                                                   \\ \hline
-		PanDerm-Base                     & ViT-B/16 (cerca de 86 milhões de parâmetros); imagens dermatológicas, com composição não detalhada para a variante Base                    & Ajuste parcial dos últimos blocos e camada linear de classificação                                                                                   \\ \hline
+		DINOv3 ViT-S, ViT-B e ConvNeXt-B & ViT-S/16 (21 milhões de parâmetros), ViT-B/16 (86 milhões) e ConvNeXt-B (89 milhões); destilação do DINOv3, pré-treinado em imagens gerais & \multirow{2}{=}{Ajuste parcial dos últimos blocos e camada linear de classificação}                                                                \\ \cline{1-2}
+		PanDerm-Base                     & ViT-B/16 (cerca de 86 milhões de parâmetros); imagens dermatológicas, com composição não detalhada para a variante Base                    &                                                                                                                                                      \\ \hline
 	\end{tabular}
 	\fonte{Autores, com base nas referências indicadas.}
 \end{table}
 
-A linha de base é a reimplementação adaptada de \citeonline{lima2023dissertacao}, definida em conjunto com os orientadores. DINOv3 e PanDerm-Base foram escolhidos pelo pré-treino em imagens gerais e dermatológicas, respectivamente \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). A escolha contempla escala (ViT-S $\times$ ViT-B), arquitetura (ViT-B $\times$ ConvNeXt-B) e domínio (DINOv3 ViT-B $\times$ PanDerm-Base).
+A linha de base é a reimplementação adaptada de \citeonline{lima2023dissertacao}, definida em conjunto com os orientadores. DINOv3 e PanDerm-Base foram escolhidos pelo pré-treino em imagens gerais e dermatológicas, respectivamente \cite{simeoni2025dinov3,yan2025panderm} (Subseção~\ref{subsec:fundamentos-modelos}). A escolha cobre dois tamanhos de ViT, uma arquitetura convolucional e dois tipos de pré-treino.
 
-Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; na linha de base de Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}.
+Em cada modelo de fundação, uma camada linear de uma unidade produzirá um \textit{logit} (valor bruto de saída), que a função sigmoide converterá em um escore entre zero e um; um limiar transforma o escore em classe. O treinamento minimizará a entropia cruzada binária, perda usual em classificação de duas classes, com peso da classe positiva igual à razão entre negativos e positivos do treino, para compensar o desequilíbrio entre as classes; em Lima, o SMOTE cumpre papel semelhante, ao criar exemplos sintéticos da classe minoritária \cite{chawla2002smote}.
 
-A reimplementação adaptada de Lima utiliza os detalhes metodológicos da dissertação \cite{lima2023dissertacao}, fonte complementar ao capítulo incluído na revisão como \estudo{E24} \cite{lima2024skin}. O estudo original não informa separação por paciente e usa várias fotografias da mesma lesão, o que pode inflar os resultados publicados. O cenário original opunha hanseníase a câncer de pele; aqui, a classe negativa reúne outras dermatoses e pele normal. Será usado \textit{scikit-learn}, com as mesmas partições, sementes e teste dos modelos de fundação, três Random Forests e média dos escores. A configuração é fixa, sem busca de hiperparâmetros nem aumento de imagens, como no original. A comparação avalia as abordagens com seus respectivos procedimentos de treinamento, sem isolar os efeitos da arquitetura, do pré-treino, do aumento de imagens ou da busca. A segunda linha de base, o classificador trivial, atribui a todas as fotografias a classe mais frequente do treino e é o piso: acurácia balanceada (\metrica{M11}) e AUC de 0,50. Os demais estudos não são comparáveis diretamente, pelas diferenças de coleções, classes e partições; seus resultados contextualizarão os achados (questão \hyperlink{questao-q3}{Q3}).
+A reimplementação adaptada de Lima segue os detalhes metodológicos da dissertação \cite{lima2023dissertacao}, fonte complementar ao capítulo incluído na revisão como \estudo{E24} \cite{lima2024skin}. O estudo original não informa separação por paciente e usa várias fotografias da mesma lesão, o que pode inflar os resultados publicados, e opunha hanseníase a câncer de pele; aqui, a classe negativa reúne outras dermatoses e pele normal. Será usado \textit{scikit-learn}, com três Random Forests e média dos escores. A segunda linha de base, o classificador trivial, atribui a todas as fotografias a classe mais frequente do treino e é o piso: acurácia balanceada (\metrica{M11}) e AUC de 0,50. Os resultados dos demais estudos contextualizarão os achados (questão \hyperlink{questao-q3}{Q3}).
 
 \subsection{Engenharia de atributos e transformações}
 \label{subsec:preprocessamento-arquiteturas}
@@ -379,6 +379,8 @@ A validade segue a classificação de \citeonline{wohlin2024} (construto, intern
 	                & Máscara da marca d'água, resolução fixa e auditoria por classe e fonte; a máscara não remove a pista de resolução do Atlas.                \\ \hline
 	\textbf{Classe negativa parcial e rótulos sem confirmação clínica} (construto): a classe negativa cobre parte do diagnóstico diferencial, falta a forma indeterminada, e os rótulos do Derm1M vêm de legendas.
 	                & Resultados descritos como concordância com a anotação, válidos para as formas e classes presentes; Derm1M só no treino.                    \\ \hline
+	\textbf{Procedimentos de treinamento distintos} (construto): cada abordagem usa seu próprio treinamento (aumento, busca de hiperparâmetros, congelamento).
+	                & Os resultados não isolam o efeito da arquitetura, do pré-treino, do aumento ou da busca, e são expostos lado a lado.                      \\ \hline
 	\textbf{Ausência de validação externa} (externa): o teste é interno à base composta; o pré-treino do DINOv3 e do PanDerm-Base pode incluir imagens do Derm1M.
 	                & Os resultados não indicam efetividade clínica nem equidade por tom de pele. O AI4Leprosy, que permitiria teste externo, não foi concedido. \\ \hline
 	\textbf{Tamanho do teste} (conclusão): com poucos grupos de hanseníase, os intervalos ficam largos e diferenças pequenas não se distinguem.
